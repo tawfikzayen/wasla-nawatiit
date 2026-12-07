@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla · la révélation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<style>
+  /* Cinematic reveal, ~75 s, light theme. Works offline (fonts fall back to the system).
+     Space = start / pause · R = restart · F = full screen. */
+  :root { --verm: #D62828; --verm-d: #B01E1E; --night: #003049; --ink: #111827; --saff: #FCBF49; --oasis: #3A7CA5; --sand: #FFF8F1; --sand2: #F6EBDD; --muted: #5A6072;
+          --head: 'Archivo', 'Segoe UI', Arial, sans-serif; --text: 'Archivo', 'Segoe UI', Arial, sans-serif; }
+  html, body { margin: 0; height: 100%; background: var(--sand); overflow: hidden; color: var(--ink); font-family: var(--text); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .cap { position: absolute; left: 1060px; width: 760px; font-family: var(--head); font-weight: 700; line-height: 1.12; opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .cap.on { opacity: 1; transform: none; }
+  .cap.off { opacity: 0; transform: translateY(-30px); }
+  .k { font-family: var(--head); font-size: 22px; letter-spacing: 4px; text-transform: uppercase; color: var(--verm-d); font-weight: 500; }
+  #c1 { top: 380px; font-size: 64px; }
+  #c2 { top: 300px; font-size: 56px; }
+  #c3 { top: 260px; font-size: 52px; }
+  #c4 { top: 300px; font-size: 52px; }
+  .big { font-size: 200px; letter-spacing: -6px; color: var(--verm-d); display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hl { color: var(--verm-d); }
+  .sub { font-family: var(--text); font-weight: 400; font-size: 30px; color: var(--muted); margin-top: 22px; display: block; }
+  .city { font-family: var(--text); font-size: 22px; font-weight: 600; fill: var(--ink); opacity: 0; transition: opacity .6s; }
+  .city.on { opacity: 1; }
+  #final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; pointer-events: none; }
+  #word { font-family: var(--head); font-weight: 900; font-size: 210px; letter-spacing: -6px; color: var(--night); opacity: 0; transform: scale(.85); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.8,.2,1); margin-top: 330px; }
+  #tag { font-family: var(--head); font-weight: 500; font-size: 48px; color: var(--verm-d); opacity: 0; transition: opacity 1s ease 0.6s; }
+  #team { font-size: 28px; color: var(--muted); opacity: 0; transition: opacity 1s ease 1.4s; }
+  .shown #word { opacity: 1; transform: none; } .shown #tag, .shown #team { opacity: 1; }
+  #hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: 14px; color: #9AA0AE; transition: opacity .6s; }
+  .playing #hint { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .cap, #word, #tag, #team, .city { transition: none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1920 1080" role="img" aria-label="Carte de la Tunisie : les lignes de louage s’allument, puis se rejoignent pour former le logo Wasla">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="mapg">
+      <path id="map" fill="#F6EBDD" stroke="#003049" stroke-width="3" stroke-linejoin="round"/>
+      <g id="routes"></g>
+      <g id="cities"></g>
+      <g id="vans"></g>
+    </g>
+    <g id="logo" opacity="0">
+      <rect id="wrect" x="4" y="4" width="56" height="56" rx="15" fill="#D62828" style="transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform 1s cubic-bezier(.2,1.4,.4,1)"/>
+      <path id="wpath" d="M13 21l9.5 22L32 28l9.5 15L51 21" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="wd1" cx="51" cy="13.5" r="0" fill="#FCBF49"/>
+    </g>
+  </svg>
+  <div class="cap" id="c1"><span class="k">Tunisie · un vendredi soir</span><br>Des milliers de voyageurs attendent <span class="hl">un louage</span>.</div>
+  <div class="cap" id="c2"><span class="k">L’attente en station</span><span class="big" id="clock">0 h 00</span><span class="sub">Le louage ne part que lorsqu’il est plein. Personne ne sait quand.</span></div>
+  <div class="cap" id="c3"><span class="k">Et si chaque place était réservée ?</span><br>8 places, réservées depuis le téléphone. <span class="hl">Le louage part à l’heure.</span></div>
+  <div class="cap" id="c4"><span class="k">Une seule idée a survécu</span><br>Elle relie <span class="hl">toutes les villes</span>.</div>
+  <div id="final"><div id="word">Wasla</div><div id="tag">Réserve. Voyage. Arrive.</div><div id="team">Khaled · Tawfik · Rayen · Omar</div></div>
+</div>
+<div id="hint">Espace : lancer · R : recommencer · F : plein écran</div>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  // fit the 1920x1080 stage to any screen
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s}) translate(-50%,-50%)`; $('stage').style.left = '50%'; $('stage').style.top = '50%'; $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; $('stage').style.transformOrigin = 'center'; };
+  addEventListener('resize', fit); fit();
+
+  // projection: lon/lat -> stage px (stylised map on the left)
+  const K = 128, X0 = 7.2, Y0 = 37.55, OX = 260, OY = 60;
+  const P = (lon, lat) => [OX + (lon - X0) * K * 1.12, OY + (Y0 - lat) * K];
+  const OUTLINE = [[8.75,36.95],[9.25,37.22],[9.87,37.27],[10.25,37.1],[10.35,36.9],[10.6,36.95],[11.05,37.08],[10.95,36.75],[10.6,36.42],[10.5,36.1],[10.64,35.83],[10.83,35.77],[11.06,35.5],[11.1,35.23],[10.95,35.0],[10.76,34.74],[10.45,34.4],[10.1,33.95],[10.35,33.7],[10.75,33.65],[11.1,33.5],[11.55,33.17],[11.45,32.6],[10.85,32.1],[10.25,31.6],[9.9,30.85],[9.5,30.24],[9.2,30.9],[9.05,31.9],[8.35,32.6],[7.75,33.25],[7.52,33.85],[8.05,34.6],[8.25,35.2],[8.35,35.95],[8.45,36.45],[8.65,36.75],[8.75,36.95]];
+  const CITIES = { tunis: ['Tunis', 10.18, 36.8, 1], bizerte: ['Bizerte', 9.87, 37.27, 0], nabeul: ['Nabeul', 10.74, 36.45, 0], beja: ['Béja', 9.18, 36.73, 0], jendouba: ['Jendouba', 8.78, 36.5, 0], sousse: ['Sousse', 10.64, 35.83, 1], monastir: ['Monastir', 10.83, 35.77, 0], kairouan: ['Kairouan', 10.1, 35.68, 0], kasserine: ['Kasserine', 8.84, 35.17, 0], sfax: ['Sfax', 10.76, 34.74, 1], gafsa: ['Gafsa', 8.78, 34.42, 0], tozeur: ['Tozeur', 8.13, 33.92, 0], gabes: ['Gabès', 10.1, 33.88, 1], medenine: ['Médenine', 10.5, 33.35, 0], tataouine: ['Tataouine', 10.45, 32.93, 0] };
+  const ROUTES = [['tunis','sousse'],['tunis','bizerte'],['tunis','nabeul'],['tunis','beja'],['beja','jendouba'],['tunis','kairouan'],['sousse','monastir'],['sousse','sfax'],['kairouan','kasserine'],['kairouan','sfax'],['sfax','gafsa'],['gafsa','tozeur'],['sfax','gabes'],['gabes','medenine'],['medenine','tataouine'],['tunis','sfax']];
+
+  const map = $('map');
+  map.setAttribute('d', 'M' + OUTLINE.map(p => P(...p).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z');
+
+  const routePaths = ROUTES.map(([a, b]) => {
+    const [x1, y1] = P(CITIES[a][1], CITIES[a][2]), [x2, y2] = P(CITIES[b][1], CITIES[b][2]);
+    const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - (x2 - x1) * 0.12;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`);
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#D62828'); p.setAttribute('stroke-width', '5'); p.setAttribute('stroke-linecap', 'round');
+    $('routes').appendChild(p);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L;
+    return p;
+  });
+
+  const cityEls = Object.entries(CITIES).map(([id, [name, lon, lat, big]]) => {
+    const [x, y] = P(lon, lat);
+    const g = document.createElementNS(NS, 'g');
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0); c.setAttribute('fill', big ? '#003049' : '#5A6072');
+    c.dataset.r = big ? 11 : 7;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', x + (lon > 10.4 ? 18 : -18)); t.setAttribute('y', y + (id === 'monastir' ? 30 : 7)); t.setAttribute('class', 'city');
+    t.setAttribute('text-anchor', lon > 10.4 ? 'start' : 'end');
+    t.textContent = name;
+    if (big) t.style.fontSize = '26px';
+    g.append(c, t); $('cities').appendChild(g);
+    return { c, t, x, y };
+  });
+
+  // ---------- timeline ----------
+  const timers = []; let raf = 0, playing = false;
+  const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
+  const show = (id, on = true) => { const e = $(id); e.classList.toggle('on', on); e.classList.toggle('off', !on); };
+  const anim = (dur, step, done) => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / dur); step(k); if (k < 1) raf = requestAnimationFrame(f); else done && done(); }; raf = requestAnimationFrame(f); };
+  const ease = k => 1 - Math.pow(1 - k, 3);
+
+  function reset() {
+    timers.forEach(clearTimeout); timers.length = 0; cancelAnimationFrame(raf);
+    ['c1','c2','c3','c4'].forEach(id => { $(id).classList.remove('on','off'); });
+    document.body.classList.remove('shown');
+    map.style.transition = 'none'; const ml = map.getTotalLength(); map.style.strokeDasharray = ml; map.style.strokeDashoffset = ml; map.style.fillOpacity = 0;
+    routePaths.forEach(p => { p.style.transition = 'none'; p.style.strokeDashoffset = p.dataset.len; p.style.opacity = 1; });
+    cityEls.forEach(({ c, t }) => { c.setAttribute('r', 0); t.classList.remove('on'); });
+    $('vans').replaceChildren(); $('mapg').style.transition = 'none'; $('mapg').style.opacity = 1; $('mapg').style.transform = 'none';
+    $('logo').setAttribute('opacity', 0); $('logo').removeAttribute('transform');
+    const w = $('wpath'); const wl = w.getTotalLength(); w.style.strokeDasharray = wl; w.style.strokeDashoffset = wl;
+    $('wd1').setAttribute('r', 0); $('wrect').style.transform = 'scale(0)'; $('clock').textContent = '0 h 00';
+    void map.getBoundingClientRect();
+  }
+
+  function play() {
+    reset(); playing = true; document.body.classList.add('playing');
+    // 1 · the map draws itself (0–8 s)
+    at(0.5, () => { map.style.transition = 'stroke-dashoffset 5s ease-in-out, fill-opacity 2s ease 4s'; map.style.strokeDashoffset = 0; map.style.fillOpacity = 1; });
+    at(2.0, () => show('c1'));
+    cityEls.forEach((e, i) => at(4.5 + i * 0.18, () => { anim(500, k => e.c.setAttribute('r', e.c.dataset.r * ease(k))); e.t.classList.add('on'); }));
+    // 2 · the wait (9–19 s): a clock runs to 2 h
+    at(9, () => { show('c1', false); show('c2'); anim(6000, k => { const m = Math.round(120 * ease(k)); $('clock').textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; }); });
+    // 3 · routes light up (19–30 s)
+    at(18.5, () => show('c2', false));
+    routePaths.forEach((p, i) => at(19 + i * 0.55, () => { p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0; }));
+    at(20, () => show('c3'));
+    // 4 · louages fill (8/8) and leave on their lines (29–44 s)
+    const vans = [0, 6, 7, 12, 1, 9, 13];
+    vans.forEach((ri, n) => at(29 + n * 1.2, () => runVan(routePaths[ri])));
+    // 5 · the reveal (45–60 s)
+    at(44, () => { show('c3', false); show('c4'); });
+    at(49, () => { show('c4', false); $('mapg').style.transition = 'opacity 2s ease, transform 2.5s cubic-bezier(.6,0,.2,1)'; $('mapg').style.opacity = 0; $('mapg').style.transform = 'translate(700px,-40px) scale(.4)'; $('mapg').style.transformOrigin = '700px 540px'; });
+    at(51, drawLogo);
+    at(56, () => document.body.classList.add('shown'));
+    at(66, () => { playing = false; document.body.classList.remove('playing'); });
+  }
+
+  function runVan(path) {
+    const L = +path.dataset.len, start = path.getPointAtLength(0);
+    const g = document.createElementNS(NS, 'g');
+    const body = document.createElementNS(NS, 'rect');
+    body.setAttribute('x', -22); body.setAttribute('y', -13); body.setAttribute('width', 44); body.setAttribute('height', 26); body.setAttribute('rx', 7);
+    body.setAttribute('fill', '#FFFFFF'); body.setAttribute('stroke', '#003049'); body.setAttribute('stroke-width', 3);
+    const bar = document.createElementNS(NS, 'rect');
+    bar.setAttribute('x', -22); bar.setAttribute('y', 3); bar.setAttribute('width', 0); bar.setAttribute('height', 6); bar.setAttribute('fill', '#D62828');
+    const lbl = document.createElementNS(NS, 'text');
+    lbl.setAttribute('y', -24); lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('class', 'city on'); lbl.style.fontSize = '20px'; lbl.style.fill = '#B01E1E';
+    g.append(body, bar, lbl); $('vans').appendChild(g);
+    g.setAttribute('transform', `translate(${start.x} ${start.y}) scale(1.4)`);
+    // fill 0/8 -> 8/8 in 1.6 s, then drive along the line
+    let seats = 0;
+    const fill = setInterval(() => { seats++; lbl.textContent = `${seats}/8`; bar.setAttribute('width', 44 * seats / 8); if (seats === 8) { clearInterval(fill); lbl.textContent = 'Complet'; drive(); } }, 200);
+    timers.push(fill);
+    function drive() {
+      const t0 = performance.now(), dur = 4200;
+      const f = now => {
+        const k = Math.min(1, (now - t0) / dur), pt = path.getPointAtLength(L * ease(k));
+        g.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(1.4)`);
+        if (k > .25) lbl.textContent = '';
+        if (k < 1) requestAnimationFrame(f); else { g.style.transition = 'opacity .8s'; g.style.opacity = 0; }
+      };
+      requestAnimationFrame(f);
+    }
+  }
+
+  function drawLogo() {
+    const lg = $('logo');
+    lg.setAttribute('transform', 'translate(768 50) scale(6)');
+    lg.setAttribute('opacity', 1);
+    $('wrect').style.transform = 'scale(1)';
+    const w = $('wpath');
+    w.style.transition = 'stroke-dashoffset 2s cubic-bezier(.6,0,.2,1) .8s'; w.style.strokeDashoffset = 0;
+    at(2.6, () => anim(600, k => { const r = 4.5 * (k < .7 ? k / .7 * 1.3 : 1.3 - (k - .7) / .3 * .3); $('wd1').setAttribute('r', r); }));
+  }
+
+  reset();
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === ' ' || k === 'enter') { e.preventDefault(); if (!playing) play(); }
+    if (k === 'r') { playing = false; document.body.classList.remove('playing'); reset(); }
+    if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  addEventListener('click', () => { if (!playing) play(); });
+})();
+</script>
+</body>
+</html>

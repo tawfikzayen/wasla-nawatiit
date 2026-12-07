@@ -1,0 +1,9 @@
+{
+  "name": "wasla-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Démo en direct Wasla : le jury réserve une place, le louage se remplit sur le grand écran.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

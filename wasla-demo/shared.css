@@ -1,0 +1,12 @@
+:root {
+  --verm: #D62828; --verm-d: #B01E1E; --night: #003049; --ink: #111827; --saff: #FCBF49;
+  --oasis: #3A7CA5; --sand: #FFF8F1; --sand2: #F6EBDD; --card: #FFFDFA; --muted: #5A6072; --line: #E6D9C8;
+  --head: 'Archivo', 'Segoe UI', Arial, sans-serif; --text: 'Archivo', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--text); }
+h1, h2, h3 { font-family: var(--head); margin: 0; }
+button { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--verm); outline-offset: 2px; }
+.logo { display: inline-flex; align-items: center; gap: .45em; font-family: var(--head); font-weight: 800; }
+.logo svg { width: 1.3em; height: 1.3em; }

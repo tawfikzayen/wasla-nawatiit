@@ -1,0 +1,739 @@
+<title>Tournoi des 12 idées</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one long briefing, sticky section nav, member chapters with brand tiles; Sidi Bou Saïd blue as the single accent */
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#566275; --line:#DCE2EB;
+  --accent:#1D4E9E; --accent-soft:#E5EDFA;
+  --des:#1D4E9E; --fai:#4F7A1F; --via:#A8701A; --bad:#B3261E; --good:#1E7A4C;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --surface:#121B2B; --ink:#E7ECF4; --muted:#9AA6B8; --line:#243145;
+  --accent:#86ACF2; --accent-soft:#18284A; --des:#86ACF2; --fai:#A3C46A; --via:#E2B45A; --bad:#F28B82; --good:#6FCF9B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#121B2B; --ink:#E7ECF4; --muted:#9AA6B8; --line:#243145;
+  --accent:#86ACF2; --accent-soft:#18284A; --des:#86ACF2; --fai:#A3C46A; --via:#E2B45A; --bad:#F28B82; --good:#6FCF9B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:8px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+h4{font-size:.95rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header.top{padding-block:40px 28px;display:grid;gap:14px;border-bottom:1px solid var(--line)}
+header.top .lede{max-width:70ch;font-size:1.05rem;color:var(--muted)}
+.team{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;background:var(--surface)}
+.chip b{font-weight:600}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:8px}
+nav.toc ul{list-style:none;margin:0 auto;padding:10px 0;display:flex;gap:4px;overflow-x:auto;max-width:1120px;scrollbar-width:none}
+nav.toc a{display:block;white-space:nowrap;padding:5px 11px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+section{padding-block:44px 8px;display:grid;gap:22px;scroll-margin-top:60px}
+.sec-head{display:grid;gap:8px;max-width:75ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid2>*,.grid3>*{min-width:0}
+ul.clean{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.crit-list{display:grid;gap:10px}
+.crit{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.crit .tag{font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:5px;white-space:nowrap}
+.gate{color:var(--bad);font-weight:600}
+.formula{font-family:var(--f-mono);font-size:.9rem;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.day{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:14px 16px;display:grid;gap:8px;align-content:start;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day .d{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);font-weight:700}
+.day.final{border-top-color:var(--bad)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{font-size:.8rem;padding:3px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.steps i{font-style:normal;color:var(--muted);font-size:.8rem}
+.member{display:grid;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+.member-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+.member-head .role{font-size:.88rem;color:var(--muted);max-width:60ch}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:260px 1fr;overflow:hidden}
+.idea.win{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+@media (max-width:760px){.idea{grid-template-columns:1fr}}
+.brand{background:var(--b1);color:var(--b3);padding:20px;display:grid;gap:12px;align-content:start;position:relative}
+.brand .mono{width:64px;height:64px;border-radius:16px;background:var(--b2);color:var(--b1);display:grid;place-items:center;font-family:var(--f-display);font-size:1.35rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.brand .bname{font-family:var(--f-display);font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1}
+.brand .slogan{font-size:.9rem;opacity:.92}
+.brand .sw{display:flex;gap:6px}
+.brand .sw span{width:26px;height:26px;border-radius:6px;border:1px solid rgba(127,127,127,.4)}
+.brand .hex{font-family:var(--f-mono);font-size:.68rem;opacity:.85}
+.brand .logo{font-size:.78rem;opacity:.9;border-top:1px solid rgba(127,127,127,.35);padding-top:10px}
+.brand .badge{position:absolute;top:14px;right:14px;font-family:var(--f-mono);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--b3);color:var(--b1);padding:3px 8px;border-radius:5px}
+.ibody{padding:18px 20px;display:grid;gap:14px;min-width:0}
+.ibody .sector{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 20px}
+.fact{min-width:0}
+.fact h4{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:2px}
+.fact p,.fact li{font-size:.88rem}
+.fact ul{margin:0;padding-left:1em}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.flow span{font-size:.78rem;padding:2px 8px;border-radius:5px;background:var(--accent-soft);color:var(--ink)}
+.flow i{font-style:normal;color:var(--muted);font-size:.75rem}
+.mm{display:flex;flex-wrap:wrap;gap:5px}
+.mm span{font-size:.76rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.mm span.root{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+.scorebar{display:grid;grid-template-columns:repeat(7,1fr) auto;gap:8px;align-items:end;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:560px){.scorebar{grid-template-columns:repeat(4,1fr)}.scorebar .total{grid-column:1/-1}}
+.sc{display:grid;gap:4px}
+.sc .lab{font-size:.68rem;color:var(--muted);line-height:1.2}
+.sc .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.sc .bar b{display:block;height:100%;background:var(--accent)}
+.sc.low .bar b{background:var(--bad)}
+.sc .v{font-family:var(--f-mono);font-size:.8rem;font-weight:700}
+.total{text-align:right;display:grid;gap:2px;justify-items:end}
+.total .big{font-family:var(--f-mono);font-size:1.6rem;font-weight:700;line-height:1}
+.dec{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:5px}
+.dec.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.dec.mid{background:color-mix(in srgb,var(--via) 16%,transparent);color:var(--via)}
+.dec.ko{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.pick{background:var(--accent-soft);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.dt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:760px){.dt{grid-template-columns:1fr}}
+.dt div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.82rem;min-width:0}
+.dt div b{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.bracket{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:center}
+@media (max-width:860px){.bracket{grid-template-columns:1fr}}
+.round{display:grid;gap:14px}
+.round h4{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.match{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.match .row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:500}
+.match .row:last-of-type{border-bottom:0}
+.match .row.w{background:var(--accent-soft);font-weight:700}
+.match .row .num{color:var(--muted)}
+.match .why{font-size:.8rem;color:var(--muted);padding:9px 14px;border-top:1px dashed var(--line)}
+.champion{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px;display:grid;gap:8px}
+.champion .num{font-size:2.2rem;font-weight:700}
+.champion .eyebrow{color:var(--bg);opacity:.7}
+.fusion{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr;gap:10px;align-items:stretch}
+@media (max-width:900px){.fusion{grid-template-columns:1fr}}
+.fusion .src{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;display:grid;gap:4px;background:var(--surface)}
+.fusion .src b{font-family:var(--f-display)}
+.fusion .eq{display:grid;place-items:center;font-family:var(--f-mono);font-size:1.4rem;color:var(--muted)}
+.fusion .res{background:#1E3A8A;color:#EFF6FF;border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.fusion .res b{font-family:var(--f-display);font-size:1.25rem}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
+.blk .bh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.blk .bh h4{font-size:.9rem}
+.blk .bn{font-family:var(--f-mono);font-size:.7rem;color:var(--c);font-weight:700}
+.blk ul{margin:0;padding-left:1em;font-size:.82rem;display:grid;gap:3px}
+.blk .who{font-size:.74rem;color:var(--muted);font-family:var(--f-mono)}
+.b8{grid-column:1/3;grid-row:1/3}.b6{grid-column:3/5;grid-row:1}.b7{grid-column:3/5;grid-row:2}
+.b2{grid-column:5/7;grid-row:1/3}.b4{grid-column:7/9;grid-row:1}.b3{grid-column:7/9;grid-row:2}
+.b1{grid-column:9/11;grid-row:1/3}.b9{grid-column:1/6;grid-row:3}.b5{grid-column:6/11;grid-row:3}
+@media (max-width:900px){.bmc{grid-template-columns:1fr}.bmc .blk{grid-column:auto;grid-row:auto}}
+.d-des{--c:var(--des)}.d-fai{--c:var(--fai)}.d-via{--c:var(--via)}
+.who-tag{display:inline-block;font-weight:600;font-size:.8rem;padding:1px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.quote{border-left:3px solid var(--accent);padding-left:12px;font-style:italic}
+.qa{display:grid;gap:10px}
+.qa details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.qa summary{cursor:pointer;font-weight:600}
+.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.qa p{margin-top:6px;font-size:.9rem}
+.calc{display:grid;gap:14px}
+.calc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.calc label{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+.calc select{font:inherit;font-family:var(--f-mono);padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc select:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-out{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline}
+.calc-out .big{font-family:var(--f-mono);font-size:1.8rem;font-weight:700}
+.st{font-family:var(--f-mono);font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.st.del{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.st.mov{background:color-mix(in srgb,var(--via) 16%,transparent);color:var(--via)}
+.st.keep{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.st.add{background:var(--accent-soft);color:var(--accent)}
+td.ck{text-align:center}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){nav.toc a{transition:background .15s,color .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Projet d'entrepreneuriat · Équipe NawatIIT · GLSI 3</span>
+  <h1>Tournoi des 12 idées</h1>
+  <p class="lede">Les 12 idées du dossier Wasla, dans le format demandé : chaque membre présente ses trois idées et en garde une, les quatre finalistes s'affrontent, et le gagnant est vérifié avant d'être développé. Résultat : <b>Wasla</b>, réserver sa place en louage au tarif officiel, sans attendre en station.</p>
+  <div class="team">
+    <span class="chip"><b>Khaled</b> · Viabilité &amp; finances</span>
+    <span class="chip"><b>Tawfik</b> · Méthode, technique &amp; modération</span>
+    <span class="chip"><b>Rayen</b> · Faisabilité &amp; juridique</span>
+    <span class="chip"><b>Omar</b> · Marché &amp; pitch lead</span>
+  </div>
+</header>
+</div>
+
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#grille">Grille</a></li>
+    <li><a href="#methode">Méthode &amp; calendrier</a></li>
+    <li><a href="#idees">Les 12 idées</a></li>
+    <li><a href="#tournoi">Demi-finales &amp; finale</a></li>
+    <li><a href="#wasla">Wasla</a></li>
+    <li><a href="#bmc">BMC</a></li>
+    <li><a href="#terrain">Terrain</a></li>
+    <li><a href="#pitch">Plan du pitch</a></li>
+    <li><a href="#nettoyage">Corrections</a></li>
+    <li><a href="#livrables">Livrables</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ GRILLE ============ -->
+<section id="grille">
+  <div class="sec-head">
+    <span class="eyebrow">01 · Grille d'évaluation</span>
+    <h2>Les poids du professeur, plus trois règles pour rendre les notes crédibles</h2>
+    <p class="muted">On applique la pondération officielle du dossier V2 (faisabilité 20 %). Les notes ci-dessous sont des pré-notes, à remplacer par la médiane de l'équipe.</p>
+  </div>
+  <div class="grid2">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Critère</th><th>Poids</th><th>Règle</th></tr></thead>
+        <tbody>
+          <tr><td><b>Faisabilité</b><br><span class="muted">MVP livrable par nous, en un semestre ?</span></td><td class="num">20 %</td><td>—</td></tr>
+          <tr><td><b>Besoin réel</b><br><span class="muted">Des preuves que la cible veut une solution ?</span></td><td class="num">15 %</td><td class="gate">Éliminatoire si &lt; 3</td></tr>
+          <tr><td><b>Valeur ajoutée</b><br><span class="muted">Pourquoi quitter la solution actuelle ?</span></td><td class="num">15 %</td><td>—</td></tr>
+          <tr><td><b>Marché suffisant</b><br><span class="muted">Assez de clients, porte vers l'international ?</span></td><td class="num">15 %</td><td>—</td></tr>
+          <tr><td><b>Rentabilité</b><br><span class="muted">Les revenus couvrent-ils les coûts, avec quelle preuve ?</span></td><td class="num">15 %</td><td>—</td></tr>
+          <tr><td><b>Problématique</b><br><span class="muted">Fréquente, coûteuse, formulée en une phrase ?</span></td><td class="num">10 %</td><td>—</td></tr>
+          <tr><td><b>Légalité</b><br><span class="muted">Autorisation difficile, secteur fermé ?</span></td><td class="num">10 %</td><td class="gate">Éliminatoire si &lt; 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="display:grid;gap:12px">
+      <h3>Trois règles d'équipe</h3>
+      <div class="crit-list">
+        <div class="crit"><span class="tag">1</span><p><b>Une preuve par note.</b> H = hypothèse, D = donnée publique, T = terrain. Pas de 5 sans T. C'est pourquoi la rentabilité de SkillBridge passe de 5 à 3 : la volonté de payer n'est pas encore testée.</p></div>
+        <div class="crit"><span class="tag">2</span><p><b>Notation croisée.</b> Le porteur propose, les trois autres notent à l'aveugle, on garde la médiane. Écart de 2 points ou plus : discussion.</p></div>
+        <div class="crit"><span class="tag">3</span><p><b>Départage</b> si l'écart est de 2 points ou moins : adéquation avec l'équipe, défendabilité face à la concurrence, potentiel de fusion.</p></div>
+      </div>
+      <div class="formula">Score = Σ ( note × poids ) ÷ 5 → sur 100<br>80+ fort · 65–79 retenir avec améliorations · 50–64 faiblesses · &lt;50 rejet</div>
+    </div>
+  </div>
+  <div class="panel calc" aria-labelledby="calc-t">
+    <h3 id="calc-t">Calculateur de score</h3>
+    <div class="calc-row" id="calc-inputs"></div>
+    <div class="calc-out">
+      <div><div class="muted" style="font-size:.75rem">Pondéré /100</div><div class="big num" id="calc-w">—</div></div>
+      <div><div class="muted" style="font-size:.75rem">Brut /35</div><div class="big num" id="calc-e" style="font-size:1.2rem">—</div></div>
+      <span class="dec" id="calc-d"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHODE ============ -->
+<section id="methode">
+  <div class="sec-head">
+    <span class="eyebrow">02 · Démarche</span>
+    <h2>Trois phases, et une semaine pour prouver Wasla sur le terrain</h2>
+    <p class="muted">L’idéation, le tournoi et la vérification documentaire sont faits. Ce qui manque, ce sont les preuves de terrain : une station, des chauffeurs, des voyageurs.</p>
+  </div>
+  <div class="grid3">
+    <div class="panel" style="display:grid;gap:8px">
+      <span class="eyebrow">Phase 1 · Générer · fait</span>
+      <div class="steps"><span>Brainstorming</span><i>→</i><span>Carte mentale</span><i>→</i><span>Design thinking</span><i>→</i><span>SCAMPER</span></div>
+      <p style="font-size:.88rem">24 idées en deux séances, fusionnées ou éliminées jusqu’à 12 : trois par membre.</p>
+    </div>
+    <div class="panel" style="display:grid;gap:8px">
+      <span class="eyebrow">Phase 2 · Filtrer · fait</span>
+      <div class="steps"><span>Fiche 7 critères</span><i>→</i><span>Choix individuel</span><i>→</i><span>Demi-finales</span><i>→</i><span>Finale</span><i>→</i><span>Vérification</span></div>
+      <p style="font-size:.88rem">Chaque membre garde une de <b>ses</b> idées. Le gagnant, Louagi, devient Wasla après vérification de chaque note.</p>
+    </div>
+    <div class="panel" style="display:grid;gap:8px">
+      <span class="eyebrow">Phase 3 · Valider · en cours</span>
+      <div class="steps"><span>Comptage en station</span><i>→</i><span>Chauffeurs</span><i>→</i><span>Questionnaire</span><i>→</i><span>Gérant &amp; juridique</span></div>
+      <p style="font-size:.88rem">Il reste à compter les départs à Moncef Bey, interroger 10 chauffeurs et 100 voyageurs, et obtenir la réponse d’un gérant de station.</p>
+    </div>
+  </div>
+  <div class="days">
+    <div class="day"><span class="d">J-7</span><h4>Décisions (1 h, tous)</h4><ul class="clean" style="font-size:.85rem"><li>Valider ce playbook et les rôles</li><li>Partager le deck, le brand book et la démo</li><li>Lancer le questionnaire voyageurs</li></ul></div>
+    <div class="day"><span class="d">J-6 · vendredi</span><h4>Station Moncef Bey</h4><ul class="clean" style="font-size:.85rem"><li>Compter louages, attente et voyageurs pendant 1 h</li><li>Interroger 5 chauffeurs</li><li>Demander un rendez-vous au gérant</li></ul></div>
+    <div class="day"><span class="d">J-5 à J-4</span><h4>Terrain et juridique</h4><ul class="clean" style="font-size:.85rem"><li>100 réponses au questionnaire</li><li>5 chauffeurs de plus, le gérant de station</li><li>Question écrite au ministère : réservation, colis</li></ul></div>
+    <div class="day"><span class="d">J-3 à J-2</span><h4>Deck et répétitions</h4><ul class="clean" style="font-size:.85rem"><li>Remplir la slide MVP avec les vrais chiffres</li><li>2 répétitions chronométrées</li><li>Tester la révélation et la démo sur le projecteur</li></ul></div>
+    <div class="day final"><span class="d">J-1 · Jour J</span><h4>Jour J</h4><ul class="clean" style="font-size:.85rem"><li>Démo déployée et testée sur 2 téléphones</li><li>PDF du deck et vidéo de la démo sur clé USB</li><li>Annexes prêtes pour les questions</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ IDEES ============ -->
+<section id="idees">
+  <div class="sec-head">
+    <span class="eyebrow">03 · Les 12 idées</span>
+    <h2>Trois idées par membre, chacune avec sa marque et son schéma</h2>
+    <p class="muted">Les 12 idées du dossier Wasla, dans l’ordre du pitch : Khaled, Tawfik, Rayen, puis Omar, qui garde le meilleur pour la fin. Pour chaque idée : problème, solution, cible, concurrents, légalité, MVP, hypothèses, schéma, carte mentale et note pondérée. L’idée encadrée est celle que le membre garde.</p>
+  </div>
+  <div id="members"></div>
+</section>
+
+<!-- ============ TOURNOI ============ -->
+<section id="tournoi">
+  <div class="sec-head">
+    <span class="eyebrow">04 · Discussion d’équipe devant le jury</span>
+    <h2>Demi-finales et finale, en suspense</h2>
+    <p class="muted">Deux familles : services aux personnes d’un côté, logiciels B2B de l’autre. Les porteurs débattent 30 secondes chacun, le modérateur lit la grille, et le verdict n’apparaît à l’écran qu’au clic. Le nom du gagnant n’est jamais prononcé avant la finale.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Finaliste</th><th>Porteur</th><th>Besoin</th><th>Probl.</th><th>Faisab.</th><th>Valeur</th><th>Marché</th><th>Légal.</th><th>Renta.</th><th>Score</th></tr></thead>
+      <tbody id="finalists"></tbody>
+    </table>
+  </div>
+  <div class="bracket">
+    <div class="round">
+      <h4>Demi-finales</h4>
+      <div class="match">
+        <div class="row w"><span>Louagi</span><span class="num">86</span></div>
+        <div class="row"><span>Hanan</span><span class="num">74</span></div>
+        <div class="why"><b>Services aux personnes</b> · modérateur Tawfik. Hanan exige de recruter, former et assurer des auxiliaires, sur un marché plus étroit. Louagi gagne sur le besoin, le marché et la rentabilité.</div>
+      </div>
+      <div class="match">
+        <div class="row w"><span>SkillBridge</span><span class="num">81</span></div>
+        <div class="row"><span>FinPilot</span><span class="num">74</span></div>
+        <div class="why"><b>Logiciels B2B</b> · modérateur Rayen. FinPilot affronte des logiciels de gestion déjà installés et une faible culture de l’abonnement. SkillBridge gagne sur la faisabilité et la valeur ajoutée.</div>
+      </div>
+    </div>
+    <div class="round">
+      <h4>Finale</h4>
+      <div class="match">
+        <div class="row w"><span>Louagi</span><span class="num">86</span></div>
+        <div class="row"><span>SkillBridge</span><span class="num">81</span></div>
+        <div class="why">SkillBridge est plus simple à construire, mais son marché payant est étroit et rythmé par les PFE. Louagi touche des millions de trajets toute l’année, et chaque voyageur paie à chaque trajet.</div>
+      </div>
+    </div>
+    <div class="champion">
+      <span class="eyebrow">Projet retenu</span>
+      <h3 style="font-size:1.5rem">Wasla</h3>
+      <span class="num">72 / 100</span>
+      <p style="font-size:.88rem;opacity:.85">Louagi obtenait 86 avec les notes de l’équipe. Après vérification (légalité, tarif fixé par l’État, station partenaire nécessaire), Wasla réservation obtient 72, et SkillBridge 67 : le classement tient.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WASLA ============ -->
+<section id="wasla">
+  <div class="sec-head">
+    <span class="eyebrow">05 · Le projet retenu</span>
+    <h2>Wasla : réserver sa place en louage, au tarif officiel</h2>
+    <p class="muted">Louagi gagne, devient Wasla, et garde son identité (rouge louage, bleu nuit, safran, Archivo, carré arrondi). Wasla fait une seule chose dans sa première version : supprimer l’attente en station, sans toucher au prix ni au métier des chauffeurs.</p>
+  </div>
+  <div class="fusion">
+    <div class="src"><span class="eyebrow">Gagnant · Omar</span><b>Louagi</b><span>Réserver sa place et suivre le remplissage et l’heure de départ en temps réel.</span></div>
+    <div class="eq">+</div>
+    <div class="src"><span class="eyebrow">Briques des finalistes</span><b>Pass Campus · Wasla Pro · Trajet partagé</b><span>SkillBridge (Khaled) : −50 % pour les étudiants. FinPilot (Tawfik) : tableau de bord du chauffeur. Hanan (Rayen) : la famille suit le trajet.</span></div>
+    <div class="eq">=</div>
+    <div class="res"><span class="eyebrow" style="color:#FCBF49">Wasla</span><b>Réserve. Voyage. Arrive.</b><span style="font-size:.88rem">Une place ou le louage entier, réservés au tarif officiel + 1 DT, un départ connu, et la famille prévenue. Colis et points de fidélité reportés en phase 2.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Légalité vérifiée</h3>
+      <div class="scroll" style="border:0">
+      <table>
+        <thead><tr><th>Fonction</th><th>Ce que dit le cadre</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>Le louage</td><td>Transport public non régulier, sous autorisation (loi 2004-33). Bande rouge entre gouvernorats (ministre), bande bleue entre délégations (gouverneur).</td><td><span class="st keep">Légal</span></td></tr>
+          <tr><td>Le tarif</td><td>Fixé par arrêté ; Wasla l’affiche sans le modifier.</td><td><span class="st keep">Respecté</span></td></tr>
+          <tr><td>Réserver une place</td><td>Wasla ne transporte personne, comme Inno ou Bolt pour le taxi.</td><td><span class="st keep">Possible</span></td></tr>
+          <tr><td>Louage entier</td><td>Uniquement sur la ligne autorisée du louage.</td><td><span class="st keep">Possible</span></td></tr>
+          <tr><td>Colis</td><td>Transport de marchandises : autre régime (loi 2001-67).</td><td><span class="st mov">Reporté</span></td></tr>
+          <tr><td>Covoiturage privé payant</td><td>Transport rémunéré sans autorisation.</td><td><span class="st del">Exclu</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted" style="font-size:.84rem">À confirmer auprès d’un gérant de station et du ministère du Transport avant la présentation.</p>
+    </div>
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Notes vérifiées</h3>
+      <div class="scroll" style="border:0">
+      <table>
+        <thead><tr><th>Critère</th><th>Louagi</th><th>Wasla</th><th>SkillBridge</th></tr></thead>
+        <tbody>
+          <tr><td>Faisabilité · 20 %</td><td class="num">4</td><td class="num">3</td><td class="num">4</td></tr>
+          <tr><td>Besoin · 15 %</td><td class="num">5</td><td class="num">4</td><td class="num">3</td></tr>
+          <tr><td>Valeur ajoutée · 15 %</td><td class="num">4</td><td class="num">4</td><td class="num">2</td></tr>
+          <tr><td>Marché · 15 %</td><td class="num">5</td><td class="num">4</td><td class="num">3</td></tr>
+          <tr><td>Rentabilité · 15 %</td><td class="num">4</td><td class="num">2</td><td class="num">3</td></tr>
+          <tr><td>Problématique · 10 %</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
+          <tr><td>Légalité · 10 %</td><td class="num">3</td><td class="num">4</td><td class="num">5</td></tr>
+          <tr><td><b>Score</b></td><td class="num">86</td><td class="num"><b>72</b></td><td class="num">67</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted" style="font-size:.84rem">Wasla perd en rentabilité (tarif fixé) et en faisabilité (station partenaire nécessaire). SkillBridge perd en valeur ajoutée : HackUp vend déjà des tests de code aux recruteurs.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>SCAMPER appliqué à Louagi</h3>
+      <ul class="clean" style="font-size:.88rem">
+        <li><b>Substituer</b> : la file physique par une file virtuelle.</li>
+        <li><b>Combiner</b> : une place ou le louage entier, dans la même appli.</li>
+        <li><b>Adapter</b> : WhatsApp, SMS et guichet pour ceux sans smartphone.</li>
+        <li><b>Modifier</b> : un écran en station avec le remplissage de chaque louage.</li>
+        <li><b>Autre usage</b> : les données de trajets pour organiser la station.</li>
+        <li><b>Éliminer</b> : rabatteurs et surenchère ; tarif officiel affiché, frais fixe.</li>
+        <li><b>Réorganiser</b> : le chauffeur voit sa liste et part dès que c’est plein.</li>
+      </ul>
+      <h4>Système</h4>
+      <div class="flow"><span>Appli, WhatsApp, guichet</span><i>→</i><span>Réservation (place ou louage entier)</span><i>→</i><span>Tablette en station</span><i>→</i><span>Wasla Pro chauffeur</span><i>→</i><span>Départ plein</span><i>→</i><span>Trajet partagé avec la famille</span></div>
+    </div>
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>MVP (deux week-ends)</h3>
+      <ul class="clean" style="font-size:.9rem">
+        <li>Une station partenaire, la ligne Tunis–Sousse (bande rouge).</li>
+        <li>Réservation par WhatsApp et tablette en station, puis l’appli.</li>
+        <li>5 chauffeurs volontaires, premier mois de Wasla Pro gratuit.</li>
+        <li>Paiement des frais en ligne ou en espèces au guichet.</li>
+      </ul>
+      <h3>Assomptions à valider</h3>
+      <ul class="clean" style="font-size:.9rem">
+        <li>Au moins 60 % des voyageurs paieraient 1 DT pour réserver.</li>
+        <li>5 chauffeurs acceptent les places réservées.</li>
+        <li>Un gérant accepte une tablette et un pilote dans sa station.</li>
+        <li>Moins de 10 % de réservations non honorées.</li>
+        <li>240 réservations par jour sont atteignables dans une grande station.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BMC ============ -->
+<section id="bmc">
+  <div class="sec-head">
+    <span class="eyebrow">06 · Business Model Canvas</span>
+    <h2>Le BMC de Wasla, et qui le présente</h2>
+    <p class="muted">Un seul trajet, trois acteurs : le voyageur et le chauffeur paient, la station gagne un flux ordonné. Le tarif du louage n’est jamais touché : Wasla vit de frais fixes et connus.</p>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--des)"></i>Désirabilité · blocs 1–4 · Omar (1, 2) puis Tawfik (3, 4)</span>
+    <span><i style="background:var(--fai)"></i>Faisabilité · blocs 6–8 · Rayen</span>
+    <span><i style="background:var(--via)"></i>Viabilité · blocs 5 et 9 · Khaled</span>
+  </div>
+  <div class="bmc">
+    <div class="blk b8 d-fai"><div class="bh"><h4>Partenaires clés</h4><span class="bn">8</span></div>
+      <ul><li>Gérants de stations</li><li>Autorités de transport régionales</li><li>Représentants des propriétaires de louages</li><li>Paiement : D17, e-dinar, cartes</li><li>Opérateurs SMS, universités</li></ul>
+      <span class="who">Rayen</span></div>
+    <div class="blk b6 d-fai"><div class="bh"><h4>Activités clés</h4><span class="bn">6</span></div>
+      <ul><li>Développer l’appli et Wasla Pro</li><li>Signer les stations, recruter les chauffeurs</li><li>Service client, conformité</li></ul>
+      <span class="who">Rayen</span></div>
+    <div class="blk b7 d-fai"><div class="bh"><h4>Ressources clés</h4><span class="bn">7</span></div>
+      <ul><li>Plateforme et attribution des places</li><li>Équipe fondatrice GLSI</li><li>Conventions avec les stations</li><li>Agents en station</li></ul>
+      <span class="who">Rayen</span></div>
+    <div class="blk b2 d-des"><div class="bh"><h4>Proposition de valeur</h4><span class="bn">2</span></div>
+      <ul><li><b>Voyageur</b> : place garantie, départ connu, tarif officiel, famille prévenue</li><li><b>Chauffeur</b> : départ plus rapide, plus de rotations, liste de passagers</li><li><b>Station</b> : flux ordonné, données de fréquentation</li></ul>
+      <span class="who">Omar</span></div>
+    <div class="blk b4 d-des"><div class="bh"><h4>Relations clients</h4><span class="bn">4</span></div>
+      <ul><li>Libre-service, support WhatsApp 7 j / 7</li><li>Pass Campus pour les étudiants</li><li>Communauté et formation des chauffeurs</li></ul>
+      <span class="who">Tawfik</span></div>
+    <div class="blk b3 d-des"><div class="bh"><h4>Canaux</h4><span class="bn">3</span></div>
+      <ul><li>Appli Android et iOS</li><li>WhatsApp et SMS</li><li>Guichet et tablette en station</li><li>Ambassadeurs campus, TikTok, Instagram, affiches QR</li></ul>
+      <span class="who">Tawfik</span></div>
+    <div class="blk b1 d-des"><div class="bh"><h4>Segments clients</h4><span class="bn">1</span></div>
+      <ul><li><b>Payeurs directs</b> : voyageurs réguliers (étudiants, salariés, familles)</li><li><b>Payeurs B2B</b> : chauffeurs de louage (abonnement Pro)</li><li><b>Payeur tiers</b> : annonceurs (écran en station)</li><li><b>Partenaires non payeurs</b> : stations</li><li>Type : plateforme multi-face</li></ul>
+      <span class="who">Omar</span></div>
+    <div class="blk b9 d-via"><div class="bh"><h4>Structure de coûts</h4><span class="bn">9</span></div>
+      <ul><li><b>Lancement 48 000 DT</b> : appli et back-office 18 000, fonds de roulement 12 000, marketing 9 000, tablettes et écran 6 000, juridique 3 000</li><li><b>Charges fixes</b> : 9 500 DT par mois en année 1, puis 16 000 et 26 000</li><li><b>Variables</b> : paiement et SMS, 0,12 DT par réservation</li></ul>
+      <span class="who">Khaled</span></div>
+    <div class="blk b5 d-via"><div class="bh"><h4>Sources de revenus</h4><span class="bn">5</span></div>
+      <ul><li><b>Réservation</b> : 1 DT par place, 0,50 DT avec le Pass Campus (0,68 DT net en moyenne)</li><li><b>Louage entier</b> : 5 DT par réservation de groupe</li><li><b>Wasla Pro</b> : 25 DT par mois et par chauffeur</li><li><b>Écran en station</b> : 600 DT par mois</li><li><b>Seuil</b> : ≈ 7 100 réservations par mois (240 par jour dans une station), avec 150 chauffeurs Pro et un écran, atteint vers le mois 12</li></ul>
+      <span class="who">Khaled</span></div>
+  </div>
+  <p class="muted" style="font-size:.85rem">Scénario central : chiffre d’affaires 65 k, 258 k et 575 k DT sur trois ans ; résultat −49 k, +66 k, +263 k. Besoin de financement ≈ 100 000 DT. Prix, volumes et part d’étudiants sont des hypothèses à confirmer par le terrain.</p>
+</section>
+
+<!-- ============ TERRAIN ============ -->
+<section id="terrain">
+  <div class="sec-head">
+    <span class="eyebrow">07 · Validation terrain</span>
+    <h2>Le minimum à faire avant le jour J</h2>
+    <p class="muted">Les recherches prouvent que le cadre légal et le problème existent, pas qu’un voyageur paiera ni qu’une station acceptera. Une heure à Moncef Bey change la soutenance.</p>
+  </div>
+  <div class="grid3">
+    <div class="panel" style="display:grid;gap:8px">
+      <h3>Station Moncef Bey · 1 h de comptage</h3>
+      <ol style="margin:0;padding-left:1.2em;font-size:.86rem;display:grid;gap:3px">
+        <li>Combien de louages partent vers Sousse en une heure ?</li>
+        <li>Combien de temps attend un voyageur, en moyenne ?</li>
+        <li>Combien de voyageurs attendent en même temps ?</li>
+        <li>Le gérant : accepteriez-vous une tablette et un pilote ?</li>
+        <li>Une autorisation est-elle nécessaire pour réserver ?</li>
+      </ol>
+    </div>
+    <div class="panel" style="display:grid;gap:8px">
+      <h3>10 chauffeurs · 10 min</h3>
+      <ol style="margin:0;padding-left:1.2em;font-size:.86rem;display:grid;gap:3px">
+        <li>Combien de temps attendez-vous pour remplir ?</li>
+        <li>Combien d’allers-retours par jour ?</li>
+        <li>Accepteriez-vous des places réservées à l’avance ?</li>
+        <li>Paieriez-vous 25 DT par mois pour partir plein plus vite ?</li>
+        <li>Testeriez-vous gratuitement pendant un mois ?</li>
+      </ol>
+    </div>
+    <div class="panel" style="display:grid;gap:8px">
+      <h3>100 voyageurs · questionnaire</h3>
+      <ol style="margin:0;padding-left:1.2em;font-size:.86rem;display:grid;gap:3px">
+        <li>Combien de fois par mois prenez-vous un louage ?</li>
+        <li>Combien de temps attendez-vous en station ?</li>
+        <li>Paieriez-vous 1 DT pour réserver votre place ?</li>
+        <li>Comment payez-vous : espèces, carte, D17 ?</li>
+        <li>Partageriez-vous votre trajet avec un proche ?</li>
+      </ol>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.85rem">Demandez des faits passés plutôt que des avis (« la dernière fois que… »). Seuils de validation : 60 % de « oui » au 1 DT, 5 chauffeurs volontaires, l’accord d’une station. Ces chiffres remplacent les crochets de la slide MVP.</p>
+</section>
+
+<!-- ============ PITCH ============ -->
+<section id="pitch">
+  <div class="sec-head">
+    <span class="eyebrow">08 · Déroulé du pitch</span>
+    <h2>Qui parle, quand, et avec quelle phrase de transition</h2>
+    <p class="muted">Le deck compte 65 slides en 8 parties, dont 6 intercalaires rouges qui passent en deux secondes. Le pitch en présente 55 en 28 minutes environ, plus la révélation cinématique et la démo en direct ; les 10 autres restent en annexe. Règle d’or : le nom du gagnant n’est jamais prononcé avant la finale.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Temps</th><th>Séquence</th><th>Orateur</th><th>Slides</th><th>Phrase de transition</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0:00–1:30</td><td>Couverture, sommaire en 8 parties, équipe, démarche, grille</td><td><span class="who-tag">Khaled</span></td><td class="num">1–5</td><td class="quote">« Une seule idée a survécu. Laquelle ? Vous le saurez à la fin. Et je commence par mes trois idées. »</td></tr>
+        <tr><td class="num">1:30–4:00</td><td>SkillBridge, Qatra, Hirfa : visuel, problème, solution, valeur, avantages, score animé ; choix au clic</td><td><span class="who-tag">Khaled</span></td><td class="num">6–10</td><td class="quote">« Je garde… SkillBridge. De l’emploi à l’argent des PME : Tawfik. »</td></tr>
+        <tr><td class="num">4:00–6:30</td><td>FinPilot, InclusiveTunis, BioCycle + choix</td><td><span class="who-tag">Tawfik</span></td><td class="num">11–14</td><td class="quote">« Je garde… FinPilot. Passons aux services humains avec Rayen. »</td></tr>
+        <tr><td class="num">6:30–9:00</td><td>Hanan, Kraya, TraceChain + choix</td><td><span class="who-tag">Rayen</span></td><td class="num">15–18</td><td class="quote">« Je garde… Hanan. Et maintenant, la route : Omar. »</td></tr>
+        <tr><td class="num">9:00–11:30</td><td>Najah AI, Recyclo, puis Louagi en dernier + choix</td><td><span class="who-tag">Omar</span></td><td class="num">19–22</td><td class="quote">« Ma dernière idée, vous l’avez tous vécue… Je garde Louagi. Quatre idées, une seule place. »</td></tr>
+        <tr><td class="num">11:30–12:00</td><td>Récapitulatif des 4 finalistes</td><td><span class="who-tag">Tawfik</span></td><td class="num">23–24</td><td class="quote">« Première demi-finale. »</td></tr>
+        <tr><td class="num">12:00–13:30</td><td>Demi-finales en débat, verdict au clic</td><td><span class="who-tag">Tous</span></td><td class="num">25–26</td><td class="quote">Modérateurs : Tawfik puis Rayen. « La grille a tranché… » puis clic.</td></tr>
+        <tr><td class="num">13:30–14:30</td><td>Finale Louagi contre SkillBridge : débat, silence, clic</td><td><span class="who-tag">Tawfik</span></td><td class="num">27</td><td class="quote">« Le gagnant est… Louagi. Mais avant de le développer, nous avons tout vérifié. Et il change de nom. »</td></tr>
+        <tr><td class="num">14:30–15:45</td><td>Révélation cinématique (reveal.html, 60 s), puis slide Wasla</td><td><span class="who-tag">Omar</span></td><td class="num">28</td><td class="quote">« Voici Wasla. Il ne vient pas seul. »</td></tr>
+        <tr><td class="num">15:45–16:30</td><td>Combinaisons : Louagi + trois briques des autres finalistes</td><td><span class="who-tag">Omar</span></td><td class="num">29</td><td class="quote">« Pourquoi ce projet ? Chacun de nous a sa raison. »</td></tr>
+        <tr><td class="num">16:30–17:30</td><td>Pourquoi Wasla : décision collective, une raison par membre</td><td><span class="who-tag">Omar</span> <span class="who-tag">Tawfik</span> <span class="who-tag">Rayen</span> <span class="who-tag">Khaled</span></td><td class="num">30</td><td class="quote">« Voici comment nous l’avons affiné. Tawfik. »</td></tr>
+        <tr><td class="num">17:30–18:45</td><td>Carte mentale, SCAMPER, puis les trois versions Louagi → Wasla (86 auto-évalué → 72 vérifié)</td><td><span class="who-tag">Tawfik</span> <span class="who-tag">Rayen</span></td><td class="num">31–33</td><td class="quote">« Moins spectaculaire, mais défendable. Voyons son business model. »</td></tr>
+        <tr><td class="num">18:45–19:30</td><td>Partie 05 : le canevas coloré par les 3 éléments essentiels</td><td><span class="who-tag">Omar</span></td><td class="num">34–35</td><td class="quote">« Le même canevas se lit aussi en quatre axes. Tawfik. »</td></tr>
+        <tr><td class="num">19:30–21:15</td><td>Les 4 axes, segments par type de revenu, puis le canevas bloc par bloc : désirabilité → faisabilité → viabilité, et le canevas complet</td><td><span class="who-tag">Tous</span></td><td class="num">36–41</td><td class="quote">« Voyons maintenant Wasla en détail, en commençant par le besoin. »</td></tr>
+        <tr><td class="num">21:15–22:30</td><td>Besoin, produit, côté chauffeur, légalité</td><td><span class="who-tag">Omar</span> <span class="who-tag">Tawfik</span> <span class="who-tag">Rayen</span></td><td class="num">42–43, 45–47</td><td class="quote">« Omar, quel marché ? »</td></tr>
+        <tr><td class="num">22:30–23:30</td><td>Marché et concurrence</td><td><span class="who-tag">Omar</span></td><td class="num">48–49</td><td class="quote">« Personne n’a digitalisé le louage. Tawfik, montre-leur. »</td></tr>
+        <tr><td class="num">23:30–25:00</td><td>Démo en direct (Tawfik) : le jury réserve, le louage se remplit et part ; puis l’identité (Omar)</td><td><span class="who-tag">Tawfik</span> <span class="who-tag">Omar</span></td><td class="num">démo, 50–51</td><td class="quote">« Huit places, zéro minute d’attente. Rayen, comment arrive-t-on à la première ligne ? »</td></tr>
+        <tr><td class="num">25:00–26:00</td><td>Mise sur le marché, MVP</td><td><span class="who-tag">Rayen</span></td><td class="num">53, 56</td><td class="quote">« Passons aux chiffres. Khaled. »</td></tr>
+        <tr><td class="num">26:00–27:00</td><td>Finances : seuil de 240 réservations par jour, besoin de 100 000 DT</td><td><span class="who-tag">Khaled</span></td><td class="num">58, 62</td><td class="quote">« Pour conclure. »</td></tr>
+        <tr><td class="num">27:00–27:45</td><td>Prochaines étapes, phrase finale à quatre</td><td><span class="who-tag">Khaled</span> + tous</td><td class="num">65</td><td class="quote">Ensemble : « Réserve. Voyage. Wasla. »</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Slides en annexe : à sauter, à garder pour les questions</h3>
+      <div class="scroll" style="border:0">
+      <table>
+        <thead><tr><th>N°</th><th>Slide</th><th>Qui la sort</th><th>Si le jury demande…</th></tr></thead>
+        <tbody>
+          <tr><td class="num">44</td><td>Personas</td><td><span class="who-tag">Omar</span></td><td>« Qui sont vos utilisateurs ? »</td></tr>
+          <tr><td class="num">52</td><td>La marque en action</td><td><span class="who-tag">Omar</span></td><td>« Comment allez-vous communiquer ? »</td></tr>
+          <tr><td class="num">54</td><td>Marketing mix 4P</td><td><span class="who-tag">Khaled</span></td><td>« Quelle est votre stratégie marketing ? »</td></tr>
+          <tr><td class="num">55</td><td>Croissance jusqu’aux 24 gouvernorats</td><td><span class="who-tag">Omar</span></td><td>« Et après la première ligne ? »</td></tr>
+          <tr><td class="num">57</td><td>Faits, hypothèses, à valider</td><td><span class="who-tag">Khaled</span></td><td>« Qu’est-ce qui est prouvé ? »</td></tr>
+          <tr><td class="num">59</td><td>Tarification</td><td><span class="who-tag">Khaled</span></td><td>« Pourquoi 1 DT ? »</td></tr>
+          <tr><td class="num">60</td><td>Économie unitaire (0,68 DT net)</td><td><span class="who-tag">Khaled</span></td><td>« Combien gagnez-vous par trajet ? »</td></tr>
+          <tr><td class="num">61</td><td>Budget de lancement</td><td><span class="who-tag">Khaled</span></td><td>« Combien faut-il pour lancer ? »</td></tr>
+          <tr><td class="num">63</td><td>Trois scénarios</td><td><span class="who-tag">Khaled</span></td><td>« Et si personne ne réserve ? »</td></tr>
+          <tr><td class="num">64</td><td>Risques</td><td><span class="who-tag">Rayen</span></td><td>« Quels sont vos risques ? »</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted" style="font-size:.84rem">Pendant le pitch, passez ces slides en un clic sans les commenter. Pour les questions, allez-y directement par leur numéro.</p>
+    </div>
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Version courte : 20 minutes</h3>
+      <ul class="clean" style="font-size:.9rem">
+        <li><b>Idées</b> : 30 secondes par idée, 15 pour le choix. Gain : environ 3 min.</li>
+        <li><b>Méthode</b> : passez les slides 31 et 32 et dites une phrase sur SCAMPER. Gain : 1 min.</li>
+        <li><b>Démo</b> : touche F pour remplir le louage automatiquement, sans les téléphones du jury. Gain : 1 min.</li>
+        <li><b>Révélation</b> : gardez-la, c’est le moment fort ; coupez plutôt la slide 46 (côté chauffeur). Gain : 40 s.</li>
+      </ul>
+      <h3 style="margin-top:8px">Questions du jury : qui répond</h3>
+      <ul class="clean" style="font-size:.9rem">
+        <li><span class="who-tag">Tawfik</span> technique, méthode, grille, démo</li>
+        <li><span class="who-tag">Khaled</span> prix, seuil, budget, financement, scénarios</li>
+        <li><span class="who-tag">Rayen</span> légalité, stations, chauffeurs, risques</li>
+        <li><span class="who-tag">Omar</span> marché, concurrence, terrain, marque</li>
+      </ul>
+      <p class="muted" style="font-size:.84rem">Une personne répond, une autre complète en une phrase au maximum.</p>
+    </div>
+  </div>
+  <div class="qa">
+    <details><summary>« Est-ce légal de vendre des places de louage ? »</summary><p>Wasla ne vend pas le trajet : le tarif officiel est payé au chauffeur, comme aujourd’hui. Wasla réserve une place dans un louage autorisé, sur sa ligne, et facture seulement un frais de service, comme Inno ou Bolt pour le taxi. Le covoiturage privé payant est exclu, les colis reportés.</p></details>
+    <details><summary>« Les chauffeurs vont-ils accepter ? »</summary><p>Ils partent plus vite, font plus d’allers-retours et gardent leur tarif. Premier mois de Wasla Pro gratuit. Citez le nombre de chauffeurs volontaires trouvés à Moncef Bey.</p></details>
+    <details><summary>« Et si la station refuse ? »</summary><p>Pilote avec une seule station, qui y gagne un flux ordonné et des données de fréquentation. Aucun tarif n’est modifié. Les rabatteurs deviennent agents Wasla, payés à la réservation.</p></details>
+    <details><summary>« Pourquoi les gens paieraient-ils 1 DT ? »</summary><p>Une heure d’attente gagnée vaut bien plus qu’un café. Notre seuil de validation est de 60 % de « oui » au questionnaire ; donnez le chiffre obtenu.</p></details>
+    <details><summary>« Une appli de réservation de louage existe déjà sur GitHub. »</summary><p>Louaji est un prototype open source, sans entreprise derrière. L’idée est copiable ; notre barrière, ce sont les conventions signées avec les stations et le réseau de chauffeurs.</p></details>
+    <details><summary>« Pourquoi pas SkillBridge, plus simple à construire ? »</summary><p>Après vérification, SkillBridge tombe à 67 : HackUp vend déjà des tests de code aux recruteurs tunisiens, et le marché payant est saisonnier. Nous avons gardé sa force, la cible étudiante, dans le Pass Campus.</p></details>
+    <details><summary>« Vous perdez 49 000 DT la première année. »</summary><p>Parce que le seuil, 240 réservations par jour dans une station, n’est atteint que vers le mois 12. Le besoin de financement est d’environ 100 000 DT : label Startup Act, prêt d’honneur, concours. Le résultat devient positif en année 2 avec trois stations.</p></details>
+  </div>
+</section>
+
+<!-- ============ CORRECTIONS ============ -->
+<section id="nettoyage">
+  <div class="sec-head">
+    <span class="eyebrow">09 · Le dossier Wasla</span>
+    <h2>Ce qui a changé par rapport au dossier</h2>
+    <p class="muted">Le dossier Wasla a servi de base : les 12 idées, le tournoi, la marque. Voici ce que la vérification a corrigé, pour que tout le monde défende la même version.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Action</th><th>Élément du dossier</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st del">Retirer</span></td><td>Le covoiturage privé payant</td><td>Transport rémunéré sans autorisation : illégal. Le « trajet partagé » devient le suivi du trajet par la famille.</td></tr>
+        <tr><td><span class="st mov">Reporter</span></td><td>Les colis (Hirfa) et les points de fidélité (Recyclo)</td><td>Colis : régime du transport de marchandises, à confirmer. Points : garder un premier produit simple.</td></tr>
+        <tr><td><span class="st mov">Corriger</span></td><td>Les poids de la grille (Besoin 20 %, Faisabilité 15 %…)</td><td>On utilise les poids du professeur : Faisabilité 20 %, Besoin, Valeur, Marché, Rentabilité 15 %, Problématique et Légalité 10 %.</td></tr>
+        <tr><td><span class="st mov">Corriger</span></td><td>Wasla à 91,4 / 100</td><td>Ajouter des briques n’augmente pas un score. Après vérification : 72 pour Wasla réservation, 67 pour SkillBridge.</td></tr>
+        <tr><td><span class="st mov">Corriger</span></td><td>Le modèle de revenus (commission colis incluse)</td><td>Réservation seule : 1 DT par place, 5 DT par louage entier, 25 DT par mois pour le chauffeur, écran 600 DT. Seuil ≈ 240 réservations par jour.</td></tr>
+        <tr><td><span class="st keep">Garder</span></td><td>Les 12 idées, le tournoi, la marque de Louagi</td><td>Wasla hérite de l’identité de Louagi : rouge louage, bleu nuit, safran, Archivo, carré arrondi.</td></tr>
+        <tr><td><span class="st add">Ajouter</span></td><td>Slides légalité et notes vérifiées, révélation cinématique, démo en direct</td><td>Ce qui répond aux questions du jury avant qu’il les pose, et ce qui rend le pitch mémorable.</td></tr>
+        <tr><td><span class="st add">Règle</span></td><td>Le suspense</td><td>Ni la couverture, ni le sommaire, ni les orateurs ne nomment le gagnant avant la finale.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ LIVRABLES ============ -->
+<section id="livrables">
+  <div class="sec-head">
+    <span class="eyebrow">10 · Suivi</span>
+    <h2>Livrables de chaque membre</h2>
+    <p class="muted">Les cases restent enregistrées dans ce navigateur seulement, pas pour les autres membres.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Livrable</th><th>Khaled</th><th>Tawfik</th><th>Rayen</th><th>Omar</th></tr></thead>
+      <tbody id="checklist"></tbody>
+    </table>
+  </div>
+  <div class="panel" style="display:grid;gap:8px">
+    <h3>Formules à copier</h3>
+    <p style="font-size:.9rem"><b>Problème</b> : « [Cible] a besoin de [besoin] parce que [constat], mais aujourd'hui [obstacle]. »</p>
+    <p style="font-size:.9rem"><b>Question design thinking</b> : « Comment pourrions-nous aider [cible] à [action] sans [frein] ? »</p>
+    <p style="font-size:.9rem"><b>Hypothèse</b> : « Nous pensons que [cible] fera [comportement]. Nous le saurons si [mesure chiffrée]. »</p>
+  </div>
+</section>
+
+<footer>Données reprises du dossier Wasla (12 idées, marques, personas, MVP) et vérifiées : loi 2004-33 et Journal officiel 2010 pour le louage, arrêtés tarifaires du ministère du Transport, INS pour le chômage des diplômés, prix publics des concurrents. Les volumes, prix et le seuil de rentabilité sont des hypothèses à confirmer par le comptage à Moncef Bey et le questionnaire.</footer>
+</div>
+
+<script>
+const W=[15,10,20,15,15,10,15];
+const CRIT=["Besoin réel","Problématique","Faisabilité","Valeur ajoutée","Marché","Légalité","Rentabilité"];
+const SHORT=["Besoin","Probl.","Faisab.","Valeur","Marché","Légal.","Renta."];
+const scoreW=s=>Math.round(s.reduce((a,v,i)=>a+v*W[i],0)/5);
+const scoreE=s=>s.reduce((a,v)=>a+v,0);
+function decide(s){
+  if(s[0]<3||s[5]<3) return ["Éliminé (critère éliminatoire)","ko"];
+  const x=scoreW(s);
+  if(x>=80) return ["Candidat fort","ok"];
+  if(x>=65) return ["Retenir avec améliorations","mid"];
+  if(x>=50) return ["Faiblesses importantes","ko"];
+  return ["Rejeter","ko"];
+}
+const MEMBERS=[{"name":"Khaled","dom":"Viabilité & finances","pitch":"Présente en 1er, porte les chiffres : BMC blocs 5 et 9, prix, finances, scénarios. Conclut le pitch.","pick":"SkillBridge","why":"Meilleur score de ses trois idées (81) : 100 % logiciel, et une douleur que l’équipe vit elle-même (trouver un PFE). Qatra (73) demande du matériel et un service après-vente rural ; Hirfa (67) bute sur la logistique export.","dt":["Sondage auprès de 40 étudiants de l'IIT et de 5 tech leads","Le problème n'est pas le manque de CV mais le manque de preuves","Banque de sujets, passeport, tests, défis d'entreprise","Banque de sujets partagée + un test pratique","10 entreprises publient, 50 étudiants passent le test"]},
+ {"name":"Tawfik","dom":"Méthode, technique & modération","pitch":"Ouvre la présentation, explique la grille, modère les débats du tournoi et annonce le gagnant. BMC blocs 3 et 4.","pick":"FinPilot","why":"FinPilot (74) répond à une douleur mensuelle et chiffrable chez toutes les PME, sans matériel. InclusiveTunis (68) n’a pas de payeur clair ; BioCycle (68) est saisonnier et logistique.","dt":["6 entretiens avec des gérants de PME","Le problème est la visibilité, pas la comptabilité","Relances automatiques, prévision, affacturage, alertes","Tableur + modèles de relance WhatsApp","5 PME pendant un mois, montant récupéré mesuré"]},
+ {"name":"Rayen","dom":"Faisabilité & juridique","pitch":"Présente en 3e, modère la 2e demi-finale, porte la légalité de Wasla et les blocs 6, 7 et 8 du BMC.","pick":"Hanan","why":"Hanan (74) : un besoin émotionnel fort et des familles de la diaspora prêtes à payer. Kraya (71) coûte cher à vérifier ; TraceChain (67) fait face à OliveTrace.","dt":["Appels avec 6 familles de la diaspora","La confiance est le vrai produit","Visite, rapport photo, téléassistance, club","Service manuel via WhatsApp","5 familles pendant un mois"]},
+ {"name":"Omar","dom":"Marché & pitch lead","pitch":"Présente en 4e, garde le meilleur pour la fin (Louagi), révèle Wasla, porte marché, concurrence, marque et blocs 1 et 2.","pick":"Louagi","why":"Louagi (86) : le meilleur score des douze, une douleur que tout le monde a vécue en station, et un paiement à chaque trajet. Recyclo (77) a des marges minces ; Najah AI (74) affronte les IA gratuites.","dt":["Observer la station Moncef Bey un vendredi","L'attente vient du manque d'information","Réservation, file virtuelle, affichage, colis","Réservation WhatsApp + tableau des départs","Ligne Tunis–Sousse pendant 2 week-ends"]}];
+const IDEAS=[{"o":0,"name":"SkillBridge","slogan":"Des compétences déclarées aux compétences prouvées.","sector":"HRTech · Emploi des jeunes","problem":"Les PME informatiques ont besoin de repérer les juniors réellement compétents, et les étudiants de trouver un PFE adapté, parce que les CV ne prouvent rien et que la recherche passe par le réseau personnel.","solution":"Les étudiants trouvent des sujets de PFE publiés gratuitement par les entreprises et construisent un passeport de compétences vérifié (projets, tests pratiques). Les entreprises paient pour présélectionner les juniors sur preuves. Fusion de SkillBridge et Stagi.","cible":"PME, ESN et startups IT (payeurs) ; étudiants en fin de cycle et jeunes diplômés (gratuit) ; universités (partenaires)","persona":"Mariem, 22 ans, Étudiante GLSI, Ariana : « J'ai envoyé 30 candidatures pour mon PFE et reçu 2 réponses. »","conc":"Keejob (annonces + tests), Staget (stages, analyse de CV), HackUp, LinkedIn","innov":"Le seul à relier sujet de PFE, preuve de compétence et recrutement dans un même parcours.","rev":"Abonnement entreprise · Tests personnalisés · Partenariats universités","feas":"100 % logiciel, notre cœur de métier ; MVP (banque de sujets + passeport + 3 tests) faisable en 6 semaines.","risk":"Entreprises qui ne paient pas pour l'évaluation ; triche aux tests","legal":"Le candidat ne paie jamais (pas de placement rémunéré) ; déclaration INPDP pour les données des candidats.","sys":["Sujets PFE des entreprises","Défis et tests","Passeport de preuves","Tableau recruteur","Décision humaine"],"mm":["PFE introuvables","CV non prouvés","PME IT","Défis","Passeport","Abonnement"],"alt":["Défis publiés par les entreprises, recrutement sur solution","Vitrine de portfolios pour les universités","Évaluation à la demande facturée à l'unité"],"mvp":"Banque de sujets PFE + passeport de compétences + 3 tests (web, mobile, QA) pour une université","hyp":["Les entreprises publient leurs sujets gratuitement","Elles paient 399 TND/mois pour des profils vérifiés","Les tech leads font confiance aux tests","Les universités relaient la plateforme"],"vis":"Étudiante présentant son projet sur écran devant un tech lead","b":["#E8590C","#F2C14E","#FFF6EC"],"mono":"SB","logo":"Un pont posé sur deux piles, un soleil validé au-dessus.","s":[4,4,5,4,4,4,3]},
+ {"o":0,"name":"Qatra","slogan":"Chaque goutte compte.","sector":"AgriTech · Eau","problem":"Les petits agriculteurs de Kairouan ont besoin de savoir quand et combien irriguer parce que l'eau devient rare et chère et qu'ils arrosent sans mesure.","solution":"Kit de sondes d'humidité à bas coût et conseils d'irrigation envoyés par SMS en arabe, pour les petits agriculteurs sans smartphone. On commence par le conseil SMS sans matériel, les sondes viennent ensuite. Fusion de Qatra et AquaSense.","cible":"Petites exploitations irriguées, groupements de développement agricole","persona":"Salah, 58 ans, Agriculteur, Kairouan : « Je n'ai pas de smartphone. J'arrose comme mon père arrosait. »","conc":"Solutions AgriTech (ex. RoboCare), Conseil public agricole, Habitudes traditionnelles","innov":"Fonctionne sans smartphone ni internet, en arabe, à prix local.","rev":"Vente de kits · Abonnement conseil · Contrats ONG / État","feas":"On commence par des conseils SMS basés sur la météo, sans matériel ; les sondes n'arrivent qu'après validation.","risk":"Coût du kit trop élevé ; vol ou casse ; composants importés","legal":"Homologation des équipements radio à prévoir ; rien d'interdit.","sys":["Sonde d’humidité","Relevé météo","Calcul des besoins","SMS en arabe","Suivi de la parcelle"],"mm":["Eau rare","Petits agriculteurs","Kairouan","SMS","Sondes","GDA"],"alt":["Conseil SMS basé uniquement sur la météo, sans capteur","Location de capteurs via les groupements","Formation + calendrier papier d'irrigation"],"mvp":"Service SMS météo + conseil d'arrosage, sans matériel","hyp":["Les agriculteurs suivent un conseil SMS","Le kit peut descendre sous 150 DT","L'économie d'eau dépasse 20 %","Un financeur subventionne les kits"],"vis":"Goutte d'eau sur une jeune pousse, macro","b":["#1677C9","#F2B134","#EEF6FC"],"mono":"QA","logo":"Une goutte pleine, un reflet et un soleil.","s":[5,4,3,4,3,4,3]},
+ {"o":0,"name":"Hirfa","slogan":"Le geste tunisien, au monde.","sector":"E-commerce · Artisanat","problem":"Les artisans tunisiens ont besoin d'accéder directement aux clients étrangers parce que les intermédiaires captent l'essentiel de la marge et que l'export les dépasse.","solution":"Boutique en ligne qui vend l'artisanat tunisien directement à la diaspora et aux amateurs étrangers, avec l'histoire de chaque artisan et une expédition groupée.","cible":"Diaspora, décorateurs, amateurs d'artisanat ; artisans","persona":"Mabrouka, 49 ans, Tisseuse de margoum, Kairouan : « Le bazar me paie cinq fois moins que le prix en vitrine. »","conc":"Grandes marketplaces artisanales, Bazars et intermédiaires, Boutiques de créateurs","innov":"Traçabilité de l'artisan et prix juste affiché.","rev":"Commission · Frais logistiques · B2B décoration","feas":"Marketplace + transitaire ; photos et catalogage à produire.","risk":"Délais artisans ; casse ; paiement en devises","legal":"Registre de commerce, formalités douanières ; paiements en devises encadrés par la BCT.","sys":["Atelier de l’artisan","Fiche et histoire","Boutique en ligne","Expédition groupée","Client de la diaspora"],"mm":["Marges captées","Artisans","Diaspora","Histoires","Export","Juste prix"],"alt":["Pop-up stores avec la diaspora","Vente B2B aux décorateurs et hôtels","Box mensuelle par abonnement"],"mvp":"Boutique de 20 pièces de 5 artisans, expédition groupée","hyp":["La diaspora paie le juste prix + l'envoi","Les artisans tiennent les délais","La logistique reste sous 25 % du prix","Le paiement en devises est faisable"],"vis":"Potier de Nabeul façonnant une jarre, poussière dorée","b":["#B5562B","#E0A458","#FAF3EA"],"mono":"HI","logo":"Une jarre tunisienne et son motif de kilim.","s":[3,4,3,3,4,4,3]},
+ {"o":1,"name":"FinPilot","slogan":"Votre trésorerie, sans surprise.","sector":"FinTech · PME","problem":"Les patrons de petites entreprises ont besoin de savoir combien d'argent ils auront le mois prochain et de récupérer leurs factures impayées parce que les retards de paiement les mettent en difficulté sans prévenir.","solution":"Tableau de bord de trésorerie pour TPE et PME : prévision des encaissements, relances automatiques des factures impayées par WhatsApp et e-mail, alertes avant les fins de mois difficiles.","cible":"TPE et PME (commerce, services, BTP), cabinets d'expertise comptable","persona":"Slim, 47 ans, Gérant d'une entreprise de climatisation, Sfax : « Mes clients me paient à 90 jours, moi je paie mes fournisseurs à 30. »","conc":"Excel et cahiers, Logiciels de gestion commerciale locaux, Outils étrangers de prévision de trésorerie","innov":"Relances en darija par WhatsApp et prévision lisible en un seul écran.","rev":"Abonnement mensuel · Licence cabinets comptables · Commission partenaires affacturage","feas":"Logiciel pur : import des factures (Excel), relances WhatsApp et e-mail, prévision simple ; faisable par l'équipe.","risk":"Adoption lente par les patrons ; concurrence des logiciels locaux","legal":"Ni banque ni crédit : simple outil de gestion. Données financières sensibles (INPDP).","sys":["Factures et banque","Prévision des encaissements","Relances WhatsApp","Alertes de fin de mois","Tableau du patron"],"mm":["Retards de paiement","TPE et PME","Trésorerie","Relances","Alertes","Abonnement"],"alt":["Relance assurée par un humain, facturée au succès","Module intégré aux logiciels comptables existants","Mise en relation avec des sociétés d'affacturage"],"mvp":"Import Excel des factures + relances WhatsApp automatiques + prévision à 30 jours","hyp":["Les patrons acceptent d'importer leurs factures","Une relance automatique accélère le paiement","79 TND/mois est un prix acceptable","Les comptables recommandent l'outil"],"vis":"Gérant de PME consultant son téléphone dans son atelier, lumière naturelle","b":["#1F6F5C","#7FD1B9","#F1F8F5"],"mono":"FP","logo":"Une courbe qui monte dans un carré arrondi.","s":[4,4,4,3,4,4,3]},
+ {"o":1,"name":"InclusiveTunis","slogan":"La Tunisie, accessible à tous.","sector":"Tourisme inclusif · Accessibilité","problem":"Les personnes à mobilité réduite ont besoin de savoir avant de se déplacer si un lieu est réellement accessible parce que les informations actuelles sont absentes ou trompeuses.","solution":"Carte des hôtels, restaurants et sites culturels audités sur place pour leur accessibilité, avec des parcours culturels accessibles réservables. Fusion d'AccessiMap et TuniVerse.","cible":"Personnes à mobilité réduite, seniors, familles avec poussette ; établissements touristiques ; agences","persona":"Walid, 34 ans, En fauteuil roulant, Tunis : « Le restaurant disait « accessible ». Il y avait trois marches. »","conc":"Applis collaboratives étrangères, Guides touristiques, Associations locales","innov":"Audits faits sur place avec mesures, pas des avis déclaratifs.","rev":"Abonnement établissement · Audits et label · Parcours pour agences","feas":"Appli + audits terrain avec une grille standard ; faisable mais demande du temps de visite.","risk":"Informations obsolètes ; établissements qui ne paient pas","legal":"Aucun obstacle ; s'aligner sur la réglementation de l'accessibilité (ministère de l'Équipement).","sys":["Audit sur place","Fiche d’accessibilité","Carte publique","Parcours réservables","Mise à jour"],"mm":["Information absente","PMR et familles","Hôtels, sites","Audits","Parcours","Tourisme"],"alt":["Label « Accessible vérifié » vendu aux hôtels","Circuits accessibles pour agences de voyages","Audit de conformité pour les municipalités"],"mvp":"Carte de 50 lieux audités à Tunis + 2 parcours culturels accessibles","hyp":["Les établissements paient pour être audités","Les utilisateurs signalent les changements","Les agences achètent des parcours","Un audit coûte moins de 40 DT"],"vis":"Visiteur en fauteuil devant une porte bleue de Sidi Bou Saïd","b":["#1D5FA8","#2A9D8F","#FBF8F1"],"mono":"IT","logo":"Un repère de carte avec le pictogramme d’accessibilité.","s":[4,4,4,3,3,4,2]},
+ {"o":1,"name":"BioCycle","slogan":"Le résidu des uns, la ressource des autres.","sector":"Économie circulaire · Oléicole","problem":"Les huileries de Sfax ont besoin d'écouler leurs résidus de trituration parce qu'ils encombrent leurs sites et polluent, alors que des industriels pourraient les acheter.","solution":"Place de marché qui met en relation les huileries avec les acheteurs de leurs sous-produits (grignons, noyaux, margines traitées) : chaufferies, briqueteries, cosmétique, compost.","cible":"Huileries (vendeurs), industriels et agriculteurs (acheteurs)","persona":"Hédi, 52 ans, Gérant d'huilerie, Sfax : « Les grignons s'entassent derrière le moulin jusqu'à l'été. »","conc":"Intermédiaires informels, Grignonneries, Programmes publics de valorisation","innov":"Prix transparents et traçabilité environnementale pour chaque lot.","rev":"Commission sur transaction · Abonnement acheteur · Certificats de valorisation","feas":"Une marketplace logicielle suffit au départ ; logistique et contrôle qualité restent délicats.","risk":"Qualité variable des lots ; réglementation des déchets","legal":"Transport de déchets et rejets de margines réglementés (ANPE, ANGed) : agréments à vérifier.","sys":["Huilerie","Annonce de lot","Mise en relation","Enlèvement","Acheteur industriel"],"mm":["Résidus polluants","Huileries de Sfax","Grignons","Briqueteries","Logistique","Commission"],"alt":["Collecte groupée payée par les huileries","Unité de compostage locale","Certificat environnemental pour l'export"],"mvp":"Annonces de lots + mise en relation pour 10 huileries de Sfax","hyp":["Les industriels achètent régulièrement","Les huileries paient une commission","Le transport reste rentable sous 50 km","Les agréments sont obtenables"],"vis":"Tas de grignons devant une huilerie au coucher du soleil","b":["#3A7D44","#9BC53D","#F2F7EE"],"mono":"BC","logo":"Une boucle fléchée qui enferme une feuille.","s":[4,4,3,4,3,3,3]},
+ {"o":2,"name":"Hanan","slogan":"Prendre soin, à la maison.","sector":"Silver economy · Services à domicile","problem":"Les familles, notamment de la diaspora, ont besoin d'une aide à domicile fiable pour leurs parents âgés parce qu'elles ne peuvent pas être présentes et ne font pas confiance au recrutement informel.","solution":"Réservation d'auxiliaires de vie formées et vérifiées pour les personnes âgées, avec un compte rendu envoyé à la famille après chaque visite, même à l'étranger.","cible":"Familles urbaines, diaspora tunisienne, seniors autonomes","persona":"Sami, 44 ans, Ingénieur à Lyon : « Ma mère vit seule à Monastir. J'y pense tous les jours. »","conc":"Recrutement informel, Infirmiers libéraux, Agences de placement","innov":"Compte rendu systématique à la famille et auxiliaires formées.","rev":"Commission horaire · Abonnement famille · Formation","feas":"Plateforme de réservation + réseau d'auxiliaires à recruter et former.","risk":"Incident avec un senior ; turnover des auxiliaires","legal":"Société de services, déclaration CNSS des auxiliaires ; aucun acte médical.","sys":["Réservation par la famille","Auxiliaire vérifiée","Visite à domicile","Compte rendu","Famille rassurée"],"mm":["Parents âgés seuls","Diaspora","Auxiliaires","Confiance","Comptes rendus","Abonnement"],"alt":["Téléassistance avec bouton d'alerte","Club de jour pour seniors","Formation certifiante d'auxiliaires"],"mvp":"Réservation WhatsApp + 5 auxiliaires formées à Monastir","hyp":["La diaspora paie 25 € par visite","Des auxiliaires qualifiées acceptent le modèle","Le compte rendu crée la confiance","Le bouche-à-oreille diaspora fonctionne"],"vis":"Auxiliaire et grand-mère riant autour d'un thé, salon tunisien","b":["#C8553D","#588B8B","#FFF5EC"],"mono":"HA","logo":"Une maison au toit arrondi qui abrite un cœur.","s":[4,4,4,4,3,4,3]},
+ {"o":2,"name":"Kraya","slogan":"Un toit vérifié, une année sereine.","sector":"PropTech · Logement étudiant","problem":"Les étudiants qui partent étudier dans une autre ville ont besoin d'un logement vérifié et abordable parce que les annonces actuelles sont peu fiables et les arnaques fréquentes.","solution":"Annonces de logements étudiants vérifiées par visite physique, visite vidéo, contrat type et mise en relation pour la colocation.","cible":"Étudiants venus d'autres villes, parents, propriétaires","persona":"Aziz, 19 ans, Étudiant venu de Tataouine : « J'ai payé une avance pour un studio qui n'existait pas. »","conc":"Sites de petites annonces, Groupes Facebook, Agences immobilières","innov":"Chaque logement est visité avant publication.","rev":"Frais de réservation · Annonces premium · Assurance partenaire","feas":"Plateforme simple, mais la vérification physique exige une équipe terrain.","risk":"Statut d'intermédiaire ; litiges propriétaires / locataires","legal":"Intermédiation immobilière encadrée : statut d'agent ou simple éditeur d'annonces à clarifier.","sys":["Annonce du propriétaire","Visite de vérification","Visite vidéo","Contrat type","Étudiant installé"],"mm":["Arnaques","Étudiants","Rentrée","Vérification","Colocation","Frais de service"],"alt":["Garantie de loyer pour rassurer les propriétaires","Gestion de résidences étudiantes en sous-location","Annuaire d'avis sur les propriétaires"],"mvp":"20 logements vérifiés à Ariana avec visite vidéo","hyp":["Les étudiants paient des frais de service","Les propriétaires acceptent la visite","Vérifier coûte moins de 15 DT par logement","Le statut d'éditeur suffit juridiquement"],"vis":"Colocataires riant dans une cuisine lumineuse","b":["#E2445C","#F6AE2D","#FFF0F2"],"mono":"KR","logo":"Une maison avec une serrure en forme de clé.","s":[5,4,3,3,4,3,3]},
+ {"o":2,"name":"TraceChain","slogan":"L'origine, prouvée.","sector":"AgriTech · Export","problem":"Les stations de conditionnement de dattes ont besoin de réunir vite les preuves d'origine et de conservation de chaque lot parce que les importateurs les exigent et que tout est encore sur papier.","solution":"Traçabilité des lots de dattes et d'huile d'olive pour l'export : origine, conditionnement et température pendant le transport, réunis dans un dossier et un QR code pour l'acheteur. Fusion de Zitouna Trace, OriginPass et FreshTrack.","cible":"Stations de conditionnement de dattes, huileries exportatrices, importateurs européens","persona":"Lassaad, 50 ans, Responsable qualité, station de dattes, Kébili : « Pour chaque conteneur, je passe une journée à rassembler les papiers. »","conc":"OliveTrace (149 TND/mois), Freshk, Certificateurs privés","innov":"Multi-filière (dattes + huile) avec preuve de température.","rev":"Abonnement par site · Frais d'installation · Mise en relation import","feas":"Logiciel de lots + QR faisable par l'équipe ; le suivi de température demande des capteurs, ajoutés en phase 2.","risk":"Données saisies non fiables ; cycle de vente long","legal":"Aucun obstacle ; ne jamais se présenter comme une certification officielle.","sys":["Lot à la station","Fiche et QR","Température en transport","Dossier d’export","Acheteur européen"],"mm":["Papiers d’export","Dattes et huile","Kébili, Sfax","QR","Preuves","Abonnement"],"alt":["Label collectif d'origine porté par un groupement","Marketplace B2B producteur → importateur","Service de préparation des dossiers d'export"],"mvp":"Fiche lot + QR + dossier d'export automatique pour une station pilote","hyp":["Les importateurs valorisent un lot tracé","Les stations saisissent les données","250 TND/mois est un prix acceptable","Le QR est réellement consulté"],"vis":"Régimes de dattes Deglet Nour dorés, oasis de Kébili","b":["#7A4B2A","#8FA65A","#F7F0E4"],"mono":"TC","logo":"Une feuille d’olivier traversée d’une nervure, une olive.","s":[4,4,3,3,3,4,3]},
+ {"o":3,"name":"Najah AI","slogan":"Le bac, à ton rythme.","sector":"EdTech · IA","problem":"Les lycéens qui préparent le bac ont besoin d'un accompagnement personnalisé et abordable parce que les cours particuliers sont chers et inégalement accessibles.","solution":"Tuteur IA aligné sur le programme tunisien, qui explique en français et en darija, corrige les exercices du bac pas à pas et adapte les révisions à chaque élève.","cible":"Lycéens (bac), parents, lycées privés","persona":"Yassine, 18 ans, Élève en bac sciences, Gafsa : « Il n'y a pas de bon prof de maths près de chez moi. »","conc":"Cours particuliers, Plateformes e-learning locales, IA généralistes gratuites","innov":"Programme tunisien exact + darija + correction pas à pas façon correcteur du bac.","rev":"Abonnement mensuel · Packs examens · Licences établissements","feas":"Cœur de compétence GLSI : plateforme web + IA d'exercices alignés sur le programme.","risk":"Erreurs de l'IA ; piratage des contenus ; saisonnalité","legal":"Pas d'agrément pour un outil numérique ; droits sur les annales et données de mineurs (INPDP).","sys":["Programme officiel","Tuteur IA","Exercices corrigés","Révisions adaptées","Suivi des progrès"],"mm":["Cours chers","Lycéens","Bac","Darija","Corrections","Abonnement"],"alt":["Marketplace de profs en ligne à prix plafonné","Banque d'exercices corrigés en vidéo","Groupes d'entraide encadrés par des étudiants"],"mvp":"Tuteur IA limité aux suites numériques du bac maths","hyp":["Les élèves font confiance à une IA","Les parents paient 20 DT par mois","L'IA est fiable sur le programme","Le bouche-à-oreille suffit"],"vis":"Lycéenne révisant le soir, lumière violette de l'écran","b":["#6C3BFF","#FFD23F","#F5F2FF"],"mono":"NA","logo":"Un livre ouvert surmonté d’une étincelle.","s":[4,4,4,3,4,4,3]},
+ {"o":3,"name":"Recyclo","slogan":"Tes déchets valent des points.","sector":"GreenTech · Économie circulaire","problem":"Les familles du Grand Tunis ont besoin d'une raison concrète de trier leurs déchets parce que le tri ne leur rapporte rien aujourd'hui et que les collecteurs peinent à vivre de leur travail.","solution":"Application qui récompense le tri : les foyers déposent plastique et aluminium triés, gagnent des points échangeables chez des commerçants, les collecteurs informels sont intégrés et mieux payés, et leurs tournées sont optimisées. Fusion de Recyclo et EcoRoute.","cible":"Ménages urbains, résidences, collecteurs informels, marques soumises à la responsabilité élargie","persona":"Amira, 34 ans, Mère de famille, Ariana : « Je veux bien trier, mais personne ne vient récupérer mes bouteilles. »","conc":"Collecteurs informels, Programmes publics de collecte, Initiatives associatives","innov":"Seul modèle qui paie à la fois le foyer et le collecteur, avec une récompense immédiate.","rev":"Revente de matière · Sponsoring de marques · Abonnement entreprises","feas":"Appli + points de dépôt partenaires + réseau de collecteurs existant. Logistique à tester par quartier.","risk":"Prix du PET volatil ; fraude aux points ; logistique coûteuse","legal":"Agrément collecte / valorisation à vérifier auprès de l'ANGed ; SARL classique.","sys":["Foyer qui trie","Point de dépôt","Points gagnés","Commerçant partenaire","Collecteur mieux payé"],"mm":["Tri sans récompense","Familles","Collecteurs","Points","Tournées","Marques"],"alt":["Consigne avec machines de retour en supermarché","Logiciel de tournées pour municipalités (EcoRoute)","Service de tri B2B pour cafés et restaurants"],"mvp":"Appli de points + un point de dépôt dans une résidence pilote","hyp":["Une récompense d'environ 2 DT par semaine motive","Les commerçants acceptent les points","Les collecteurs rejoignent le réseau","Le volume par foyer couvre le coût logistique"],"vis":"Enfants souriants déposant des bouteilles dans un bac vert, quartier tunisien","b":["#0FA968","#0B6E4F","#EFFAF4"],"mono":"RC","logo":"Une boucle de recyclage refermée sur un point.","s":[4,4,4,4,4,4,3]},
+ {"o":3,"name":"Louagi","slogan":"Ta place, sans attendre.","sector":"Mobilité interurbaine","problem":"Les voyageurs interurbains ont besoin de connaître et de réserver leur place en louage parce que l'attente en station est longue, imprévisible et stressante.","solution":"Réservation et paiement de sa place en louage depuis son téléphone, avec le suivi en temps réel du remplissage et de l'heure de départ estimée.","cible":"Voyageurs interurbains (étudiants, salariés, familles), chauffeurs de louage, stations","persona":"Rania, 23 ans, Étudiante, Tunis ↔ Sfax : « Chaque vendredi, je perds deux heures à Moncef Bey. »","conc":"File d'attente physique, Bus et train interurbains, Covoiturage via groupes Facebook","innov":"Garde le louage tel qu'il est (prix, chauffeurs) et supprime seulement l'attente.","rev":"Frais de réservation · Abonnement chauffeur · Publicité en station","feas":"Appli voyageur + appli chauffeur légère + tablette en station ; pilote réaliste sur un axe.","risk":"Résistance des rabatteurs ; adoption par les chauffeurs","legal":"Transport public non régulier réglementé : accord des stations et des autorités, tarifs homologués inchangés.","sys":["Appli voyageur","Réservation de place","Station et tablette","Appli chauffeur","Départ plein"],"mm":["Attente en station","Voyageurs","Chauffeurs","Stations","Réservation","Frais de 1 DT"],"alt":["Écran d'affichage des départs en station (B2B)","File d'attente virtuelle par SMS","Covoiturage interurbain"],"mvp":"Réservation de places sur la ligne Tunis–Sousse depuis une station pilote","hyp":["Les voyageurs paient 1 DT pour réserver","Les chauffeurs acceptent les places réservées","La station accepte une tablette","Moins de 10 % de réservations non honorées"],"vis":"Station de louages animée au lever du soleil, Tunis","b":["#D62828","#FCBF49","#FFF7F0"],"mono":"LO","logo":"Deux chevrons de départ dans un carré rouge, un point bleu nuit.","s":[5,5,4,4,5,3,4]}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function scoreRow(s){
+  const [d,cls]=decide(s);
+  return `<div class="scorebar">${s.map((v,i)=>`<div class="sc ${(i===0||i===5)&&v<3?'low':''}"><span class="lab">${SHORT[i]}</span><span class="v">${v}</span><span class="bar"><b style="width:${v*20}%"></b></span></div>`).join("")}
+  <div class="total"><span class="big num">${scoreW(s)}</span><span class="muted num" style="font-size:.72rem">${scoreE(s)}/35 brut</span><span class="dec ${cls}">${d}</span></div></div>`;
+}
+function ideaCard(x,win){
+  const [b1,b2,b3]=x.b;
+  return `<article class="idea ${win?'win':''}">
+  <div class="brand" style="--b1:${b1};--b2:${b2};--b3:${b3}">
+    ${win?'<span class="badge">Retenue</span>':''}
+    <div class="mono" aria-hidden="true">${esc(x.mono)}</div>
+    <div class="bname">${esc(x.name)}</div>
+    <div class="slogan">${esc(x.slogan)}</div>
+    <div class="sw">${x.b.map(c=>`<span style="background:${c}" title="${c}"></span>`).join("")}</div>
+    <div class="hex">${x.b.join(" · ")}</div>
+    <div class="logo"><b>Logo</b> · ${esc(x.logo)}<br><b>Visuel</b> · ${esc(x.vis)}</div>
+  </div>
+  <div class="ibody">
+    <div><span class="sector">${esc(x.sector)}</span><h3 style="margin-top:2px">${esc(x.problem)}</h3></div>
+    <div class="facts">
+      <div class="fact"><h4>Solution</h4><p>${esc(x.solution)}</p></div>
+      <div class="fact"><h4>Cible &amp; persona</h4><p>${esc(x.cible)}<br><span class="muted">${esc(x.persona)}</span></p></div>
+      <div class="fact"><h4>Concurrents</h4><p>${esc(x.conc)}</p></div>
+      <div class="fact"><h4>Innovation</h4><p>${esc(x.innov)}</p></div>
+      <div class="fact"><h4>Revenus</h4><p>${esc(x.rev)}</p></div>
+      <div class="fact"><h4>Faisabilité &amp; risques</h4><p>${esc(x.feas)} <span class="muted">Risques : ${esc(x.risk)}</span></p></div>
+      <div class="fact"><h4>Légalité</h4><p>${esc(x.legal)}</p></div>
+      <div class="fact"><h4>3 directions alternatives</h4><ul>${x.alt.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
+      <div class="fact"><h4>MVP</h4><p>${esc(x.mvp)}</p></div>
+      <div class="fact"><h4>Hypothèses à valider</h4><ul>${x.hyp.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><h4>Schéma du système</h4><div class="flow">${x.sys.map(t=>`<span>${esc(t)}</span>`).join("<i>→</i>")}</div></div>
+      <div class="fact"><h4>Carte mentale</h4><div class="mm"><span class="root">${esc(x.name)}</span>${x.mm.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>
+    </div>
+    ${scoreRow(x.s)}
+  </div></article>`;
+}
+const DT=["Empathie","Définir","Idéer","Prototyper","Tester"];
+document.getElementById("members").innerHTML=MEMBERS.map((m,mi)=>{
+  const ideas=IDEAS.filter(x=>x.o===mi);
+  return `<div class="member">
+   <div class="member-head"><div><span class="eyebrow">${esc(m.dom)}</span><h2>${esc(m.name)}</h2></div><p class="role">${esc(m.pitch)}</p></div>
+   ${ideas.map(x=>ideaCard(x,x.name===m.pick)).join("")}
+   <div class="pick"><h3>Idée retenue : ${esc(m.pick)}</h3><p style="font-size:.92rem">${esc(m.why)}</p>
+     <h4 style="margin-top:6px">Design thinking sur ${esc(m.pick)}</h4>
+     <div class="dt">${m.dt.map((t,i)=>`<div><b>${DT[i]}</b>${esc(t)}</div>`).join("")}</div></div>
+  </div>`;
+}).join("");
+const FIN=MEMBERS.map(m=>m.pick);
+document.getElementById("finalists").innerHTML=IDEAS.filter(x=>FIN.includes(x.name)).sort((a,b)=>scoreW(b.s)-scoreW(a.s)).map(x=>
+ `<tr><td><b>${esc(x.name)}</b></td><td>${MEMBERS[x.o].name}</td>${x.s.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${scoreW(x.s)}</b></td></tr>`).join("");
+const ci=document.getElementById("calc-inputs");
+ci.innerHTML=CRIT.map((c,i)=>`<label for="c${i}">${c}${i===0||i===5?' *':''}<select id="c${i}">${[0,1,2,3,4,5].map(v=>`<option ${v===3?'selected':''}>${v}</option>`).join("")}</select></label>`).join("");
+function calc(){
+  const s=CRIT.map((_,i)=>+document.getElementById("c"+i).value);
+  document.getElementById("calc-w").textContent=scoreW(s);
+  document.getElementById("calc-e").textContent=scoreE(s)+"/35";
+  const [d,cls]=decide(s);const el=document.getElementById("calc-d");el.textContent=d;el.className="dec "+cls;
+}
+ci.addEventListener("change",calc);calc();
+const ITEMS=["3 idées décrites (fiche A)","Problème et cible pour chaque idée","Analyse concurrentielle ×3","Innovation et différenciation ×3","Modèle d'affaires et revenus ×3","Faisabilité initiale et risques ×3","Tableau d'évaluation pondéré","Justification de l'idée retenue","1 carte mentale par idée","Énoncé du problème clair","Profils utilisateurs","1 cycle de design thinking","3 directions de solution alternatives","1 MVP proposé","Liste d'hypothèses à valider","Branding ×3 (nom, slogan, couleurs, logo)","4 slides au gabarit commun","Entretiens terrain faits","Texte de son passage chronométré"];
+const KEY="tournoi12-wasla-check";let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+document.getElementById("checklist").innerHTML=ITEMS.map((t,i)=>`<tr><td>${esc(t)}</td>${MEMBERS.map((m,j)=>{const id=`ck-${i}-${j}`;return `<td class="ck"><input type="checkbox" id="${id}" aria-label="${esc(t)} – ${m.name}" ${st[id]?'checked':''}></td>`}).join("")}</tr>`).join("");
+document.getElementById("checklist").addEventListener("change",e=>{if(e.target.type!=="checkbox")return;st[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}});
+</script>

@@ -1,0 +1,669 @@
+<title>Brand Books du tournoi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&family=Baloo+2:wght@700&family=Sora:wght@600&family=Syne:wght@700&family=Outfit:wght@600&family=DM+Serif+Display&family=Lexend:wght@400;600&family=Archivo+Black&family=Playfair+Display:wght@700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Cairo:wght@700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Nunito:wght@600;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@500;800&family=Fraunces:ital,wght@0,600;0,800;1,800&family=Barlow+Condensed:wght@600;800&family=Oswald:wght@500;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Rubik:wght@500;800;900&family=Outfit:wght@500;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a dark gallery; each brand is a chapter of full-bleed editorial spreads (cover, construction, pattern, type, colour, billboard, phone, social, flatlay, imagery). Deliberately single-theme dark so brand colours carry every spread. */
+:root{
+  --bg:#0B0C0F; --panel:#15171C; --ink:#EDEEF2; --muted:#8C93A1; --line:#262A33;
+  --f-ui:"Inter","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",Consolas,monospace; --f-head:"Space Grotesk","Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;padding-block:8px 100px}
+h1,h2,h3,h4{margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+em{font-style:normal}
+.mono{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+/* ---------- book cover ---------- */
+.book{padding-block:56px 40px;display:grid;gap:28px}
+.book h1{font-family:var(--f-head);font-size:clamp(3rem,10vw,8.5rem);font-weight:700;letter-spacing:-.05em;line-height:.88}
+.book h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.book .lede{max-width:62ch;color:var(--muted);font-size:1.02rem}
+.index{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:820px){.index{grid-template-columns:repeat(3,1fr)}}
+.index a{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s}
+.index a:hover,.index a:focus-visible{transform:translateY(-3px);outline:none}
+.index a:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.index a svg{width:46%;height:auto}
+.index a b{font-size:.8rem;font-weight:600}
+.index a i{position:absolute;top:10px;right:12px;font-style:normal;font-family:var(--f-mono);font-size:.62rem;opacity:.75}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:rgba(11,12,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:10px 0;display:flex;gap:4px;overflow-x:auto;max-width:1320px;scrollbar-width:none}
+nav.toc a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:5px 10px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:500}
+nav.toc a:hover,nav.toc a:focus-visible{background:#1D2027;outline:none}
+nav.toc a i{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* ---------- chapter grid ---------- */
+.chapter{padding-top:110px;scroll-margin-top:50px}
+.chead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.chead h2{font-family:var(--f-head);font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;letter-spacing:-.02em}
+.chead .mono{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.panel{position:relative;border-radius:20px;overflow:hidden;min-width:0;container-type:inline-size}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+@media (max-width:900px){.grid>*{grid-column:span 12 !important;order:0 !important}}
+.cap{position:absolute;top:16px;left:18px;z-index:3;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cap.r{left:auto;right:18px}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+svg.bgp{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* marks */
+.mk-f{fill:currentColor}.mk-s{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ac-f{fill:var(--a)}.ac-s{fill:none;stroke:var(--a);stroke-linecap:round;stroke-linejoin:round}
+.wm{line-height:.95;white-space:nowrap}
+.lockup{display:inline-flex;align-items:center;gap:.42em}
+.lockup svg{width:1.25em;height:1.25em;flex:none}
+/* cover */
+.cover{min-height:clamp(440px,52vw,660px);padding:clamp(22px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.cover .giant{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(62%,640px);height:auto;z-index:1}
+.cover .num{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(10px,2vw,28px);z-index:1;font-family:var(--f-head);font-weight:700;font-size:clamp(5rem,17vw,15rem);line-height:.8;letter-spacing:-.06em;color:transparent}
+.cover .top,.cover .bottom{position:relative;z-index:3}
+.cover .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cover .wmbig{font-size:clamp(3rem,10.5vw,9.5rem);letter-spacing:-.04em}
+.cover .slogan{font-size:clamp(1.05rem,1.9vw,1.5rem);max-width:28ch;margin-top:14px;line-height:1.25}
+.cover .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cover .chips span{font-size:.78rem;padding:5px 12px;border-radius:999px;border:1px solid currentColor}
+.cover .badge{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;font-weight:700}
+/* construction */
+.constr{min-height:470px;display:grid;place-items:center;padding:60px 24px 70px}
+.constr .stage{position:relative;width:min(70%,300px);aspect-ratio:1}
+.constr .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constr .wmline{margin-top:28px;font-size:clamp(2rem,6cqw,3.4rem)}
+.constr .spec{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;z-index:3}
+.vars{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:470px}
+.vars>div{border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:1.45rem;padding:14px}
+.appic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;box-shadow:0 18px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.appic svg{width:60px;height:60px}
+/* pattern band */
+.band{height:clamp(200px,24vw,300px)}
+.band .over{position:absolute;inset:auto auto 18px 20px;z-index:3;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+/* type */
+.typep{min-height:500px;padding:56px clamp(20px,3vw,36px) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.typep .aa{font-size:clamp(8rem,38cqw,15rem);line-height:.78;letter-spacing:-.05em;margin-left:-.04em}
+.typep .fname{font-size:1.4rem;font-weight:700}
+.typep .weights{display:flex;gap:18px;flex-wrap:wrap;font-size:1.05rem}
+.typep .glyph{font-size:.95rem;opacity:.75;letter-spacing:.05em;line-height:1.6;overflow-wrap:anywhere}
+.hierp{min-height:500px;padding:56px clamp(20px,3vw,40px) 30px;display:grid;align-content:start;gap:14px}
+.hierp .hr{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;border-top:1px solid rgba(127,127,127,.28);padding-top:12px}
+.hierp .hr .mono{font-size:.58rem;opacity:.7;line-height:1.5}
+/* colours */
+.colp{min-height:500px;display:flex}
+.colp>div{display:flex;flex-direction:column;justify-content:space-between;padding:56px 14px 18px;min-width:0}
+.colp .cn{font-weight:700;font-size:.95rem;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.colp .ch{font-family:var(--f-mono);font-size:.66rem;line-height:1.5;overflow-wrap:anywhere}
+@media (max-width:640px){.colp{flex-direction:column}.colp>div{flex:1 1 90px !important;padding:16px;flex-direction:row;align-items:end}.colp .cn{writing-mode:horizontal-tb;transform:none}}
+/* billboard */
+.bbs{aspect-ratio:16/8.2;min-height:340px}
+.bbs .sky{position:absolute;inset:0}
+.bbs .city{position:absolute;left:0;right:0;bottom:0;height:46%;width:100%}
+.bbs .glow{position:absolute;left:22%;top:8%;width:56%;height:55%;border-radius:50%;filter:blur(40px);opacity:.45}
+.bbs .rig{position:absolute;left:50%;top:12%;width:62%;transform:translateX(-50%);perspective:1100px;z-index:2}
+.bbs .boardw{transform:rotateY(-20deg) rotateX(3deg);transform-origin:40% 50%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.bbs .board{aspect-ratio:3/1.25;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;border:.6cqw solid #1A1C21;border-radius:.4cqw;position:relative}
+.bbs .board .t{padding:5.5% 6%;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;z-index:1}
+.bbs .board .hl{font-size:4.6cqw;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.bbs .board .lg{font-size:1.9cqw}
+.bbs .board .url{font-family:var(--f-mono);font-size:1.05cqw;opacity:.85}
+.bbs .board .pz{position:relative}
+.bbs .board .pz svg{position:absolute;inset:0;width:100%;height:100%}
+.bbs .board .shine{position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.14),transparent 35%);z-index:2;pointer-events:none}
+.bbs .lamp{position:absolute;top:-6%;width:7%;height:5%;background:#1A1C21;border-radius:3px}
+.bbs .pole{position:absolute;left:50%;top:100%;width:3.2%;height:34cqw;background:linear-gradient(90deg,#15161A,#2C2F36,#15161A);transform:translateX(-50%)}
+/* phone */
+.phonep{min-height:640px;display:grid;place-items:center;padding:96px 10px 84px}
+.phone{width:min(250px,62%);aspect-ratio:9/19;border-radius:40px;background:#0E0F12;padding:10px;transform:rotate(-7deg);box-shadow:0 40px 70px rgba(0,0,0,.5),inset 0 0 0 2px #2A2D34;position:relative;z-index:2}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:32%;height:18px;border-radius:12px;background:#0E0F12;z-index:3}
+.scr{height:100%;border-radius:31px;overflow:hidden;display:flex;flex-direction:column}
+.scr .sbar{display:flex;justify-content:space-between;padding:12px 20px 0;font-size:.62rem;font-weight:600}
+.scr .hd{padding:22px 16px 18px;display:grid;gap:10px}
+.scr .hd .tt{font-weight:800;font-size:1.25rem;line-height:1.05}
+.scr .lst{padding:12px;display:grid;gap:8px}
+.scr .it{background:#FFFFFF;border-radius:14px;padding:11px;font-size:.72rem;line-height:1.3;color:#1C2230;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;gap:9px;align-items:center}
+.scr .it i{width:26px;height:26px;border-radius:9px;flex:none;display:grid;place-items:center}
+.scr .cta{margin:auto 12px 16px;border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:.78rem}
+.float{position:absolute;z-index:3;border-radius:16px;padding:11px 13px;font-size:.74rem;line-height:1.3;box-shadow:0 20px 40px rgba(0,0,0,.35);max-width:58%;display:flex;gap:9px;align-items:center}
+.float svg{width:22px;height:22px;flex:none}
+/* social */
+.socp{min-height:600px;padding:56px clamp(14px,2.4vw,28px) 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:center}
+@media (max-width:640px){.socp{grid-template-columns:1fr}}
+.ig{background:#FFFFFF;border-radius:14px;overflow:hidden;color:#121620;box-shadow:0 20px 40px rgba(0,0,0,.3);container-type:inline-size}
+.ig:nth-child(2){transform:translateY(-22px)}
+.ig .ih{display:flex;align-items:center;gap:7px;padding:8px 10px;font-size:.68rem;font-weight:600}
+.ig .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.ig .av svg{width:14px;height:14px}
+.ig .im{aspect-ratio:1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:9%}
+.ig .im svg.bgp{position:absolute;inset:0;width:100%;height:100%}
+.ig .im>*{position:relative}
+.ig .big{font-size:11cqw;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.ig .if{display:flex;gap:9px;padding:8px 10px 10px;align-items:center;font-size:.62rem;color:#5B6372}
+.ig .if svg{width:15px;height:15px;stroke:#121620;fill:none;stroke-width:2}
+/* flatlay */
+.flat{aspect-ratio:4/3.2;min-height:420px}
+.flat .doc{position:absolute;box-shadow:0 18px 36px rgba(0,0,0,.28);overflow:hidden}
+.flat .letter{left:6%;top:9%;width:40%;aspect-ratio:1/1.414;background:#FCFCFA;transform:rotate(-5deg);padding:5% 4% 0;display:flex;flex-direction:column;gap:5%;color:#1C2230}
+.flat .letter .lh{display:flex;justify-content:space-between;align-items:center;font-size:2.2cqw}
+.flat .letter .ln{display:grid;gap:.9cqw}
+.flat .letter .ln i{display:block;height:.6cqw;border-radius:1cqw;background:#E3E6EC}
+.flat .letter .ft{margin-top:auto;height:9%;margin-inline:-11%;position:relative}
+.flat .env{right:5%;top:7%;width:47%;aspect-ratio:2.1/1;transform:rotate(4deg)}
+.flat .env svg{position:absolute;inset:0;width:100%;height:100%}
+.flat .env .addr{position:absolute;right:9%;bottom:16%;font-size:1.3cqw;line-height:1.5;text-align:right;font-family:var(--f-mono)}
+.flat .bc{width:33%;aspect-ratio:85/55;border-radius:.8cqw;padding:3.2%;display:flex;flex-direction:column;justify-content:space-between}
+.flat .bc1{right:21%;bottom:10%;transform:rotate(-9deg)}
+.flat .bc2{right:6%;bottom:21%;transform:rotate(7deg)}
+.flat .bc .nm{font-size:2.3cqw;font-weight:800;line-height:1.1}
+.flat .bc .rl{font-size:1.25cqw;opacity:.85}
+.flat .bc .ct{font-family:var(--f-mono);font-size:1.1cqw;line-height:1.5}
+.flat .pen{position:absolute;left:44%;bottom:6%;width:30%;height:1.4cqw;border-radius:1cqw;transform:rotate(-24deg);box-shadow:0 8px 14px rgba(0,0,0,.3)}
+/* imagery */
+.imgp{min-height:420px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:52px 14px 14px}
+.imgp .shot{position:relative;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;min-height:150px}
+.imgp .shot:first-of-type{grid-row:span 2}
+.imgp .shot svg.bgp{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.imgp .shot p{position:relative;z-index:3;font-size:.76rem;line-height:1.35}
+.imgp .rule{grid-column:1/-1;font-size:.8rem;opacity:.85}
+/* ---------- SkillBridge+ design system ---------- */
+.ds{--p:#1E3A8A;--a:#FBBF24;--l:#EFF6FF;--d:#0B1640}
+.manif{padding:clamp(28px,5vw,64px);min-height:520px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.manif h3{font-family:"Space Grotesk",sans-serif;font-size:clamp(2rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:.95;max-width:16ch;position:relative;z-index:3}
+.manif .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:3}
+@media (max-width:760px){.manif .cols{grid-template-columns:1fr}}
+.manif .cols b{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#FBBF24;margin-bottom:6px;font-weight:500}
+.manif .cols p{font-size:.92rem;color:#DBE7FE}
+.val{min-height:240px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.val .n{font-family:var(--f-mono);font-size:.7rem}
+.val h4{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
+.val p{font-size:.86rem}
+.lightp{background:#F3F5F9;color:#161B26;padding:54px clamp(16px,2.6vw,30px) 26px;display:grid;gap:14px;align-content:start}
+.lightp .cap{color:#161B26}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.dodont{grid-template-columns:1fr}}
+.dodont div{border-radius:14px;padding:14px 16px;font-size:.88rem;display:grid;gap:8px}
+.dodont .do{background:#DCFCE7;color:#14532D}
+.dodont .dont{background:#FEE2E2;color:#7F1D1D}
+.dodont .h{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase}
+.misuse{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.misuse div{background:#fff;border-radius:14px;min-height:120px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:1.1rem}
+.misuse small{position:absolute;bottom:8px;left:10px;right:10px;font-size:.68rem;color:#B91C1C;font-weight:700}
+.misuse div::before{content:"";position:absolute;inset:auto 10px 30px auto;width:22px;height:22px;border-radius:50%;background:#B91C1C}
+.misuse div::after{content:"";position:absolute;right:16px;bottom:40px;width:10px;height:2px;background:#fff}
+.scales{display:grid;gap:12px}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);border-radius:12px;overflow:hidden}
+@media (max-width:640px){.scale{grid-template-columns:repeat(5,1fr)}}
+.scale div{min-height:78px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--f-mono);font-size:.6rem}
+.sem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:640px){.sem{grid-template-columns:1fr 1fr}}
+.sem div{border-radius:12px;padding:12px;color:#fff;font-size:.82rem;font-weight:600;min-height:70px;display:flex;flex-direction:column;justify-content:flex-end}
+.sem span{font-family:var(--f-mono);font-weight:500;font-size:.66rem;opacity:.9}
+.tscale{width:100%;border-collapse:collapse}
+.tscale td{border-top:1px solid #DCE1EA;padding:10px 6px;vertical-align:baseline}
+.tscale td:first-child{font-family:var(--f-mono);font-size:.64rem;color:#5A6374;white-space:nowrap;width:96px}
+.tscale td:last-child{font-family:var(--f-mono);font-size:.64rem;color:#5A6374;white-space:nowrap;text-align:right}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.icons div{border:1px solid rgba(219,231,254,.18);border-radius:14px;padding:16px 4px;display:grid;justify-items:center;gap:8px;font-size:.68rem;color:#BFD3FD}
+.icons svg{width:30px;height:30px;stroke:#EFF6FF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.comp-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sbtn{font:600 .9rem "Inter",sans-serif;border-radius:12px;padding:11px 18px;border:2px solid transparent}
+.sbtn.pri{background:#1E3A8A;color:#EFF6FF;box-shadow:0 6px 14px rgba(30,58,138,.3)}
+.sbtn.acc{background:#FBBF24;color:#0B1640;box-shadow:0 6px 14px rgba(251,191,36,.35)}
+.sbtn.sec{background:transparent;border-color:#1E3A8A;color:#1E3A8A}
+.sbtn.gh{background:transparent;color:#1E3A8A;text-decoration:underline;text-underline-offset:3px}
+.sbtn.dis{background:#E6E9EF;color:#7A8394}
+.field{display:grid;gap:5px;font-size:.78rem;min-width:180px;flex:1}
+.field .in{border:1.5px solid #C3C9D4;border-radius:11px;padding:10px 12px;background:#fff;font-size:.88rem;color:#3E4656}
+.field .in.fo{border-color:#1E3A8A;box-shadow:0 0 0 4px #BFD3FD}
+.field .in.er{border-color:#B91C1C}
+.field .em{color:#B91C1C}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:999px}
+.proof{background:#fff;border:1px solid #E6E9EF;border-radius:18px;padding:16px;display:grid;gap:9px;min-width:220px;flex:1;box-shadow:0 10px 26px rgba(11,22,64,.08)}
+.proof .ttl{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.1rem}
+.lvl{display:flex;gap:4px}
+.lvl i{width:22px;height:7px;border-radius:4px;background:#DBE7FE;flex:none}
+.lvl i.on{background:#1E3A8A}
+.tabs{display:flex;gap:4px;background:#E6E9EF;border-radius:12px;padding:4px;font-size:.82rem;font-weight:600}
+.tabs span{padding:7px 12px;border-radius:9px;color:#3E4656}
+.tabs span.on{background:#fff;color:#1E3A8A;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.toast{display:flex;gap:10px;align-items:center;background:#0B1640;color:#EFF6FF;border-radius:14px;padding:12px 15px;font-size:.84rem;box-shadow:0 14px 30px rgba(11,22,64,.3)}
+.screens{min-height:620px;padding:60px 20px 40px;display:grid;place-items:center}
+.screens .persp{width:min(82%,820px);perspective:1600px;position:relative}
+.desk{border-radius:14px;overflow:hidden;background:#fff;color:#161B26;transform:rotateY(14deg) rotateX(6deg);transform-origin:left center;box-shadow:-30px 40px 80px rgba(0,0,0,.55)}
+.desk .chrome{height:30px;background:#E6E9EF;display:flex;align-items:center;gap:6px;padding:0 12px}
+.desk .chrome i{width:10px;height:10px;border-radius:50%;background:#C3C9D4}
+.dash{display:grid;grid-template-columns:160px 1fr;min-height:330px}
+.dash .side{background:#0B1640;color:#BFD3FD;padding:16px;display:grid;gap:10px;align-content:start;font-size:.8rem}
+.dash .side .on{color:#fff;font-weight:600}
+.dash .main{padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.ctable{width:100%;border-collapse:collapse;font-size:.8rem}
+.ctable th{font-family:var(--f-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#7A8394;text-align:left;padding:7px 6px;border-bottom:1px solid #E6E9EF;font-weight:500}
+.ctable td{padding:9px 6px;border-bottom:1px solid #E6E9EF}
+.meter{height:7px;border-radius:4px;background:#DBE7FE;overflow:hidden;min-width:50px}
+.meter b{display:block;height:100%;background:#1E3A8A}
+.screens .phone{position:absolute;right:-6%;bottom:-14%;width:min(210px,30%);transform:rotate(6deg)}
+@media (max-width:640px){.screens .phone{display:none}.desk{transform:none}}
+.web{padding:60px clamp(14px,3vw,40px) 40px;min-height:560px;display:grid;place-items:center}
+.web .brow{width:100%;max-width:980px;border-radius:14px;overflow:hidden;background:#fff;color:#161B26;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.hero{padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;background:#EFF6FF;position:relative;overflow:hidden}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h4{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.6rem,3.6vw,2.8rem);line-height:1;color:#0B1640;letter-spacing:-.03em}
+.surface{min-height:430px;display:grid;place-items:center;padding:56px 20px 30px}
+.cert{width:min(92%,460px);aspect-ratio:1.414/1;background:#FCFCFD;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.4);border:12px solid #1E3A8A;outline:2px solid #FBBF24;outline-offset:-20px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;color:#0B1640;transform:rotate(-3deg);container-type:inline-size}
+.cert .ct{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:7cqw;letter-spacing:-.02em}
+.rollup{width:min(46%,180px);aspect-ratio:1/2.4;border-radius:4px;overflow:hidden;background:#1E3A8A;color:#EFF6FF;display:flex;flex-direction:column;padding:12% 10% 0;gap:10px;position:relative;box-shadow:24px 30px 50px rgba(0,0,0,.45);container-type:inline-size}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:62%;background:#EFF6FF;padding:6px;border-radius:6px}
+.qr i{aspect-ratio:1;background:#0B1640;border-radius:1px}
+.qr i.o{background:transparent}
+.lnk{aspect-ratio:4/1;border-radius:10px;overflow:hidden;background:#0B1640;color:#EFF6FF;position:relative;display:flex;align-items:center;padding:0 6%;container-type:inline-size;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.sig{background:#fff;color:#161B26;border-radius:14px;padding:16px;font-size:.8rem;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.car{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.car>div{aspect-ratio:1;padding:9%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;container-type:inline-size}
+.car .ct{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12cqw;line-height:.98;letter-spacing:-.03em;position:relative;z-index:2}
+.merch{display:flex;gap:18px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.merch svg{width:44%;max-width:240px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+.code{font-family:var(--f-mono);font-size:.76rem;background:#070B1E;color:#DBE7FE;border-radius:14px;padding:18px;overflow-x:auto;white-space:pre;line-height:1.6;border:1px solid #1E2A55}
+.code .k{color:#FBBF24}.code .c{color:#5F8BF0}
+footer{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.index a{transition:none}}
+
+/* Wasla design system overrides */
+.dsw .sbtn{font-family:"Archivo",sans-serif;font-weight:700}
+.dsw .sbtn.pri{background:#D62828;color:#FFF7F0;box-shadow:0 6px 14px rgba(214,40,40,.3)}
+.dsw .sbtn.acc{background:#FCBF49;color:#111827;box-shadow:0 6px 14px rgba(252,191,73,.35)}
+.dsw .sbtn.sec{border-color:#003049;color:#003049}
+.dsw .sbtn.gh{color:#003049}
+.dsw .field .in.fo{border-color:#003049;box-shadow:0 0 0 4px #C2D6E2}
+.dsw .field .in.er{border-color:#B01E1E}
+.dsw .proof .ttl{font-family:"Archivo",sans-serif;font-weight:800}
+.dsw .tabs span.on{color:#D62828}
+.dsw .toast{background:#003049;color:#FFF7F0}
+.dsw .meter{background:#FAD0D0}.dsw .meter b{background:#D62828}
+.dsw .hero h4{font-family:"Archivo",sans-serif;font-weight:900}
+.dsw .cert{border-color:#D62828;outline-color:#FCBF49}
+.dsw .cert .ct,.dsw .car .ct{font-family:"Archivo",sans-serif;font-weight:900}
+.dsw .code .k{color:#FCBF49}.dsw .code .c{color:#94B6CA}
+.dsw .chead h2,.dsw .manif h3,.dsw .val h4{font-family:"Archivo",sans-serif;font-weight:900}
+</style>
+
+<div class="wrap">
+<header class="book">
+  <span class="mono" style="color:var(--muted)">Tournoi des 12 idées · Identités visuelles · Novembre 2026</span>
+  <h1>12 marques.<br><span>1 projet.</span></h1>
+  <p class="lede">Chaque idée a reçu sa propre direction artistique : un logomark construit sur une grille, un motif génératif unique, une typographie choisie pour son caractère, et des mises en situation complètes. Le dernier chapitre présente Wasla, le projet retenu : il hérite de l’identité de Louagi, l’idée gagnante, et dispose d’un design system complet.</p>
+  <div class="index" id="index"></div>
+</header>
+</div>
+<nav class="toc" aria-label="Marques"><ul id="toc"></ul></nav>
+<div class="wrap" id="book"></div>
+
+<script>
+const MARKS={
+ wasla:'<rect class="mk-s" stroke-width="5.5" x="5" y="5" width="54" height="54" rx="15"/><path class="mk-s" stroke-width="6" d="M15 23l8.5 19L32 29l8.5 13L49 23"/><circle class="ac-f" cx="50" cy="14" r="5.5"/>',
+ skillbridge:'<path class="mk-s" stroke-width="6" d="M6 44 Q32 4 58 44"/><path class="ac-s" stroke-width="5" d="M5 51l5 5 9-10M41 51l5 5 9-10"/><path class="ac-s" stroke-width="4" d="M53 4v11M47.5 9.5h11"/>',
+ medilink:'<rect class="mk-s" stroke-width="6" x="22" y="6" width="20" height="52" rx="10"/><rect class="ac-s" stroke-width="6" x="6" y="22" width="52" height="20" rx="10"/>',
+ accessimap:'<path class="mk-f" d="M32 3C20 3 11 12 11 24c0 15 21 37 21 37s21-22 21-37C53 12 44 3 32 3z"/><circle class="ac-s" stroke-width="4" cx="31" cy="28" r="9"/><circle class="ac-f" cx="36" cy="13" r="3.5"/>',
+ aquasense:'<path class="mk-f" d="M32 4C32 4 13 27 13 40a19 19 0 0 0 38 0C51 27 32 4 32 4z"/><path class="ac-s" stroke-width="4" d="M20 42q6-6 12 0t12 0"/>',
+ biocycle:'<path class="mk-s" stroke-width="6" d="M54 34A22 22 0 1 1 46 15"/><path class="mk-f" d="M52 5l1 16-15-3z"/><ellipse class="ac-f" cx="32" cy="34" rx="7" ry="11" transform="rotate(30 32 34)"/>',
+ freshtrack:'<path class="mk-s" stroke-width="5" d="M32 5C21 5 13 13 13 24c0 14 19 35 19 35s19-21 19-35C51 13 43 5 32 5z"/><path class="ac-s" stroke-width="5" d="M32 14v11"/><circle class="ac-f" cx="32" cy="30" r="5.5"/>',
+ factorypulse:'<g class="mk-f"><rect x="29" y="5" width="6" height="11" rx="1"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(45 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(90 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(135 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(180 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(225 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(270 32 32)"/><rect x="29" y="5" width="6" height="11" rx="1" transform="rotate(315 32 32)"/></g><circle class="mk-s" stroke-width="6" cx="32" cy="32" r="17"/><polyline class="ac-s" stroke-width="4" points="20,33 25,33 28,25 33,41 37,29 44,33"/>',
+ originpass:'<ellipse class="mk-f" cx="32" cy="32" rx="16" ry="27" transform="rotate(25 32 32)"/><g class="ac-f"><rect x="24" y="22" width="7" height="7" rx="1"/><rect x="33" y="22" width="7" height="7" rx="1"/><rect x="24" y="31" width="7" height="7" rx="1"/><rect x="34" y="32" width="4" height="4"/><rect x="29" y="40" width="4" height="4"/></g>',
+ finpilot:'<circle class="mk-s" stroke-width="5" cx="32" cy="32" r="25"/><path class="ac-f" d="M47 17L37 37 17 47 27 27z"/><circle class="mk-f" cx="32" cy="32" r="4"/>',
+ tuniverse:'<path class="mk-s" stroke-width="6" d="M14 60V30a18 18 0 0 1 36 0v30"/><circle class="ac-f" cx="32" cy="34" r="8"/><ellipse class="ac-s" stroke-width="3" cx="32" cy="34" rx="15" ry="5" transform="rotate(-20 32 34)"/>',
+ reloop:'<path class="mk-s" stroke-width="6" d="M32 32c-6-8-10-12-16-12a12 12 0 0 0 0 24c6 0 10-4 16-12s10-12 16-12a12 12 0 0 1 0 24c-6 0-10-4-16-12z"/><circle class="ac-f" cx="48" cy="32" r="5"/>',
+ ecoroute:'<path class="mk-f" d="M9 55C9 24 30 8 56 8c0 27-17 47-47 47z"/><path class="ac-s" stroke-width="4" stroke-dasharray="3 6" d="M15 49C24 40 33 30 46 18"/>'
+};
+/* construction guides per mark (circles cx,cy,r and lines) */
+const GUIDE={wasla:"<rect x='5' y='5' width='54' height='54' rx='15'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/><circle cx='50' cy='14' r='9'/>",skillbridge:"<circle cx='32' cy='44' r='26'/><line x1='0' y1='44' x2='64' y2='44'/><line x1='32' y1='0' x2='32' y2='64'/>",medilink:"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='10'/>",accessimap:"<circle cx='32' cy='24' r='21'/><circle cx='31' cy='28' r='9'/>",aquasense:"<circle cx='32' cy='40' r='19'/><line x1='32' y1='0' x2='32' y2='64'/>",biocycle:"<circle cx='32' cy='34' r='22'/><circle cx='32' cy='34' r='11'/>",freshtrack:"<circle cx='32' cy='24' r='19'/><line x1='32' y1='0' x2='32' y2='64'/>",factorypulse:"<circle cx='32' cy='32' r='27'/><circle cx='32' cy='32' r='17'/>",originpass:"<circle cx='32' cy='32' r='27'/><line x1='0' y1='32' x2='64' y2='32'/>",finpilot:"<circle cx='32' cy='32' r='25'/><line x1='7' y1='57' x2='57' y2='7'/>",tuniverse:"<circle cx='32' cy='30' r='18'/><circle cx='32' cy='34' r='8'/>",reloop:"<circle cx='16' cy='32' r='12'/><circle cx='48' cy='32' r='12'/>",ecoroute:"<circle cx='32' cy='32' r='26'/><line x1='9' y1='55' x2='56' y2='8'/>"};
+const B=[
+ {id:"skillbridge",name:"SkillBridge+",wm:"SkillBridge<em>+</em>",member:"Khaled",sector:"HR Tech · SaaS B2B",slogan:"Prouvez vos compétences. Recrutez sur preuves.",kw:["Exigeant","Juste","Ambitieux"],voice:"Direct et encourageant : un mentor qui croit en toi, mais qui veut des preuves.",font:"Space Grotesk",fw:700,ls:"-.04em",body:"Inter",fontWhy:"Grotesque technique : sérieux pour les recruteurs, moderne pour les étudiants.",p:"#1E3A8A",a:"#FBBF24",a2:"#B45309",l:"#EFF6FF",d:"#0B1640",m:"#93B4F9",names:["Bleu Pont","Ambre Preuve","Ciel","Nuit","Bleu Clair"],patName:"Arches de pont",shots:["Une étudiante présente son projet sur écran devant un recruteur","Mains sur un clavier, code à l’écran, lumière froide","Hackathon, post-it et ordinateurs"],imgRule:"Vrais étudiants tunisiens, situations réelles, lumière naturelle froide. Pas de poignées de main posées.",bb:"Ton CV dit. Ton passeport prouve.",app:{t:"Mon passeport",it:["React · niveau 4/5 · projet évalué","Défi PFE « Data pipeline » · en cours","3 entreprises ont consulté ton profil"],cta:"Relever un défi"},post:"Les recruteurs ne lisent plus les CV.",post2:"Ils regardent les preuves.",stat:"6 preuves",domain:"skillbridge.tn",role:"Cofondateur · Produit"},
+ {id:"medilink",name:"MediLink",wm:"medi<em>link</em>",member:"Khaled",sector:"HealthTech",slogan:"Un parcours de soins, un seul fil.",kw:["Rassurant","Humain","Discret"],voice:"Calme et précis, comme un bon médecin de famille.",font:"Nunito",fw:900,ls:"-.03em",body:"Inter",fontWhy:"Arrondie et chaleureuse : elle rassure sans perdre en lisibilité.",p:"#0F766E",a:"#FB7185",a2:"#E11D48",l:"#F0FDFA",d:"#134E4A",m:"#99F6E4",names:["Sarcelle","Corail","Écume","Sapin","Menthe"],patName:"Croix douces",shots:["Une patiente et son médecin devant une tablette","Téléphone en main dans une salle d’attente","Cabinet clair, plantes, tons sarcelle"],imgRule:"Lumière naturelle, visages sereins. Jamais d’aiguilles ni d’urgences.",bb:"Vos analyses ne voyagent plus dans une pochette.",app:{t:"Mon parcours",it:["RDV cardiologue · jeudi 10 h","Bilan sanguin partagé avec votre médecin","Rappel : renouveler l’ordonnance"],cta:"Partager un document"},post:"Tous vos documents de santé.",post2:"Au même endroit.",stat:"1 dossier",domain:"medilink.tn",role:"Cofondateur"},
+ {id:"accessimap",name:"AccessiMap",wm:"Accessi<em>Map</em>",member:"Khaled",sector:"Inclusion · cartographie",slogan:"Savoir avant d’y aller.",kw:["Inclusif","Fiable","Autonome"],voice:"Factuel et respectueux : on décrit les lieux, jamais les personnes.",font:"Atkinson Hyperlegible",fw:700,ls:"-.02em",body:"Atkinson Hyperlegible",fontWhy:"Conçue pour les lecteurs malvoyants : le choix évident pour une marque d’accessibilité.",p:"#6D28D9",a:"#FDE047",a2:"#A16207",l:"#F5F3FF",d:"#2E1065",m:"#C4B5FD",names:["Violet","Soleil","Lavande","Nuit violette","Lilas"],patName:"Courbes de niveau",shots:["Une personne en fauteuil franchit une rampe devant un café","Entrée de plain-pied, ruban de mesure","Deux amis consultent la carte dans la médina"],imgRule:"Montrer l’autonomie et le plaisir de sortir, pas la difficulté.",bb:"Savoir avant d’y aller.",app:{t:"Autour de moi",it:["Café Lella · rampe 8 % · toilettes adaptées","Musée · entrée latérale accessible","Signaler un obstacle"],cta:"Ajouter un lieu"},post:"Une rampe, une marche, une porte.",post2:"On vous le dit avant.",stat:"8 %",domain:"accessimap.tn",role:"Cofondateur"},
+ {id:"aquasense",name:"AquaSense",wm:"aqua<em>sense</em>",member:"Omar",sector:"AgriTech · IoT",slogan:"Chaque goutte mesurée, chaque olivier irrigué.",kw:["Sobre","Concret","Terrien"],voice:"Simple et chiffré, comme un conseiller agricole de confiance.",font:"Manrope",fw:800,ls:"-.04em",body:"Manrope",fontWhy:"Géométrique et robuste, lisible en plein soleil sur un téléphone.",p:"#0369A1",a:"#84CC16",a2:"#4D7C0F",l:"#F0F9FF",d:"#082F49",m:"#7DD3FC",names:["Bleu Source","Vert Pousse","Brume","Profond","Ciel d’été"],patName:"Ondes d’irrigation",shots:["Un agriculteur lit son téléphone entre les oliviers","Capteur au pied d’un olivier, goutteur en marche","Parcelles irriguées vues du ciel"],imgRule:"Lumière chaude du matin, terre et feuillage réels, mains au travail.",bb:"Arrosez ce qu’il faut, quand il faut.",app:{t:"Parcelle Nord",it:["Humidité du sol : 23 %","Irrigation conseillée demain à 6 h","Eau économisée ce mois : 41 m³"],cta:"Voir les capteurs"},post:"Votre sol vous dit",post2:"quand il a soif.",stat:"23 %",domain:"aquasense.tn",role:"Cofondateur · Technique"},
+ {id:"biocycle",name:"BioCycle",wm:"Bio<em>cycle</em>",member:"Omar",sector:"Économie circulaire",slogan:"Le résidu d’aujourd’hui, la ressource de demain.",kw:["Circulaire","Robuste","Local"],voice:"Pragmatique et fier du terroir : on parle tonnes, prix et camions.",font:"Fraunces",fw:800,ls:"-.03em",italic:true,body:"Inter",fontWhy:"Serif organique et charnue : elle évoque le terroir et la matière vivante.",p:"#3F6212",a:"#CA8A04",a2:"#A16207",l:"#F7FEE7",d:"#1A2E05",m:"#BEF264",names:["Olivier","Or Grignon","Pousse","Terre","Jeune Pousse"],patName:"Spirale de graines",shots:["Tas de grignons à la sortie d’une huilerie","Compost sombre dans des mains","Camion de collecte au petit matin"],imgRule:"Textures de la matière, couleurs terre, aucun déchet sale mis en scène.",bb:"Vos grignons valent de l’or.",app:{t:"Mes lots",it:["Lot 14 · 12 t de grignons · Sfax","3 acheteurs intéressés","Collecte prévue lundi"],cta:"Publier un lot"},post:"Ce que vous jetez,",post2:"d’autres l’achètent.",stat:"12 t",domain:"biocycle.tn",role:"Cofondateur"},
+ {id:"freshtrack",name:"FreshTrack",wm:"FRESH<em>TRACK</em>",member:"Omar",sector:"Logistique du froid",slogan:"Le froid sous contrôle, du quai au client.",kw:["Précis","Vigilant","Fiable"],voice:"Bref et technique : une alerte claire, une action claire.",font:"Barlow Condensed",fw:800,ls:".01em",body:"Inter",fontWhy:"Condensée comme les étiquettes logistiques : elle tient dans les tableaux de bord.",p:"#0E7490",a:"#F97316",a2:"#C2410C",l:"#ECFEFF",d:"#083344",m:"#67E8F9",names:["Glacier","Alerte","Givre","Abysse","Cyan"],patName:"Graduations",shots:["Camion frigorifique ouvert, palettes de fruits","Écran de température en entrepôt froid","Livreur qui scanne un colis à quai"],imgRule:"Tons froids, lumière d’entrepôt, une seule touche orange pour l’alerte.",bb:"Le froid ne ment plus.",app:{t:"Livraison 208",it:["4,2 °C · conforme","Alerte : 9 °C pendant 6 min, quai 3","Rapport envoyé au client"],cta:"Voir le rapport"},post:"Chaque degré compte.",post2:"Chaque livraison est prouvée.",stat:"4,2 °C",domain:"freshtrack.tn",role:"Cofondateur"},
+ {id:"factorypulse",name:"FactoryPulse",wm:"FACTORY<em>PULSE</em>",member:"Tawfik",sector:"Industrie 4.0",slogan:"Entendre la panne avant qu’elle n’arrive.",kw:["Industriel","Vigilant","Solide"],voice:"Sec et technique : des chiffres, des seuils, des actions.",font:"Oswald",fw:700,ls:".02em",body:"IBM Plex Sans",fontWhy:"Capitales condensées à l’allure d’usine, lisibles sur un écran d’atelier.",p:"#111827",a:"#EF4444",a2:"#DC2626",l:"#F3F4F6",d:"#030712",m:"#9CA3AF",names:["Acier","Alarme","Béton","Carbone","Gris Machine"],patName:"Grille isométrique",shots:["Technicien devant une machine textile","Capteur vissé sur un moteur","Écran d’atelier avec courbes de vibration"],imgRule:"Contraste fort, éclairage industriel, rouge réservé aux alertes.",bb:"Entendez la panne avant qu’elle n’arrive.",app:{t:"Machine 7",it:["Vibration : +18 % depuis lundi","Roulement à vérifier sous 5 jours","Dernière intervention : 12 octobre"],cta:"Planifier"},post:"Une heure d’arrêt",post2:"coûte plus qu’un capteur.",stat:"+18 %",domain:"factorypulse.tn",role:"Cofondateur"},
+ {id:"originpass",name:"OriginPass",wm:"Origin<em>Pass</em>",member:"Tawfik",sector:"Traçabilité agroalimentaire",slogan:"L’origine, prouvée en un scan.",kw:["Authentique","Premium","Transparent"],voice:"Fier et précis : l’histoire du produit, appuyée par des preuves.",font:"DM Serif Display",fw:400,ls:"-.02em",body:"Inter",fontWhy:"Serif d’étiquette premium, pensée pour l’export.",p:"#78350F",a:"#F59E0B",a2:"#B45309",l:"#FFFBEB",d:"#451A03",m:"#FCD34D",names:["Datte","Miel","Sable","Palmeraie","Soleil"],patName:"Étoiles à huit branches",shots:["Régimes de deglet nour dans une palmeraie de Kébili","Carton d’export avec étiquette QR","Un acheteur scanne le QR en magasin"],imgRule:"Lumière dorée, produits réels, palmeraie et emballage export.",bb:"Deglet Nour. Origine prouvée.",app:{t:"Lot DN-2026-114",it:["Palmeraie : Kébili","Récolte 14 oct. · conditionné 22 oct.","Certificat d’analyse disponible"],cta:"Télécharger le certificat"},post:"De la palmeraie au rayon,",post2:"chaque étape est prouvée.",stat:"1 scan",domain:"originpass.tn",role:"Cofondateur · Business"},
+ {id:"finpilot",name:"FinPilot",wm:"fin<em>pilot</em>",member:"Tawfik",sector:"FinTech · PME",slogan:"Votre trésorerie, avec 30 jours d’avance.",kw:["Clair","Rassurant","Anticipateur"],voice:"Calme et direct : on annonce le problème avant qu’il arrive.",font:"IBM Plex Sans",fw:600,ls:"-.03em",body:"IBM Plex Sans",fontWhy:"Rigoureuse et neutre, faite pour les chiffres et les tableaux.",p:"#064E3B",a:"#34D399",a2:"#047857",l:"#ECFDF5",d:"#022C22",m:"#6EE7B7",names:["Émeraude","Croissance","Menthe","Forêt","Vert Clair"],patName:"Rythme de barres",shots:["Gérante qui consulte une courbe sur son téléphone","Bureau d’une PME, factures rangées","Comptable et gérant devant un écran"],imgRule:"Ambiance sereine, bureaux réels de PME, pas de billets ni de pièces.",bb:"Votre trésorerie, avec 30 jours d’avance.",app:{t:"Trésorerie",it:["Solde prévu au 31 : 18 400 DT","3 factures en retard · relancer","TVA à payer le 28"],cta:"Voir la prévision"},post:"Les mauvaises surprises",post2:"arrivent moins souvent.",stat:"30 j",domain:"finpilot.tn",role:"Cofondateur"},
+ {id:"tuniverse",name:"TuniVerse",wm:"TUNI<em>VERSE</em>",member:"Rayen",sector:"Tourisme culturel",slogan:"Le patrimoine, raconté autrement.",kw:["Curieux","Chaleureux","Érudit"],voice:"Conteur passionné : chaque pierre a son histoire.",font:"Cormorant Garamond",fw:700,ls:".08em",body:"Inter",fontWhy:"Serif classique et raffinée, à l’image du patrimoine.",p:"#9A3412",a:"#1E40AF",a2:"#1E40AF",l:"#FFF7ED",d:"#431407",m:"#FDBA74",names:["Terre cuite","Bleu Médina","Chaux","Brique","Abricot"],patName:"Arcades",shots:["Porte cloutée bleue de la médina de Sfax","Visiteuse avec écouteurs devant Bab Diwan","Artisan dans le souk des étoffes"],imgRule:"Lumière de fin de journée, matières et couleurs de la médina, artisans réels.",bb:"La médina vous parle.",app:{t:"Médina de Sfax",it:["Bab Diwan · 3 min · audio FR/EN","Souk des étoffes · récit de 4 min","Réserver un artisan"],cta:"Commencer le parcours"},post:"Chaque porte",post2:"a une histoire.",stat:"12 récits",domain:"tuniverse.tn",role:"Cofondateur"},
+ {id:"reloop",name:"ReLoop",wm:"re<em>loop</em>",member:"Rayen",sector:"Économie circulaire",slogan:"Réparer plutôt que jeter.",kw:["Malin","Responsable","Accessible"],voice:"Complice et pratique : on parle de prix, de délais et de garantie.",font:"Rubik",fw:900,ls:"-.04em",body:"Rubik",fontWhy:"Ronde et énergique : elle parle aux jeunes sans faire enfantin.",p:"#15803D",a:"#0EA5E9",a2:"#0369A1",l:"#F0FDF4",d:"#052E16",m:"#86EFAC",names:["Recyclé","Bleu Outil","Feuille","Forêt","Vert Vif"],patName:"Anneaux",shots:["Établi de réparation, téléphone ouvert","Réparateur qui rend un téléphone à un client","Pièces détachées triées dans des boîtes"],imgRule:"Mains au travail, gros plans techniques, atelier lumineux.",bb:"Réparer coûte moins cher que racheter.",app:{t:"Mon écran cassé",it:["3 devis reçus","Atelier Amine · 85 DT · garantie 3 mois","Collecte à domicile demain"],cta:"Choisir un devis"},post:"Ton téléphone mérite",post2:"une deuxième vie.",stat:"85 DT",domain:"reloop.tn",role:"Cofondateur · Commercial"},
+ {id:"ecoroute",name:"EcoRoute",wm:"eco<em>route</em>",member:"Rayen",sector:"Ville intelligente",slogan:"La bonne tournée, au bon moment.",kw:["Civique","Efficace","Propre"],voice:"Clair et civique : des faits, des quartiers, des résultats.",font:"Outfit",fw:800,ls:"-.04em",body:"Inter",fontWhy:"Géométrique et ouverte, à l’allure d’une signalétique urbaine.",p:"#4D7C0F",a:"#FACC15",a2:"#A16207",l:"#F7FEE7",d:"#1A2E05",m:"#A3E635",names:["Citadin","Signal","Pousse","Asphalte vert","Lime"],patName:"Plan de tournée",shots:["Camion de collecte dans une rue de Sfax au matin","Agent municipal avec une tablette","Bacs propres alignés dans un quartier"],imgRule:"Matin clair, rues réelles, agents valorisés.",bb:"Une ville propre, une tournée à la fois.",app:{t:"Tournée du jour",it:["32 bacs · 4 prioritaires","Bac plein signalé · rue Haffouz","14 km évités aujourd’hui"],cta:"Lancer la tournée"},post:"Moins de kilomètres,",post2:"plus de propreté.",stat:"−14 km",domain:"ecoroute.tn",role:"Cofondateur"},
+ {id:"wasla",name:"Wasla",wm:"Wasla",member:"Toute l’équipe",sector:"Mobilité interurbaine · projet final",win:true,slogan:"Réserve. Voyage. Arrive.",kw:["Rapide","Populaire","Fiable"],voice:"Direct et chaleureux, comme un chauffeur qui connaît sa ligne : l’heure, la place, le prix, sans détour.",font:"Archivo",fw:900,ls:"-.03em",body:"Archivo",fontWhy:"L’héritage de Louagi : une grotesque massive, lisible de loin comme une plaque de louage.",p:"#D62828",a:"#FCBF49",a2:"#B01E1E",l:"#FFF7F0",d:"#003049",m:"#3A7CA5",names:["Rouge louage","Safran","Sable","Bleu nuit","Bleu ciel"],patName:"Chevrons de route",shots:["Station Moncef Bey au lever du soleil, voyageurs détendus","Une étudiante montre son billet sur téléphone devant un louage blanc","Un chauffeur consulte sa liste de passagers, louage plein"],imgRule:"Vraies stations, vrais louages blancs à bande rouge, visages tunisiens, lumière du matin. Jamais de bus ni de voitures de luxe.",bb:"Ta place t’attend. Pas toi.",app:{t:"Tunis → Sousse",it:["Louage 14 · 6/8 places","Départ estimé 14 h 20","Trajet partagé avec Maman"],cta:"Réserver ma place · 1 DT"},post:"Plus jamais 2 h à Moncef Bey.",post2:"Ta place t’attend.",stat:"0 min",domain:"wasla.tn",role:"Cofondateur · Marché"}
+];
+const MARKS_NEW={"skillbridge":"<path d=\"M6 46Q32 6 58 46\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" style=\"stroke:currentColor\"/><path d=\"M4 46h56\" stroke-width=\"6\" stroke-linecap=\"round\" style=\"stroke:currentColor\"/><path d=\"M18 46V32M32 46V27M46 46V32\" stroke-width=\"4\" style=\"stroke:currentColor\"/><circle cx=\"52\" cy=\"13\" r=\"9\" style=\"fill:var(--a)\"/><path d=\"M47.5 13l3 3 5.5-6\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:var(--k)\"/>","qatra":"<path d=\"M32 4C32 4 11 29 11 42a21 21 0 0 0 42 0C53 29 32 4 32 4z\" style=\"fill:currentColor\"/><path d=\"M21 43a11 11 0 0 0 11 11\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" style=\"stroke:var(--k)\"/><circle cx=\"48\" cy=\"14\" r=\"6\" style=\"fill:var(--a)\"/>","hirfa":"<path d=\"M24 4h16v7c0 3 11 8 11 23 0 15-9 26-19 26S13 49 13 34c0-15 11-20 11-23z\" style=\"fill:currentColor\"/><path d=\"M15 29h34M14.5 41h35\" stroke-width=\"3\" style=\"stroke:var(--a)\"/><path d=\"M19 35.5l4.3-3.5 4.3 3.5 4.3-3.5 4.3 3.5 4.3-3.5 4.3 3.5\" stroke-width=\"2\" fill=\"none\" style=\"stroke:var(--k)\"/>","finpilot":"<rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"15\" style=\"fill:currentColor\"/><path d=\"M14 44l10-10 8 6 16-18\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:var(--k)\"/><path d=\"M39 22h9v9\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:var(--k)\"/><circle cx=\"48\" cy=\"48\" r=\"5\" style=\"fill:var(--a)\"/>","inclusive":"<path d=\"M32 3a21 21 0 0 0-21 21c0 16 21 37 21 37s21-21 21-37A21 21 0 0 0 32 3z\" style=\"fill:currentColor\"/><circle cx=\"31\" cy=\"12.5\" r=\"3.5\" style=\"fill:var(--k)\"/><path d=\"M31 18v10h8l3 8\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:var(--k)\"/><path d=\"M26 23a9 9 0 1 0 12 11\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\" style=\"stroke:var(--a)\"/>","biocycle":"<path d=\"M32 8a24 24 0 1 1-21 12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" style=\"stroke:currentColor\"/><path d=\"M3 15l10 7 4-11z\" style=\"fill:currentColor\"/><path d=\"M22 44c0-13 9-20 20-22 0 13-7 22-20 22z\" style=\"fill:var(--a)\"/><path d=\"M22 44l11-11\" stroke-width=\"2.2\" style=\"stroke:var(--k)\"/>","hanan":"<path d=\"M6 30Q32 2 58 30v26H6z\" style=\"fill:currentColor\"/><path d=\"M32 51s-12-7-12-15a6 6 0 0 1 12-2.5 6 6 0 0 1 12 2.5c0 8-12 15-12 15z\" style=\"fill:var(--k)\"/><circle cx=\"32\" cy=\"10\" r=\"4\" style=\"fill:var(--a)\"/>","kraya":"<path d=\"M6 30L32 8l26 22v24a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z\" style=\"fill:currentColor\"/><circle cx=\"32\" cy=\"36\" r=\"6.5\" style=\"fill:var(--k)\"/><path d=\"M29.5 40h5l1.5 10h-8z\" style=\"fill:var(--k)\"/><circle cx=\"52\" cy=\"12\" r=\"5\" style=\"fill:var(--a)\"/>","tracechain":"<path d=\"M10 54C10 28 28 10 54 10C54 36 36 54 10 54Z\" style=\"fill:currentColor\"/><path d=\"M15 49L45 19\" stroke-width=\"3.5\" stroke-linecap=\"round\" style=\"stroke:var(--k)\"/><circle cx=\"48\" cy=\"48\" r=\"8\" style=\"fill:var(--a)\"/>","najah":"<path d=\"M6 26l26 6 26-6v28l-26 6-26-6z\" style=\"fill:currentColor\"/><path d=\"M32 32v28\" stroke-width=\"3\" style=\"stroke:var(--k)\"/><path d=\"M32 2l3.2 7.8L43 13l-7.8 3.2L32 24l-3.2-7.8L21 13l7.8-3.2z\" style=\"fill:var(--a)\"/>","recyclo":"<path d=\"M52 34A20 20 0 1 1 44 16\" fill=\"none\" stroke-width=\"9\" stroke-linecap=\"round\" style=\"stroke:currentColor\"/><path d=\"M36 6L54 12L44 26Z\" style=\"fill:currentColor\"/><circle cx=\"32\" cy=\"34\" r=\"7\" style=\"fill:var(--a)\"/>","louagi":"<rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"15\" style=\"fill:currentColor\"/><path d=\"M16 20l12 12-12 12M32 20l12 12-12 12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:var(--k)\"/><circle cx=\"51\" cy=\"14\" r=\"4\" style=\"fill:var(--a)\"/>"};
+const GUIDE_NEW={"skillbridge":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","qatra":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","hirfa":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","finpilot":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","inclusive":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","biocycle":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","hanan":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","kraya":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","tracechain":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","najah":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","recyclo":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>","louagi":"<circle cx='32' cy='32' r='26'/><circle cx='32' cy='32' r='13'/><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/>"};
+const B_NEW=[
+ {"id":"skillbridge","name":"SkillBridge","wm":"SkillBridge","member":"Khaled","sector":"HRTech · Emploi des jeunes","slogan":"Des compétences déclarées aux compétences prouvées.","kw":["Direct","Exigeant","Motivant"],"voice":"Direct et encourageant : un mentor qui croit en toi, mais qui veut des preuves.","font":"Syne","fw":700,"ls":"-.02em","body":"Manrope","fontWhy":"Syne, grotesque expressive : l’énergie d’un hackathon, assez sérieuse pour un recruteur.","p":"#E8590C","a":"#F2C14E","a2":"#9D7D33","l":"#FFF6EC","d":"#0B132B","m":"#1C2541","names":["Orange Défi","Or","Crème","Encre","Nuit"],"patName":"Arches de pont","shots":["Étudiante présentant son projet sur écran devant un tech lead","Passeport de compétences affiché sur un laptop, bureau lumineux","Hackathon universitaire tunisien, équipes concentrées"],"imgRule":"Vrais étudiants tunisiens au travail, écrans et post-it, lumière naturelle. Pas de poignées de main posées.","bb":"Ton CV dit. Tes preuves montrent.","app":{"t":"Ton passeport","it":["React · vérifié 4/5","Sujet PFE : IA · Lac 2","Test QA disponible"],"cta":"Postuler avec mes preuves"},"post":"Les recruteurs ne lisent plus les CV.","post2":"Ils regardent les preuves.","stat":"30","domain":"skillbridge.tn","role":"Cofondateur"},
+ {"id":"qatra","name":"Qatra","wm":"Qatra","member":"Khaled","sector":"AgriTech · Eau","slogan":"Chaque goutte compte.","kw":["Clair","Technique","Rassurant"],"voice":"Simple et concret, en arabe d’abord : un conseiller agricole bienveillant.","font":"Sora","fw":600,"ls":"-.02em","body":"Inter","fontWhy":"Sora, géométrique et calme : claire sur un petit écran de téléphone rural.","p":"#1677C9","a":"#F2B134","a2":"#9D7322","l":"#EEF6FC","d":"#0B2340","m":"#39C1D6","names":["Bleu Goutte","Soleil","Brume","Profondeur","Turquoise"],"patName":"Ondes d’irrigation","shots":["Goutte d'eau sur une jeune pousse, macro","Agriculteur lisant un SMS dans un champ à l'aube","Canal d'irrigation en terre, vue aérienne"],"imgRule":"Terres de Kairouan, mains d’agriculteurs, gouttes sur les feuilles, lumière du matin. Jamais de sécheresse dramatisée.","bb":"Arrose juste ce qu’il faut.","app":{"t":"Parcelle Oued 2","it":["Humidité du sol : 38 %","Pluie prévue : non","Arroser 40 min ce soir"],"cta":"Recevoir par SMS"},"post":"1 SMS par jour.","post2":"Et chaque goutte compte.","stat":"1 SMS","domain":"qatra.tn","role":"Cofondateur"},
+ {"id":"hirfa","name":"Hirfa","wm":"Hirfa","member":"Khaled","sector":"E-commerce · Artisanat","slogan":"Le geste tunisien, au monde.","kw":["Noble","Chaleureux","Précis"],"voice":"Fier et chaleureux : on raconte l’artisan avant l’objet.","font":"Marcellus","fw":400,"ls":"-.02em","body":"Manrope","fontWhy":"Marcellus, capitales inspirées de la pierre gravée : le patrimoine sans poussière.","p":"#B5562B","a":"#E0A458","a2":"#926B39","l":"#FAF3EA","d":"#2A1A12","m":"#2F4858","names":["Terre cuite","Ocre","Lin","Brou de noix","Bleu de Nabeul"],"patName":"Kilim","shots":["Potier de Nabeul façonnant une jarre, poussière dorée","Margoum aux motifs géométriques, plan serré","Salon moderne décoré de pièces tunisiennes"],"imgRule":"Mains d’artisans, matières en gros plan, ateliers réels. Pas de souk de carte postale.","bb":"Le geste tunisien, au monde.","app":{"t":"Margoum de Kairouan","it":["Tissé par Mabrouka","Délai : 10 jours","Livraison : Montréal"],"cta":"Ajouter au panier"},"post":"Ce margoum a une histoire.","post2":"Celle de Mabrouka, à Kairouan.","stat":"Juste prix","domain":"hirfa.tn","role":"Cofondateur"},
+ {"id":"finpilot","name":"FinPilot","wm":"FinPilot","member":"Tawfik","sector":"FinTech · PME","slogan":"Votre trésorerie, sans surprise.","kw":["Clair","Rassurant","Expert"],"voice":"Calme et précis : un directeur financier qui parle simplement.","font":"Space Grotesk","fw":700,"ls":"-.02em","body":"Inter","fontWhy":"Space Grotesk, chiffres nets et lisibles : un tableau de bord qui inspire confiance.","p":"#1F6F5C","a":"#7FD1B9","a2":"#538878","l":"#F1F8F5","d":"#0F2A24","m":"#F2A541","names":["Vert Trésor","Ambre","Givre","Forêt","Menthe"],"patName":"Barres de trésorerie","shots":["Gérant de PME consultant son téléphone dans son atelier, lumière naturelle","Tableau de bord vert sur un laptop, bureau tunisien","Fournisseur et client autour de factures sur une table"],"imgRule":"Patrons de PME dans leur bureau, factures, téléphone en main. Pas de traders ni de graphiques boursiers.","bb":"Votre trésorerie, sans surprise.","app":{"t":"Trésorerie · décembre","it":["Solde prévu : +8 400 DT","3 factures en retard","Relance envoyée hier"],"cta":"Relancer maintenant"},"post":"90 jours pour être payé.","post2":"30 pour payer. Changeons l’équation.","stat":"90 jours","domain":"finpilot.tn","role":"Cofondateur"},
+ {"id":"inclusive","name":"InclusiveTunis","wm":"InclusiveTunis","member":"Tawfik","sector":"Tourisme inclusif · Accessibilité","slogan":"La Tunisie, accessible à tous.","kw":["Inclusif","Précis","Chaleureux"],"voice":"Factuel et respectueux : on décrit les lieux, jamais les personnes.","font":"Playfair Display","fw":700,"ls":"-.02em","body":"Manrope","fontWhy":"Playfair Display, élégance du patrimoine, avec un corps de texte très lisible.","p":"#1D5FA8","a":"#2A9D8F","a2":"#1B665D","l":"#FBF8F1","d":"#0E2A47","m":"#E9C46A","names":["Bleu Médina","Sable doré","Ivoire","Nuit","Jasmin vert"],"patName":"Courbes de niveau","shots":["Visiteur en fauteuil devant une porte bleue de Sidi Bou Saïd","Auditeur mesurant une rampe dans la médina","Famille avec poussette dans une ruelle pavée"],"imgRule":"Montrer l’autonomie et le plaisir de visiter, jamais la difficulté.","bb":"La Tunisie, accessible à tous.","app":{"t":"Médina · Dar Ben Abdallah","it":["Rampe : oui · pente 6 %","Toilettes adaptées","Vérifié le 14 nov."],"cta":"Voir le parcours"},"post":"3 marches suffisent à fermer une porte.","post2":"Nous les mesurons pour vous.","stat":"3 marches","domain":"inclusive.tn","role":"Cofondateur"},
+ {"id":"biocycle","name":"BioCycle","wm":"BioCycle","member":"Tawfik","sector":"Économie circulaire · Oléicole","slogan":"Le résidu des uns, la ressource des autres.","kw":["Concret","Engagé","Technique"],"voice":"Pragmatique et optimiste : chaque résidu a un acheteur.","font":"Lexend","fw":600,"ls":"-.02em","body":"Inter","fontWhy":"Lexend, conçue pour la lisibilité : claire pour les huileries comme pour les acheteurs.","p":"#3A7D44","a":"#9BC53D","a2":"#658028","l":"#F2F7EE","d":"#1B3022","m":"#E9B44C","names":["Olivier","Miel","Pousse","Sous-bois","Brume verte"],"patName":"Spirale de graines","shots":["Tas de grignons devant une huilerie au coucher du soleil","Camion chargé quittant un moulin, Sfax","Mains tenant un compost riche et sombre"],"imgRule":"Huileries de Sfax, grignons, mains et machines. Montrer la valeur, pas la pollution.","bb":"Le résidu des uns, la ressource des autres.","app":{"t":"Lot · Sfax Nord","it":["Grignons : 40 t","Enlèvement : semaine 2","Acheteur : briqueterie"],"cta":"Proposer un prix"},"post":"Ce que vous jetez,","post2":"une briqueterie l’achète.","stat":"Résidu","domain":"biocycle.tn","role":"Cofondateur"},
+ {"id":"hanan","name":"Hanan","wm":"Hanan","member":"Rayen","sector":"Silver economy · Services à domicile","slogan":"Prendre soin, à la maison.","kw":["Tendre","Digne","Rassurant"],"voice":"Doux et rassurant : on parle aux familles comme à des proches.","font":"DM Serif Display","fw":400,"ls":"-.02em","body":"Nunito","fontWhy":"DM Serif Display, tendresse et sérieux : le ton d’une lettre de famille.","p":"#C8553D","a":"#588B8B","a2":"#395A5A","l":"#FFF5EC","d":"#2E1F1A","m":"#F28F3B","names":["Terracotta","Abricot","Coquille","Cacao","Sauge"],"patName":"Croix douces","shots":["Auxiliaire et grand-mère riant autour d'un thé, salon tunisien","Mains jointes, lumière chaude","Fils en visio avec sa mère, écran souriant"],"imgRule":"Visages âgés souriants, mains qui se tiennent, maisons tunisiennes. Jamais d’hôpital.","bb":"Prendre soin, à la maison.","app":{"t":"Visite de Zohra","it":["Auxiliaire : Salma","Arrivée : 9 h 05","Rapport photo envoyé"],"cta":"Réserver une visite"},"post":"Vous êtes à Paris.","post2":"Zohra a eu sa visite à 9 h 05.","stat":"1 rapport","domain":"hanan.tn","role":"Cofondateur"},
+ {"id":"kraya","name":"Kraya","wm":"Kraya","member":"Rayen","sector":"PropTech · Logement étudiant","slogan":"Un toit vérifié, une année sereine.","kw":["Rassurant","Chaleureux","Transparent"],"voice":"Rassurant et complice : le grand frère qui a déjà fait la rentrée.","font":"Outfit","fw":600,"ls":"-.02em","body":"Inter","fontWhy":"Outfit, ronde et jeune : le ton d’une colocation qui se passe bien.","p":"#E2445C","a":"#F6AE2D","a2":"#A0711D","l":"#FFF0F2","d":"#1A1B2B","m":"#2B2D42","names":["Rose Clé","Moutarde","Rosé","Ardoise","Encre"],"patName":"Portes et arches","shots":["Colocataires riant dans une cuisine lumineuse","Clés remises dans une main, gros plan","Façade d'immeuble à Ariana au crépuscule"],"imgRule":"Vrais studios, lumière du jour, étudiants qui emménagent. Pas de photos trop retouchées.","bb":"Un toit vérifié, une année sereine.","app":{"t":"Ariana · Studio vérifié","it":["Vérifié le 20 nov.","Visite vidéo disponible","Colocation possible"],"cta":"Réserver une visite"},"post":"Visité.","post2":"Chaque logement l’est avant d’être publié.","stat":"Visité","domain":"kraya.tn","role":"Cofondateur"},
+ {"id":"tracechain","name":"TraceChain","wm":"TraceChain","member":"Rayen","sector":"AgriTech · Export","slogan":"L'origine, prouvée.","kw":["Authentique","Sobre","Fier"],"voice":"Authentique, sobre, fier : la preuve plutôt que le slogan.","font":"Fraunces","fw":600,"ls":"-.02em","body":"Manrope","fontWhy":"Fraunces, sérif généreuse : l’authenticité d’une étiquette de terroir.","p":"#7A4B2A","a":"#8FA65A","a2":"#5D6C3B","l":"#F7F0E4","d":"#2B1B10","m":"#C8A43A","names":["Datte","Or","Olive","Écorce","Parchemin"],"patName":"Carreaux d’origine","shots":["Régimes de dattes Deglet Nour dorés, oasis de Kébili","Bouteille d'huile et boîte de dattes avec QR, style éditorial","Conteneur frigorifique au port de Radès"],"imgRule":"Oasis de Kébili, régimes de dattes, huile dorée, ports. Jamais de produits génériques.","bb":"L’origine, prouvée.","app":{"t":"Lot DG-2026-118","it":["Deglet Nour · Kébili","Conditionné le 12 nov.","Température : 4 °C"],"cta":"Voir l'origine"},"post":"1 jour de papiers par conteneur.","post2":"TraceChain le fait en un clic.","stat":"1 jour","domain":"tracechain.tn","role":"Cofondateur"},
+ {"id":"najah","name":"Najah AI","wm":"Najah AI","member":"Omar","sector":"EdTech · IA","slogan":"Le bac, à ton rythme.","kw":["Motivant","Complice","Précis"],"voice":"Motivant et patient : un grand frère qui explique en darija.","font":"Space Grotesk","fw":700,"ls":"-.02em","body":"Inter","fontWhy":"Space Grotesk, moderne et technique : un tuteur numérique, pas un manuel.","p":"#6C3BFF","a":"#FFD23F","a2":"#A68929","l":"#F5F2FF","d":"#1B1340","m":"#FF6B6B","names":["Violet Bac","Corail","Lavande","Nuit","Citron"],"patName":"Constellation","shots":["Lycéenne révisant le soir, lumière violette de l'écran","Élèves célébrant leurs résultats du bac","Cahier de maths et tablette, vue de dessus"],"imgRule":"Lycéens qui révisent, carnets et téléphones, lumière du soir. Pas de stress mis en scène.","bb":"Le bac, à ton rythme.","app":{"t":"Maths · Suites","it":["Exercice 3 / 10","Indice disponible","Série : 5 jours"],"cta":"Continuer"},"post":"24/7,","post2":"ton tuteur ne dort jamais, même la veille du bac.","stat":"24/7","domain":"najah.tn","role":"Cofondateur"},
+ {"id":"recyclo","name":"Recyclo","wm":"Recyclo","member":"Omar","sector":"GreenTech · Économie circulaire","slogan":"Tes déchets valent des points.","kw":["Joyeux","Engagé","Simple"],"voice":"Joyeux et engagé : chaque bouteille compte.","font":"Baloo 2","fw":700,"ls":"-.02em","body":"Nunito","fontWhy":"Baloo 2, ronde et joyeuse : trier devient un jeu de quartier.","p":"#0FA968","a":"#0B6E4F","a2":"#074833","l":"#EFFAF4","d":"#0A2A21","m":"#FFC83D","names":["Vert Tri","Soleil","Menthe","Sapin","Forêt"],"patName":"Boucles","shots":["Enfants souriants déposant des bouteilles dans un bac vert, quartier tunisien","Portrait digne d'un collecteur en gilet vert floqué","Mosaïque de bouteilles colorées vue de dessus"],"imgRule":"Familles qui trient, collecteurs fiers, quartiers réels. Jamais de décharge en premier plan.","bb":"Tes déchets valent des points.","app":{"t":"Mes points : 1 240","it":["12 bouteilles PET","3 canettes alu","Collecte : jeudi"],"cta":"Échanger mes points"},"post":"0 DT,","post2":"ce que le tri rapporte aujourd’hui. On change ça.","stat":"0 DT","domain":"recyclo.tn","role":"Cofondateur"},
+ {"id":"louagi","name":"Louagi","wm":"Louagi","member":"Omar","sector":"Mobilité interurbaine","slogan":"Ta place, sans attendre.","kw":["Rapide","Populaire","Fiable"],"voice":"Rapide, populaire, fiable : on parle comme en station.","font":"Archivo Black","fw":400,"ls":"-.02em","body":"Archivo","fontWhy":"Archivo Black, massive et lisible de loin : comme une plaque de louage.","p":"#D62828","a":"#FCBF49","a2":"#A47C2F","l":"#FFF7F0","d":"#111827","m":"#003049","names":["Rouge louage","Safran","Sable","Bleu nuit","Encre"],"patName":"Chevrons de départ","shots":["Station de louages animée au lever du soleil, Tunis","Voyageuse souriante montrant son billet sur téléphone","Louage blanc sur l'autoroute A1, filé de vitesse"],"imgRule":"Stations au petit matin, louages blancs à bande rouge, voyageurs tunisiens. Pas de bus.","bb":"Ta place, sans attendre.","app":{"t":"Tunis → Sousse","it":["Louage 14 · 6/8 places","Départ estimé 14 h 20","Station Moncef Bey"],"cta":"Réserver ma place"},"post":"2 h d’attente un vendredi soir ?","post2":"C’est fini.","stat":"2 h","domain":"louagi.tn","role":"Cofondateur"}
+];
+Object.assign(MARKS,MARKS_NEW);Object.assign(GUIDE,GUIDE_NEW);
+B.splice(0,B.length,...B_NEW,B.find(b=>b.id==="wasla"));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const on=h=>lum(h)>.4?"#111318":"#FFFFFF";
+function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const seedOf=str=>[...str].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7);
+const mark=(b,fg,acc,attrs="")=>`<svg viewBox="0 0 64 64" aria-hidden="true" ${attrs} style="color:${fg};--a:${acc};--k:${lum(fg)>.4?b.d:b.l}">${MARKS[b.id]}</svg>`;
+const wmS=(b,fg,acc)=>`<span class="wm" style="font-family:'${b.font}',sans-serif;font-weight:${b.fw};letter-spacing:${b.ls};color:${fg}">${b.wm.replace("<em>",`<em style="color:${acc};${b.italic?"font-style:italic":""}">`)}</span>`;
+const lock=(b,fg,acc,acc2)=>`<span class="lockup">${mark(b,fg,acc)}${wmS(b,fg,acc2||acc)}</span>`;
+const mesh=b=>`radial-gradient(ellipse at 18% 20%,${b.m}55,transparent 52%),radial-gradient(ellipse at 85% 80%,${b.a}40,transparent 50%),radial-gradient(ellipse at 70% 10%,${b.p},transparent 60%),linear-gradient(140deg,${b.p},${b.d})`;
+
+/* ---------- generative patterns ---------- */
+const PAT={
+ wasla:(W,H,f,a,R)=>{let s="";let r=0;for(let y=14;y<H+30;y+=34,r++){if(r%4===3){s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${a}" stroke-width="3.2" stroke-dasharray="18 12" stroke-linecap="round"/>`;continue}for(let x=(r%2)*20-10;x<W+30;x+=40){const c=R()<.07?a:f;s+=`<path d="M${x} ${y-9}L${x+10} ${y}L${x} ${y+9}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`}}return s},
+ skillbridge:(W,H,f,a,R)=>{let s="";for(let y=-10,r=0;y<H+40;y+=36,r++)for(let x=(r%2)*32-20;x<W+40;x+=64){const c=R()<.1?a:f;s+=`<path d="M${x-26} ${y+16}Q${x} ${y-26} ${x+26} ${y+16}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`}return s},
+ medilink:(W,H,f,a,R)=>{let s="";for(let y=20,r=0;y<H+30;y+=52,r++)for(let x=(r%2)*26+10;x<W+30;x+=52){const c=R()<.12?a:f,fill=R()<.5;s+=`<g fill="${fill?c:"none"}" stroke="${fill?"none":c}" stroke-width="2"><rect x="${x-5}" y="${y-14}" width="10" height="28" rx="5"/><rect x="${x-14}" y="${y-5}" width="28" height="10" rx="5"/></g>`}return s},
+ accessimap:(W,H,f,a,R)=>{let s="";for(let k=0;k<3;k++){const cx=R()*W,cy=R()*H,rot=R()*60,hi=4+Math.floor(R()*6);for(let i=0,r=14;r<Math.max(W,H)*.75;r+=15,i++){s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.72}" transform="rotate(${rot} ${cx} ${cy})" fill="none" stroke="${i===hi?a:f}" stroke-width="${i===hi?3:1.3}"/>`}}return s},
+ aquasense:(W,H,f,a,R)=>{let s="";for(let i=0;i<H/13+3;i++){const y0=i*13-10;let d="";for(let x=-10;x<=W+10;x+=10){const y=y0+7*Math.sin(x/38+i*.45)+4*Math.sin(x/91+i);d+=(x<0?"M":"L")+x+" "+y.toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${i%6===0?a:f}" stroke-width="${i%6===0?2.6:1.3}"/>`}return s},
+ biocycle:(W,H,f,a,R)=>{let s="";const N=520,c=Math.max(W,H)/(1.6*Math.sqrt(N));for(let i=1;i<N;i++){const t=i*2.39996,r=c*Math.sqrt(i);const x=W*.62+r*Math.cos(t),y=H*.5+r*Math.sin(t);if(x<-10||x>W+10||y<-10||y>H+10)continue;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+i/N*5.5).toFixed(2)}" fill="${i%13===0?a:f}"/>`}return s},
+ freshtrack:(W,H,f,a,R)=>{let s="";for(let y=14;y<H;y+=32){let k=0;for(let x=0;x<W;x+=8,k++){const h=k%5===0?15:6;s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+h}" stroke="${f}" stroke-width="1.4"/>`}const mx=Math.floor(R()*W/8)*8;s+=`<path d="M${mx-6} ${y-8}L${mx+6} ${y-8}L${mx} ${y-1}z" fill="${a}"/><line x1="${mx}" y1="${y}" x2="${mx}" y2="${y+20}" stroke="${a}" stroke-width="2.5"/>`}return s},
+ factorypulse:(W,H,f,a,R)=>{let s="";const st=34,k=1.732;for(let x0=-H*2;x0<W+H*2;x0+=st){s+=`<line x1="${x0}" y1="0" x2="${x0+H*k}" y2="${H}" stroke="${f}" stroke-width=".9" opacity=".6"/><line x1="${x0}" y1="0" x2="${x0-H*k}" y2="${H}" stroke="${f}" stroke-width=".9" opacity=".6"/>`}let d=`M0 ${H*.58}`;for(let x=0;x<W;x+=20){const sp=R()<.18;d+=sp?` L${x+5} ${H*.58} L${x+9} ${H*.58-40-R()*50} L${x+13} ${H*.58+30} L${x+17} ${H*.58}`:` L${x+20} ${H*.58}`}s+=`<path d="${d}" fill="none" stroke="${a}" stroke-width="4" stroke-linejoin="round"/>`;return s},
+ originpass:(W,H,f,a,R)=>{let s="";for(let y=0;y<H+64;y+=60)for(let x=0;x<W+64;x+=60){s+=`<g fill="none" stroke="${f}" stroke-width="1.8"><rect x="${x-15}" y="${y-15}" width="30" height="30"/><rect x="${x-15}" y="${y-15}" width="30" height="30" transform="rotate(45 ${x} ${y})"/></g>`;if(R()<.22)s+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" transform="rotate(45 ${x} ${y})" fill="${a}"/>`;s+=`<circle cx="${x+30}" cy="${y+30}" r="2" fill="${f}"/>`}return s},
+ finpilot:(W,H,f,a,R)=>{let s="",pts=[];for(let x=6,i=0;x<W;x+=16,i++){const h=H*(.12+.6*(x/W))*(.72+.5*R());s+=`<rect x="${x}" y="${H-h}" width="8" height="${h}" rx="3" fill="${f}"/>`;pts.push(`${x+4},${(H-h-14).toFixed(1)}`)}s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${a}" stroke-width="3" stroke-linejoin="round"/>`;return s},
+ tuniverse:(W,H,f,a,R)=>{let s="";for(let y=10,r=0;y<H+40;y+=84,r++)for(let x=(r%2)*29-20;x<W+40;x+=58){s+=`<path d="M${x} ${y+64}V${y+30}a25 25 0 1 1 50 0V${y+64}" fill="none" stroke="${f}" stroke-width="2.2"/>`;if(R()<.3){const cx=x+25,cy=y+30;s+=`<path d="M${cx} ${cy-9}L${cx+3} ${cy-3}L${cx+9} ${cy}L${cx+3} ${cy+3}L${cx} ${cy+9}L${cx-3} ${cy+3}L${cx-9} ${cy}L${cx-3} ${cy-3}z" fill="${a}"/>`}}return s},
+ reloop:(W,H,f,a,R)=>{let s="";for(let y=0,r=0;y<H+44;y+=40,r++)for(let x=(r%2)*22;x<W+44;x+=44){s+=`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="${R()<.08?a:f}" stroke-width="2.4"/>`}return s},
+ ecoroute:(W,H,f,a,R)=>{let s="",xs=[],ys=[];for(let x=0;x<W;x+=40+R()*50){xs.push(x);s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${f}" stroke-width="${R()<.2?4:1.3}"/>`}for(let y=0;y<H;y+=36+R()*46){ys.push(y);s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${f}" stroke-width="${R()<.2?4:1.3}"/>`}for(let k=0;k<3;k++){let x=xs[Math.floor(R()*xs.length)],y=ys[Math.floor(R()*ys.length)],d=`M${x} ${y}`;for(let j=0;j<5;j++){if(j%2)y=ys[Math.floor(R()*ys.length)];else x=xs[Math.floor(R()*xs.length)];d+=` L${x} ${y}`}s+=`<path d="${d}" fill="none" stroke="${a}" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="7" fill="${a}"/>`}return s}
+};
+Object.assign(PAT,{
+ qatra:PAT.aquasense, inclusive:PAT.accessimap, hanan:PAT.medilink, kraya:PAT.tuniverse, tracechain:PAT.originpass, recyclo:PAT.reloop,
+ hirfa:(W,H,f,a,R)=>{let s="";for(let y=0,r=0;y<H+30;y+=30,r++){let d="";for(let x=-15;x<=W+15;x+=30)d+=(x<0?"M":"L")+x+" "+(y+(Math.round(x/30)%2?14:0));s+=`<path d="${d}" fill="none" stroke="${r%5===2?a:f}" stroke-width="${r%5===2?3.4:2}"/>`;if(r%3===1)for(let x=15;x<W;x+=60)s+=`<path d="M${x} ${y+2}l6 6-6 6-6-6z" fill="${R()<.25?a:f}"/>`}return s},
+ najah:(W,H,f,a,R)=>{let s="",pts=[];for(let i=0;i<W*H/2600;i++){const x=R()*W,y=R()*H;pts.push([x,y]);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+R()*2.2).toFixed(1)}" fill="${f}"/>`}for(let k=0;k<pts.length-1;k+=3){const[p,q]=[pts[k],pts[k+1]];if(Math.hypot(p[0]-q[0],p[1]-q[1])<160)s+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${f}" stroke-width=".9" opacity=".6"/>`}for(let k=0;k<6;k++){const x=R()*W,y=R()*H,r=6+R()*6;s+=`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}z" fill="${a}"/>`}return s},
+ louagi:(W,H,f,a,R)=>{let s="";for(let y=14,r=0;y<H+30;y+=32,r++)for(let x=(r%2)*22-12;x<W+30;x+=44){const c=R()<.08?a:f;s+=`<path d="M${x} ${y-9}L${x+10} ${y}L${x} ${y+9}M${x+12} ${y-9}L${x+22} ${y}L${x+12} ${y+9}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`}return s}
+});
+const pat=(b,W,H,f,a,bg,extra="")=>`<svg class="bgp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" ${extra}>${bg?`<rect width="${W}" height="${H}" fill="${bg}"/>`:""}${PAT[b.id](W,H,f,a,rng(seedOf(b.id+W+H)))}</svg>`;
+const city=(b,R)=>{let s="",x=0;while(x<1000){const w=40+R()*70,h=80+R()*220;s+=`<rect x="${x}" y="${400-h}" width="${w}" height="${h}" fill="${b.d}"/>`;for(let wy=400-h+12;wy<392;wy+=16)for(let wx=x+8;wx<x+w-8;wx+=12)if(R()<.18)s+=`<rect x="${wx}" y="${wy}" width="5" height="7" fill="${b.a}" opacity="${(.4+R()*.5).toFixed(2)}"/>`;x+=w+2}return `<svg class="city" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">${s}<rect y="384" width="1000" height="16" fill="#0A0B0E"/></svg>`};
+const igIcons=`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3-6.2L21 4v5h-5"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg>`;
+
+function chapter(b,i){
+  const P=b.p,A=b.a,L=b.l,D=b.d,M=b.m,flip=i%2===1;
+  const o=(n)=>`order:${flip?n:0};`;
+  const hier=[["Display · 64",64,b.font,b.fw,b.slogan.split(/[.,]/)[0]],["H1 · 40",40,b.font,b.fw,b.name],["H2 · 24",24,b.body,600,b.sector],["Texte · 16",16,b.body,400,b.voice],["Légende · 12",12,b.body,600,b.kw.join(" · ")]];
+  const cols=[[P,b.names[0],"Primaire",38],[A,b.names[1],"Accent",16],[L,b.names[2],"Fond clair",18],[D,b.names[3],"Texte · fond sombre",16],[M,b.names[4],"Secondaire",12]];
+  return `<section class="chapter" id="${b.id}">
+  <div class="chead"><h2>${esc(b.name)}</h2><span class="mono">${String(i+1).padStart(2,"0")} / 12 · ${esc(b.member)} · ${esc(b.sector)}</span></div>
+  <div class="grid">
+   <div class="panel s12 cover grain" style="background:${mesh(b)};color:${L}">
+     ${pat(b,1200,640,L,A,"",'style="opacity:.09"')}
+     ${mark(b,L,A,'class="giant" style="opacity:.16;color:'+L+';--a:'+L+'"').replace('style="color:'+L+';--a:'+A+'"',"")}
+     <div class="num" style="-webkit-text-stroke:1.5px ${L}55">${String(i+1).padStart(2,"0")}</div>
+     <div class="top"><span class="mono">${esc(b.member)} · ${b.id==="wasla"?"Projet final · héritier de Louagi":"Idée "+(i%3+1)+" / 3"}</span>${b.win?`<span class="badge" style="background:${A};color:${D}">★ Projet retenu</span>`:`<span class="mono">${esc(b.sector)}</span>`}</div>
+     <div class="bottom">
+       <div class="wmbig">${lock(b,L,A)}</div>
+       <p class="slogan">${esc(b.slogan)}</p>
+       <div class="chips">${b.kw.map(k=>`<span>${esc(k)}</span>`).join("")}<span style="border-style:dashed">Ton : ${esc(b.voice.split(":")[0].split(",")[0])}</span></div>
+     </div>
+   </div>
+
+   <div class="panel s7 constr" style="${o(2)}background:${L};color:${D}">
+     <span class="cap">01 · Logomark &amp; construction</span>
+     <div><div class="stage">
+       <svg viewBox="-8 -8 80 80" aria-hidden="true"><g fill="none" stroke="${P}" stroke-width=".35" opacity=".55" stroke-dasharray="1.2 1.2"><rect x="0" y="0" width="64" height="64"/><rect x="-8" y="-8" width="80" height="80"/><line x1="-8" y1="-8" x2="72" y2="72"/><line x1="72" y1="-8" x2="-8" y2="72"/>${GUIDE[b.id]}</g><g font-family="JetBrains Mono" font-size="3" fill="${P}" opacity=".7"><text x="-7" y="-3">x</text><text x="66" y="70">x</text></g></svg>
+       ${mark(b,P,A)}
+     </div>
+     <div class="wmline" style="text-align:center">${wmS(b,D,b.a2)}</div></div>
+     <div class="spec"><span>Zone de protection = x</span><span>Taille minimale 24 px</span><span>Grille 64 × 64</span></div>
+   </div>
+   <div class="s5 vars" style="${o(1)}">
+     <div style="background:${P}">${lock(b,L,A)}</div>
+     <div style="background:${D}"><div class="appic" style="background:linear-gradient(145deg,${P},${D})">${mark(b,L,A)}</div></div>
+     <div style="background:${A}">${lock(b,D,D)}</div>
+     <div style="background:#FFFFFF">${lock(b,"#111318","#111318")}</div>
+   </div>
+
+   <div class="panel s12 band fill">${pat(b,1400,300,M,A,P)}<span class="over" style="background:${D};color:${L}">02 · Motif « ${esc(b.patName)} » · généré à partir de la grille du logo</span></div>
+
+   <div class="panel s4 typep grain" style="${o(3)}background:${D};color:${L}">
+     <span class="cap">03 · Typographie</span>
+     <div class="aa" style="font-family:'${b.font}',serif;font-weight:${b.fw};${b.italic?"font-style:italic;":""}color:${A}">Aa</div>
+     <div><div class="fname" style="font-family:'${b.font}',sans-serif">${esc(b.font)}</div><p style="font-size:.84rem;opacity:.8;margin-top:4px">${esc(b.fontWhy)} Texte courant : ${esc(b.body)}.</p></div>
+     <p class="glyph" style="font-family:'${b.font}',sans-serif">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 é è à ç € DT %</p>
+   </div>
+   <div class="panel s4 hierp" style="${o(2)}background:${L};color:${D}">
+     <span class="cap">Hiérarchie</span>
+     ${hier.map(h=>`<div class="hr"><span class="mono">${h[0]}</span><span style="font-family:'${h[2]}',sans-serif;font-size:${Math.min(h[1],h[1]>40?32:28)}px;font-weight:${h[3]};line-height:1.1;${h[1]===12?"text-transform:uppercase;letter-spacing:.12em;":""}overflow-wrap:break-word">${esc(h[4])}</span></div>`).join("")}
+   </div>
+   <div class="panel s4 colp" style="${o(1)}">
+     ${cols.map((c,k)=>`<div style="background:${c[0]};color:${on(c[0])};flex:${c[3]} 1 0">${k===0?`<span class="cap" style="color:${on(c[0])}">04 · Couleurs</span>`:""}<span class="cn">${esc(c[1])}</span><span class="ch">${c[0]}<br>${esc(c[2])}</span></div>`).join("")}
+   </div>
+
+   <div class="panel s12 bbs">
+     <div class="sky" style="background:linear-gradient(180deg,${D} 0%,${P} 55%,${M} 100%)"></div>
+     <div class="glow" style="background:${A}"></div>
+     ${city(b,rng(seedOf(b.id+"city")))}
+     <span class="cap" style="color:${L}">05 · Affiche 4 × 3 m</span>
+     <div class="rig"><div class="boardw"><div class="board" style="background:${P}">
+       <div class="t"><span class="hl" style="font-family:'${b.font}',sans-serif;${b.italic?"font-style:italic;":""}color:${L}">${esc(b.bb)}</span><div style="display:flex;justify-content:space-between;align-items:end;gap:8px"><span class="lg">${lock(b,L,A)}</span><span class="url" style="color:${L}">${esc(b.domain)}</span></div></div>
+       <div class="pz">${pat(b,300,260,P,A,M)}</div><div class="shine"></div>
+       <span class="lamp" style="left:18%"></span><span class="lamp" style="left:50%"></span><span class="lamp" style="left:80%"></span>
+     </div><div class="pole"></div></div></div>
+   </div>
+
+   <div class="panel s5 phonep grain" style="${o(2)}background:${mesh(b)}">
+     <span class="cap" style="color:${L}">06 · Application</span>
+     <div style="position:relative;width:100%;display:grid;place-items:center">
+     <div class="phone"><div class="notch"></div><div class="scr" style="background:${L}">
+       <div class="hd" style="background:${P};color:${L}"><div class="sbar" style="padding:0 4px;color:${L}"><span>9:41</span><span>●●● ▮</span></div><span style="font-size:.85rem">${lock(b,L,A)}</span><span class="tt" style="font-family:'${b.font}',sans-serif">${esc(b.app.t)}</span></div>
+       <div class="lst">${b.app.it.map((t,k)=>`<div class="it"><i style="background:${[L,"#FEF3C7",L][k]};border:1.5px solid ${[P,A,M][k]}"><svg viewBox="0 0 64 64" width="14" height="14" style="color:${P};--a:${A}">${MARKS[b.id]}</svg></i><span>${esc(t)}</span></div>`).join("")}</div>
+       <div class="cta" style="background:${A};color:${on(A)}">${esc(b.app.cta)}</div>
+     </div></div>
+     <div class="float" style="top:-58px;right:0;background:#FFFFFF;color:#121620">${mark(b,P,A)}<span><b>${esc(b.name)}</b> · maintenant<br>${esc(b.app.it[2])}</span></div>
+     <div class="float" style="bottom:-52px;left:0;background:${D};color:${L}"><span style="font-family:'${b.font}',sans-serif;font-weight:${b.fw};font-size:1.3rem;color:${A}">${esc(b.stat)}</span><span>${esc(b.app.it[0])}</span></div>
+     </div>
+   </div>
+   <div class="panel s7 socp" style="${o(1)}background:${M}">
+     <span class="cap" style="color:${D}">07 · Réseaux sociaux</span>
+     <div class="ig"><div class="ih"><span class="av" style="background:${P}">${mark(b,L,A)}</span>${esc(b.id)}</div>
+       <div class="im" style="background:${P};color:${L}"><span class="big" style="font-family:'${b.font}',sans-serif;${b.italic?"font-style:italic;":""}">${esc(b.post)} <span style="color:${A}">${esc(b.post2)}</span></span><span style="font-size:5cqw">${lock(b,L,A)}</span></div>
+       <div class="if">${igIcons}<span style="margin-left:auto">J’aime</span></div></div>
+     <div class="ig"><div class="ih"><span class="av" style="background:${P}">${mark(b,L,A)}</span>${esc(b.id)}</div>
+       <div class="im" style="background:${D};color:${L};align-items:center;justify-content:center;gap:6%">${pat(b,400,400,P,A,D)}<span style="width:42%;display:block">${mark(b,L,A,'style="width:100%;height:auto;color:'+L+';--a:'+A+'"').replace('style="color:'+L+';--a:'+A+'"',"")}</span><span style="font-size:6cqw;font-weight:600;text-align:center">${esc(b.slogan)}</span></div>
+       <div class="if">${igIcons}<span style="margin-left:auto">Partager</span></div></div>
+     <div class="ig"><div class="ih"><span class="av" style="background:${P}">${mark(b,L,A)}</span>${esc(b.id)}</div>
+       <div class="im" style="background:${L};color:${D}"><span style="font-family:'${b.font}',sans-serif;font-weight:${b.fw};font-size:24cqw;line-height:.85;color:${P};letter-spacing:-.04em">${esc(b.stat)}</span><span style="font-size:6.2cqw;line-height:1.2">${esc(b.app.it[0])}</span><span style="height:6%;width:40%;background:${A};border-radius:99px;display:block"></span></div>
+       <div class="if">${igIcons}<span style="margin-left:auto">Enregistrer</span></div></div>
+   </div>
+
+   <div class="panel s7 flat grain" style="${o(2)}background:linear-gradient(160deg,${L},${M}88)">
+     <span class="cap" style="color:${D}">08 · Papeterie</span>
+     <div class="doc env" style="background:${P}"><svg viewBox="0 0 210 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L105 55L210 0" fill="none" stroke="${D}" stroke-width="1.2" opacity=".6"/></svg><div class="addr" style="color:${L}">${esc(b.domain)}<br>Sfax · Tunisie</div></div>
+     <div class="doc letter"><div class="lh"><span>${lock(b,P,A,b.a2)}</span><span style="font-family:var(--f-mono);font-size:1.1cqw;color:#7A8394">${esc(b.domain)}</span></div><div class="ln"><i style="width:38%"></i><i style="width:26%"></i></div><div class="ln"><i></i><i></i><i style="width:92%"></i><i></i><i style="width:70%"></i></div><div class="ln"><i></i><i style="width:84%"></i><i style="width:58%"></i></div><div class="ft">${pat(b,300,40,M,A,P)}</div></div>
+     <div class="doc bc bc1" style="background:${L};color:${D}"><div><div class="nm" style="font-family:'${b.font}',sans-serif">${esc(b.member)}</div><div class="rl">${esc(b.role)}</div></div><div class="ct">+216 XX XXX XXX<br>${esc(b.member.toLowerCase())}@${esc(b.domain)}</div></div>
+     <div class="doc bc bc2" style="background:${P};color:${L};justify-content:center;align-items:center;font-size:2.4cqw">${lock(b,L,A)}</div>
+     <div class="pen" style="background:linear-gradient(90deg,${D},${P} 80%,${A} 80%)"></div>
+   </div>
+   <div class="panel s5 imgp" style="${o(1)}background:${D};color:${L}">
+     <span class="cap">09 · Direction photo</span>
+     ${b.shots.map((s,k)=>`<div class="shot grain" style="background:linear-gradient(${150+k*50}deg,${[P,M,A][k]},${[D,P,D][k]})">${pat(b,300,300,[L,D,L][k],[A,A,L][k],"")}<p style="color:${on([P,M,A][k])}"><b>Prise de vue ${k+1}</b><br>${esc(s)}</p></div>`).join("")}
+     <p class="rule">${esc(b.imgRule)}</p>
+   </div>
+  </div>
+  ${b.win?DS_W:""}
+  </section>`;
+}
+
+/* ---------- SkillBridge+ design system ---------- */
+const sb=B.find(b=>b.id==="skillbridge");
+const ICONS=[["Preuve","<circle cx='12' cy='12' r='9'/><path d='M8 12l3 3 5-6'/>"],["Code","<path d='M8 7l-5 5 5 5M16 7l5 5-5 5'/>"],["Défi","<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1'/>"],["Entreprise","<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/>"],["Université","<path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11v5c3 2 9 2 12 0v-5'/>"],["Progrès","<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>"],["Profil","<circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4-6 8-6s7 2 8 6'/>"],["Niveau","<path d='M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z'/>"]];
+const ico=(p,c)=>`<svg viewBox="0 0 24 24" style="stroke:${c};fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px">${p}</svg>`;
+const qr=()=>{const s=[1,1,1,0,1,0,1,1,1,1,0,1,0,0,1,1,0,1,1,1,1,0,1,0,1,1,1,0,0,0,1,1,0,0,1,0,1,0,1,0,1,1,0,1,1,0,1,1,1,0,0,1,0,0,1,1,1,0,1,0,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,0,0,1,1,1,1];return s.map(v=>`<i class="${v?"":"o"}"></i>`).join("")};
+const NAVY=[["50","#EFF6FF"],["100","#DBE7FE"],["200","#BFD3FD"],["300","#93B4F9"],["400","#5F8BF0"],["500","#3B67E0"],["600","#2A4FC4"],["700","#22409F"],["800","#1E3A8A"],["900","#0B1640"]];
+const AMB=[["50","#FFFBEB"],["100","#FEF3C7"],["200","#FDE68A"],["300","#FCD34D"],["400","#FBBF24"],["500","#F59E0B"],["600","#D97706"],["700","#B45309"],["800","#92400E"],["900","#78350F"]];
+const GRAY=[["50","#F7F8FA"],["100","#E6E9EF"],["200","#D3D8E1"],["300","#C3C9D4"],["400","#9CA4B3"],["500","#7A8394"],["600","#5A6374"],["700","#3E4656"],["800","#262C38"],["900","#161B26"]];
+const scaleRow=(arr,name)=>`<div><p class="mono" style="margin-bottom:6px;color:#5A6374">${name}</p><div class="scale">${arr.map(x=>`<div style="background:${x[1]};color:${on(x[1])}"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div></div>`;
+const lv=n=>`<div class="lvl">${[0,1,2,3,4].map(k=>`<i class="${k<n?"on":""}"></i>`).join("")}</div>`;
+/* (ancien design system SkillBridge+ retiré : Wasla est le projet retenu) */
+
+
+/* ---------- Wasla design system (le projet retenu, héritier de Louagi) ---------- */
+const wb=B.find(b=>b.id==="wasla");
+const WRED=[["50","#FDECEC"],["100","#FAD0D0"],["200","#F3A3A3"],["300","#EA7272"],["400","#E04646"],["500","#D62828"],["600","#B01E1E"],["700","#8F1717"],["800","#6E1212"],["900","#4A0C0C"]];
+const WNAV=[["50","#E6EFF4"],["100","#C2D6E2"],["200","#94B6CA"],["300","#5F8FAB"],["400","#2E6789"],["500","#0A4466"],["600","#003049"],["700","#00263B"],["800","#001C2C"],["900","#00121D"]];
+const WSAF=[["50","#FFF8E6"],["100","#FEEDC0"],["200","#FDDD8E"],["300","#FCCF66"],["400","#FCBF49"],["500","#E9A52C"],["600","#C9861C"],["700","#9E6614"],["800","#73490E"],["900","#4A2F09"]];
+const WICONS=[["Billet","<path d='M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z'/><path d='M14 8v10' stroke-dasharray='2 2'/>"],["Départ","<circle cx='12' cy='12' r='8'/><path d='M12 8v4l3 2'/>"],["Station","<path d='M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z'/><circle cx='12' cy='10' r='2'/>"],["Groupe","<circle cx='9' cy='9' r='3'/><circle cx='17' cy='10' r='2.5'/><path d='M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 2-4 4-4s3 1 3 3'/>"],["Paiement","<rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18M16 15h2'/>"],["Trajet partagé","<path d='M5 18c3-8 11-4 14-12'/><circle cx='5' cy='18' r='2'/><circle cx='19' cy='6' r='2'/>"]];
+const seats=(n,t)=>`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">${Array.from({length:8},(_,i)=>`<i style="height:${t||14}px;border-radius:4px;background:${i<n?"#D62828":"#F3E6D6"}"></i>`).join("")}</div>`;
+const DS_W=`<div class="dsw"><div class="chead" style="margin-top:80px"><h2>Wasla · Design system</h2><span class="mono">Chapitre étendu · l’héritier de Louagi · plateforme, tokens, composants, applications</span></div>
+<div class="grid ds">
+  <div class="panel s12 manif grain" style="background:${mesh(wb)};color:#FFF7F0">
+    ${pat(wb,1200,560,"#FFF7F0","#FCBF49","",'style="opacity:.08"')}
+    <span class="mono" style="position:relative;z-index:3;color:#FCBF49">Promesse de marque</span>
+    <h3>Ta place t’attend. <span style="color:#FCBF49">Pas toi.</span></h3>
+    <div class="cols">
+      <div><b>Mission</b><p>Supprimer l’attente en station : réserver sa place en louage, au tarif officiel, depuis son téléphone.</p></div>
+      <div><b>Vision</b><p>Que chaque ligne de louage des 24 gouvernorats, à bande rouge comme à bande bleue, parte à une heure connue.</p></div>
+      <div><b>Positionnement</b><p>Pour les voyageurs interurbains : la seule façon de réserver une place de louage sans changer ni le prix ni le chauffeur.</p></div>
+    </div>
+  </div>
+  <div class="panel s12 lightp"><span class="cap">Héritage · de Louagi à Wasla</span>
+    <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:8px">
+      <div style="display:grid;gap:8px;justify-items:center"><svg viewBox="0 0 64 64" width="96" height="96" aria-label="Logomark Louagi"><rect x="4" y="4" width="56" height="56" rx="15" fill="#D62828"/><path d="M16 20l12 12-12 12M32 20l12 12-12 12" stroke="#FFF7F0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="14" r="4" fill="#003049"/></svg><span class="mono" style="color:#5A6374">Louagi · idée gagnante</span></div>
+      <span style="font-family:'Archivo';font-weight:900;font-size:2rem;color:#D62828">→</span>
+      <div style="display:grid;gap:8px;justify-items:center"><svg viewBox="0 0 64 64" width="96" height="96" aria-label="Logomark Wasla"><rect x="4" y="4" width="56" height="56" rx="15" fill="#D62828"/><path d="M13 21l9.5 22L32 28l9.5 15L51 21" stroke="#FFF7F0" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="13.5" r="4.5" fill="#FCBF49"/></svg><span class="mono" style="color:#5A6374">Wasla · projet final</span></div>
+      <p style="flex:1;min-width:260px;font-size:.92rem;color:#3E4656;max-width:58ch">On garde tout ce que le jury a vu gagner : le rouge de la bande des louages, le bleu nuit, le safran, la typographie Archivo et le carré arrondi. Seul le signe évolue : les deux chevrons de Louagi deviennent une route en W qui relie deux villes, et le point safran devient l’arrivée.</p>
+    </div>
+  </div>
+  ${[["01","Ponctualité","Une heure annoncée est une heure tenue.","#D62828","#FFF7F0"],["02","Transparence","Le tarif officiel, affiché. Nos frais, séparés.","#003049","#FFF7F0"],["03","Respect","Le chauffeur reste maître de son louage.","#FCBF49","#111827"],["04","Proximité","WhatsApp, guichet, appli : on vient à vous.","#FFF7F0","#003049"]].map(v=>`<div class="panel s3 val" style="background:${v[3]};color:${v[4]}"><span class="n">${v[0]} · Valeur</span><div><h4>${v[1]}</h4><p style="margin-top:6px">${v[2]}</p></div></div>`).join("")}
+  <div class="panel s7 lightp"><span class="cap">Ton de voix</span>
+    <div class="dodont">
+      <div class="do"><span class="h">À dire</span><span>« Ta place n° 3 est réservée. Départ estimé 14 h 20. »</span><span>« Il reste 2 places sur Tunis → Sousse. »</span><span>« Wsolt ? Ta famille sait déjà que tu es en route. »</span></div>
+      <div class="dont"><span class="h">À éviter</span><span>« Promo -50 % sur le louage ! » (le tarif est officiel)</span><span>« Le transport du futur révolutionne la mobilité. »</span><span>« Chauffeur en retard, désolé pour la gêne. »</span></div>
+    </div>
+    <p style="font-size:.84rem;color:#3E4656">On tutoie les voyageurs, on vouvoie les chauffeurs et les gérants de station. Des heures, des places, des prix : jamais de superlatifs.</p>
+  </div>
+  <div class="panel s5 lightp"><span class="cap">Usages interdits</span>
+    <div class="misuse">
+      <div><span style="transform:scaleX(1.55);display:inline-block">${lock(wb,"#D62828","#FCBF49")}</span><small>Déformer</small></div>
+      <div><span style="transform:rotate(-16deg);display:inline-block">${lock(wb,"#D62828","#FCBF49")}</span><small>Incliner</small></div>
+      <div>${lock(wb,"#7C3AED","#22C55E")}<small>Changer les couleurs</small></div>
+      <div style="background:repeating-linear-gradient(45deg,#FAD0D0 0 10px,#FCBF49 10px 20px)">${lock(wb,"#D62828","#FCBF49")}<small style="background:#fff;border-radius:4px;padding:2px 5px;right:auto">Fond chargé</small></div>
+    </div>
+  </div>
+  <div class="panel s12 lightp"><span class="cap">Palette étendue · nuances et états</span>
+    <div class="scales">${scaleRow(WRED,"Rouge louage")}${scaleRow(WNAV,"Bleu nuit")}${scaleRow(WSAF,"Safran")}
+    <div class="sem"><div style="background:#1D7A4E">Confirmé<span>#1D7A4E</span></div><div style="background:#C9861C">Bientôt complet<span>#C9861C</span></div><div style="background:#B01E1E">Annulé<span>#B01E1E</span></div><div style="background:#3A7CA5">Info<span>#3A7CA5</span></div></div></div>
+    <p style="font-size:.84rem;color:#3E4656">Texte sur fond clair : Bleu nuit 600 ou Rouge 600. Le rouge 500 sert aux actions et à la bande de marque ; le safran signale l’arrivée et les remises, jamais du texte sur fond blanc.</p>
+  </div>
+  <div class="panel s8 lightp"><span class="cap">Échelle typographique</span>
+    <table class="tscale"><tbody>
+      <tr><td>display</td><td style="font-family:'Archivo';font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em">Ta place t’attend.</td><td>56/60 · 900</td></tr>
+      <tr><td>h1</td><td style="font-family:'Archivo';font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em">Tunis → Sousse</td><td>40/44 · 800</td></tr>
+      <tr><td>h2</td><td style="font-family:'Archivo';font-size:26px;font-weight:800">Départs en direct</td><td>28/34 · 800</td></tr>
+      <tr><td>h3</td><td style="font-family:'Archivo';font-size:20px;font-weight:600">Louage 14 · 6/8 places</td><td>20/28 · 600</td></tr>
+      <tr><td>body</td><td style="font-family:'Archivo';font-size:16px">Tarif officiel payé au chauffeur, plus 1 DT de réservation.</td><td>16/24 · 400</td></tr>
+      <tr><td>label</td><td style="font-family:'Archivo';font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Départ estimé</td><td>12/16 · 700</td></tr>
+      <tr><td>arabe</td><td style="font-family:'Cairo','Archivo';font-size:24px;font-weight:700;direction:rtl">وصلة</td><td>Cairo · 700</td></tr>
+    </tbody></table>
+  </div>
+  <div class="panel s4" style="background:#003049;padding:54px 20px 22px;display:grid;gap:14px;align-content:start"><span class="cap" style="color:#C2D6E2">Iconographie</span>
+    <div class="icons">${WICONS.map(i=>`<div><svg viewBox="0 0 24 24">${i[1]}</svg>${i[0]}</div>`).join("")}</div>
+    <p style="font-size:.8rem;color:#C2D6E2">Trait de 2 px, angles arrondis, grille de 24 px, une seule couleur par icône.</p>
+  </div>
+  <div class="panel s12 lightp"><span class="cap">Composants d’interface</span>
+    <div class="comp-row"><span class="sbtn pri">Réserver ma place · 1 DT</span><span class="sbtn acc">Louage entier</span><span class="sbtn sec">Voir les départs</span><span class="sbtn gh">Plus tard</span><span class="sbtn dis">Complet</span><div class="tabs"><span class="on">Départs</span><span>Mes billets</span><span>Profil</span></div></div>
+    <div class="comp-row">
+      <div class="field">Départ<div class="in">Tunis · Moncef Bey</div></div>
+      <div class="field" style="color:#003049">Arrivée<div class="in fo">Sousse</div></div>
+      <div class="field">Prénom<div class="in er"></div><span class="em">Écris ton prénom pour réserver.</span></div>
+    </div>
+    <div class="comp-row">
+      <span class="bdg" style="background:#E3F2EA;color:#13513A">${ico(WICONS[0][1],"#13513A")} Réservé</span>
+      <span class="bdg" style="background:#FEEDC0;color:#73490E">2 places restantes</span>
+      <span class="bdg" style="background:#E6EFF4;color:#003049">Départ ~14 h 20</span>
+      <span class="bdg" style="background:#FDECEC;color:#8F1717">Complet</span>
+      <span class="bdg" style="background:#FCBF49;color:#111827">Pass Campus −50 %</span>
+    </div>
+    <div class="comp-row" style="align-items:stretch">
+      <div class="proof"><span class="mono" style="color:#B01E1E">Louage 14 · bande rouge</span><span class="ttl">Tunis → Sousse</span>${seats(6)}<span style="font-size:.8rem;color:#5A6374">6/8 places · départ estimé 14 h 20 · tarif officiel</span></div>
+      <div class="proof" style="background:linear-gradient(150deg,#D62828,#8F1717);border-color:#8F1717;color:#FFF7F0"><span class="mono" style="color:#FCBF49">Louage entier</span><span class="ttl">8 places pour ton groupe</span><span style="font-size:.8rem;color:#FAD0D0">Sur la ligne du louage · tarif officiel × 8 · 5 DT de réservation</span><span class="sbtn acc" style="justify-self:start;padding:7px 12px;font-size:.8rem">Réserver pour le groupe</span></div>
+      <div style="display:grid;align-content:center;flex:1;min-width:220px"><div class="toast">${ico(WICONS[5][1],"#FCBF49")} Wsolt ? Ta famille suit ton trajet : arrivée 16 h 05.</div></div>
+    </div>
+  </div>
+  <div class="panel s12 screens grain" style="background:${mesh(wb)}"><span class="cap" style="color:#FFF7F0">Écrans · Wasla Pro (chauffeur et station) et appli voyageur</span>
+    <div class="persp">
+      <div class="desk"><div class="chrome"><i></i><i></i><i></i></div>
+        <div class="dash"><div class="side"><span style="font-size:.8rem">${lock(wb,"#FFF7F0","#FCBF49")}</span><span class="on">Départs</span><span>Passagers</span><span>Gains</span><span>Paramètres</span></div>
+        <div class="main"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-family:'Archivo';font-weight:800;font-size:1.1rem">Station Moncef Bey · aujourd’hui</b><span class="sbtn pri" style="padding:6px 10px;font-size:.75rem">Ouvrir un départ</span></div>
+          <div style="overflow-x:auto"><table class="ctable"><thead><tr><th>Louage</th><th>Ligne</th><th>Places</th><th>Départ</th><th>Statut</th></tr></thead><tbody>
+            <tr><td>n° 14 · Ammar</td><td>Tunis → Sousse</td><td><div class="meter"><b style="width:75%"></b></div></td><td>14 h 20</td><td><span class="bdg" style="background:#FEEDC0;color:#73490E">2 places</span></td></tr>
+            <tr><td>n° 07 · Lotfi</td><td>Tunis → Sfax</td><td><div class="meter"><b style="width:100%"></b></div></td><td>14 h 05</td><td><span class="bdg" style="background:#E3F2EA;color:#13513A">Complet · parti</span></td></tr>
+            <tr><td>n° 22 · Hédi</td><td>Tunis → Nabeul</td><td><div class="meter"><b style="width:38%"></b></div></td><td>~14 h 50</td><td><span class="bdg" style="background:#E6EFF4;color:#003049">En remplissage</span></td></tr>
+          </tbody></table></div>
+          <p style="font-size:.74rem;color:#5A6374">Le tarif reste celui de l’État : Wasla n’affiche que le remplissage et l’heure de départ.</p>
+        </div></div>
+      </div>
+      <div class="phone"><div class="notch"></div><div class="scr" style="background:#FFF7F0">
+        <div class="hd" style="background:#D62828;color:#FFF7F0;padding-top:30px"><span style="font-size:.75rem">${lock(wb,"#FFF7F0","#FCBF49")}</span><span class="tt" style="font-family:'Archivo';font-weight:800;font-size:1rem">Tunis → Sousse</span><span style="font-size:.62rem;color:#FAD0D0">Louage 14 · départ ~14 h 20</span></div>
+        <div class="lst"><div class="it" style="display:grid;gap:6px"><b>Choisis ta place</b>${seats(6,12)}</div><div class="it"><b>Place 3</b> · fenêtre</div><div class="it"><b>Trajet partagé</b> · Maman</div></div>
+        <div class="cta" style="background:#003049;color:#FFF7F0">Réserver · 1 DT</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="panel s12 web" style="background:linear-gradient(160deg,#FCBF49,#E9A52C)"><span class="cap" style="color:#111827">Site web · page d’accueil</span>
+    <div class="brow"><div class="desk" style="transform:none;box-shadow:none;border-radius:0"><div class="chrome"><i></i><i></i><i></i></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 34px;background:#fff;gap:10px;flex-wrap:wrap"><span style="font-size:1.1rem">${lock(wb,"#D62828","#FCBF49","#B01E1E")}</span><span style="font-size:.8rem;color:#3E4656;display:flex;gap:18px;flex-wrap:wrap"><span>Voyageurs</span><span>Chauffeurs</span><span>Stations</span><b style="color:#D62828">Télécharger l’appli</b></span></div>
+      <div class="hero">${pat(wb,1000,420,"#FAD0D0","#FEEDC0","",'style="opacity:.7"')}<div style="display:grid;gap:16px;position:relative"><span class="bdg" style="background:#FEEDC0;color:#73490E;justify-self:start">Nouveau · ligne Tunis ⇄ Sousse</span><h4 style="font-family:'Archivo';font-weight:900;color:#003049">Ta place t’attend. Pas toi.</h4><p style="color:#3E4656;font-size:.98rem;max-width:44ch">Réserve ta place en louage au tarif officiel, vois quand il part, et préviens ta famille en un geste.</p><div class="comp-row"><span class="sbtn pri">Réserver ma place</span><span class="sbtn sec">Je suis chauffeur</span></div></div>
+      <div class="proof" style="position:relative;box-shadow:0 24px 50px rgba(0,48,73,.2)"><span class="mono" style="color:#B01E1E">Prochains départs · Moncef Bey</span><span class="ttl">Tunis → Sousse</span><div style="display:grid;gap:8px;font-size:.82rem;color:#3E4656"><div style="display:flex;justify-content:space-between;gap:8px">Louage 14 <b>6/8 · 14 h 20</b></div><div style="display:flex;justify-content:space-between;gap:8px">Louage 31 <b>2/8 · ~15 h</b></div><div style="display:flex;justify-content:space-between;gap:8px">Louage 08 <b>0/8 · 15 h 30</b></div></div></div></div>
+    </div>
+  </div>
+  <div class="panel s6 surface grain" style="background:linear-gradient(160deg,#FAD0D0,#EA7272)"><span class="cap" style="color:#111827">Billet numérique</span>
+    <div class="cert"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px"><span style="font-size:3.6cqw">${lock(wb,"#D62828","#FCBF49","#B01E1E")}</span><span class="mono" style="font-size:1.8cqw;color:#003049">Billet WS-2027-0412</span></div><div><span class="mono" style="font-size:2cqw;color:#003049">Place 3 · louage n° 14</span><div class="ct" style="font-family:'Archivo';font-weight:900">TUN → SOU · 14 h 20</div><p style="font-size:2.6cqw;color:#3E4656;margin-top:4px">Rania B. · tarif officiel payé au chauffeur + 1 DT de réservation</p></div><div style="display:flex;justify-content:space-between;align-items:end"><span style="font-size:2.2cqw;color:#5A6374">À présenter au chauffeur · wasla.tn</span><div class="qr" style="width:12cqw">${qr()}</div></div></div>
+  </div>
+  <div class="panel s3 surface" style="background:linear-gradient(180deg,#1B2030 0%,#1B2030 72%,#2A2F3D 72%)"><span class="cap" style="color:#C2D6E2">Kakémono de station</span>
+    <div class="rollup" style="background:#D62828"><span style="font-size:9cqw">${lock(wb,"#FFF7F0","#FCBF49")}</span><span style="font-family:'Archivo';font-weight:900;font-size:12cqw;line-height:1">Ta place t’attend.<br><span style="color:#FCBF49">Pas toi.</span></span><span style="font-size:6.5cqw;color:#FAD0D0">Scanne et réserve ici.</span><div class="qr">${qr()}</div><div style="margin-top:auto;margin-inline:-12%;height:26%;position:relative">${pat(wb,200,120,"#D62828","#FCBF49","#003049")}</div></div>
+  </div>
+  <div class="panel s3 surface" style="background:#0F1422;gap:14px;align-content:center"><span class="cap" style="color:#C2D6E2">Habillage &amp; e-mail</span>
+    <div style="display:grid;gap:14px;width:100%">
+    <div class="lnk" style="background:#003049"><div style="position:absolute;inset:0;opacity:.4">${pat(wb,400,100,"#D62828","#FCBF49","#003049")}</div><span style="position:relative;font-family:'Archivo';font-weight:900;font-size:7cqw;line-height:1">Réserve. Voyage. <span style="color:#FCBF49">Arrive.</span></span></div>
+    <div class="sig">${mark(wb,"#D62828","#FCBF49",'style="width:40px;height:40px;flex:none;color:#D62828;--a:#FCBF49"').replace('style="color:#D62828;--a:#FCBF49"',"")}<div><b style="font-family:'Archivo';font-weight:800;font-size:.95rem">Omar</b><br><span style="color:#5A6374;font-size:.74rem">Cofondateur · Marché</span><br><span style="font-family:'JetBrains Mono';font-size:.62rem;color:#D62828">omar@wasla.tn</span></div></div>
+    </div>
+  </div>
+  <div class="panel s8 surface grain" style="background:linear-gradient(150deg,#0A4466,#003049)"><span class="cap" style="color:#FFF7F0">Carrousel Instagram</span>
+    <div class="car" style="width:100%">
+      <div style="background:#003049;color:#FFF7F0">${pat(wb,300,300,"#0A4466","#FCBF49","",'style="opacity:.6"')}<span class="ct" style="font-family:'Archivo';font-weight:900">2 h à Moncef Bey…</span><span class="mono" style="position:relative">1 / 3</span></div>
+      <div style="background:#D62828;color:#FFF7F0"><span class="ct" style="font-family:'Archivo';font-weight:900">…ou ta place, <span style="color:#FCBF49">réservée.</span></span><span class="mono">2 / 3</span></div>
+      <div style="background:#FCBF49;color:#111827"><span class="ct" style="font-family:'Archivo';font-weight:900">Pass Campus : −50 % sur les frais.</span><span style="font-size:6cqw">${lock(wb,"#111827","#D62828")}</span></div>
+    </div>
+  </div>
+  <div class="panel s4 surface" style="background:radial-gradient(circle at 50% 40%,#0A4466,#001C2C)"><span class="cap" style="color:#C2D6E2">Goodies</span>
+    <div class="merch">
+      <svg viewBox="0 0 220 200" aria-label="T-shirt Wasla"><path d="M62 18 L88 8 Q110 26 132 8 L158 18 L196 52 L172 74 L160 62 L160 192 L60 192 L60 62 L48 74 L24 52 Z" fill="#D62828"/><g transform="translate(92 66) scale(.56)" style="color:#FFF7F0;--a:#FCBF49">${MARKS.wasla}</g></svg>
+      <svg viewBox="0 0 160 200" aria-label="Tote bag Wasla"><path d="M50 60 Q50 14 80 14 Q110 14 110 60" fill="none" stroke="#C9B98A" stroke-width="7"/><rect x="18" y="56" width="124" height="138" rx="6" fill="#FCBF49"/><g transform="translate(58 92) scale(.7)" style="color:#003049;--a:#D62828">${MARKS.wasla}</g></svg>
+    </div>
+  </div>
+  <div class="panel s12" style="background:#070B1E;padding:54px 18px 18px"><span class="cap" style="color:#C2D6E2">Tokens de design</span>
+<div class="code"><span class="k">:root</span> {
+  <span class="c">/* Couleurs */</span>
+  --ws-red-50: #FDECEC;   --ws-red-500: #D62828;   --ws-red-600: #B01E1E;   --ws-red-800: #6E1212;
+  --ws-night-100: #C2D6E2; --ws-night-500: #0A4466; --ws-night-600: #003049; --ws-night-800: #001C2C;
+  --ws-saffron-100: #FEEDC0; --ws-saffron-400: #FCBF49; --ws-saffron-700: #9E6614;
+  --ws-sky: #3A7CA5;      --ws-sand: #FFF7F0;      --ws-ink: #111827;
+  --ws-confirmed: #1D7A4E; --ws-almost-full: #C9861C; --ws-cancelled: #B01E1E; --ws-info: #3A7CA5;
+  <span class="c">/* Typographie */</span>
+  --ws-font-display: "Archivo", Arial, sans-serif;  <span class="c">/* 800–900 */</span>
+  --ws-font-text: "Archivo", Arial, sans-serif;     <span class="c">/* 400–600 */</span>
+  --ws-font-arabic: "Cairo", Arial, sans-serif;
+  --ws-text-display: 56px/60px; --ws-text-h1: 40px/44px; --ws-text-h2: 28px/34px;
+  --ws-text-h3: 20px/28px;      --ws-text-body: 16px/24px; --ws-text-small: 13px/18px;
+  <span class="c">/* Espacements (base 4 px) */</span>
+  --ws-space-1: 4px; --ws-space-2: 8px; --ws-space-3: 12px; --ws-space-4: 16px;
+  --ws-space-6: 24px; --ws-space-8: 32px; --ws-space-12: 48px;
+  <span class="c">/* Rayons et ombres : le carré arrondi de Louagi */</span>
+  --ws-radius-sm: 6px; --ws-radius-md: 12px; --ws-radius-lg: 18px; --ws-radius-mark: 27%; --ws-radius-pill: 999px;
+  --ws-shadow-card: 0 1px 2px rgba(0,48,73,.06), 0 10px 26px rgba(0,48,73,.08);
+}</div>
+  </div>
+</div></div>`;
+
+/* ---------- render ---------- */
+document.getElementById("index").innerHTML=B.map((b,i)=>`<a href="#${b.id}" style="background:${mesh(b)};color:${b.l}">${mark(b,b.l,b.a)}<i>${String(i+1).padStart(2,"0")}</i><b>${esc(b.name)}</b></a>`).join("");
+document.getElementById("toc").innerHTML=B.map(b=>`<li><a href="#${b.id}"><i style="background:${b.a};box-shadow:0 0 0 3px ${b.p}"></i>${esc(b.name)}</a></li>`).join("");
+document.getElementById("book").innerHTML=B.map(chapter).join("")+`<footer>Les noms, logos et domaines n’ont pas été vérifiés : avant tout usage réel, vérifiez leur disponibilité auprès de l’INNORPI et du registre des noms de domaine .tn. Les chiffres des maquettes sont des exemples fictifs. Les cadres « Direction photo » sont des briefs à remplacer par vos propres photos.</footer>`;
+</script>
