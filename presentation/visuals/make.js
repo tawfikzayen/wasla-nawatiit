@@ -12,6 +12,21 @@ body{position:relative;font-family:Inter,Arial,sans-serif;color:#fff}
 </style></head><body>`;
 
 const ideas = {
+  tilifoun: {
+    name: "Tilifoun", c1: "#EA580C", c2: "#431407", slogan: "Le bon téléphone, garanti.",
+    big: "12 mois", sub: "de garantie, même sur le reconditionné.",
+    phoneTitle: "Ta commande", rows: [["#FFD23F", "iPhone 13 · reconditionné A"], ["#2BD9A8", "Garantie : 12 mois"], ["#7FB2FF", "Reprise : −450 DT"], ["#FF8A65", "Livraison demain"]],
+  },
+  marka: {
+    name: "Marka", c1: "#DB2777", c2: "#4A0A2A", slogan: "Ton logo, sur tout, dès 10 pièces.",
+    big: "10 pièces", sub: "ton logo sur un sweat, livré en 5 jours.",
+    phoneTitle: "Club IIT · 40 sweats", rows: [["#FFD23F", "Logo déposé"], ["#2BD9A8", "Aperçu validé"], ["#7FB2FF", "Impression en cours"], ["#FF8A65", "Livraison : vendredi"]],
+  },
+  kuwwa: {
+    name: "Kuwwa", c1: "#16A34A", c2: "#052E16", slogan: "La force, sans contrefaçon.",
+    big: "100 %", sub: "vérifié : chaque pot a son certificat d’origine.",
+    phoneTitle: "Whey 2 kg", rows: [["#2BD9A8", "Produit vérifié"], ["#FFD23F", "Certificat scanné"], ["#7FB2FF", "Livraison en 24 h"], ["#FF8A65", "Conseil : prise de masse"]],
+  },
   aquaweld: {
     name: 'AquaWeld', c1: '#0A7E8C', c2: '#052A3A', slogan: 'Ce que la mer abîme, on le répare.',
     big: '−40 m', sub: 'inspection et soudure sous l’eau, sans sortir le navire du port.',
@@ -29,7 +44,7 @@ for (const [k, i] of Object.entries(ideas)) {
   const poster = head(760, 1080) + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,${i.c1} 0%,${i.c2} 100%)"></div>${pattern}
 <div class="ghost" style="right:-60px;top:150px;width:420px;height:420px">${logo(k)}</div>
 <div class="brand" style="left:66px;top:64px;font-size:34px"><span style="width:56px;height:56px;display:block">${logo(k)}</span>${i.name}</div>
-<p style="position:absolute;left:62px;top:170px;font-family:Archivo;font-weight:900;font-size:150px;letter-spacing:-6px;line-height:1">${i.big}</p>
+<p style="position:absolute;left:62px;top:170px;font-family:Archivo;font-weight:900;font-size:${i.big.length > 7 ? 116 : 150}px;letter-spacing:-6px;line-height:1">${i.big}</p>
 <p style="position:absolute;left:66px;top:340px;width:560px;font-size:28px;line-height:1.35">${i.sub}</p>
 <div style="position:absolute;left:150px;top:500px;width:400px;height:720px;border-radius:52px;background:#111;padding:14px;transform:rotate(-6deg)">
  <div style="width:100%;height:100%;border-radius:40px;background:#F4F6FB;overflow:hidden">
