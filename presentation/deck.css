@@ -497,3 +497,68 @@ section.v .g2 > :nth-child(3):not(.fragment), section.v .g3 > :nth-child(3):not(
 section.v .g2 > :nth-child(4):not(.fragment), section.v .g3 > :nth-child(4):not(.fragment), section.v .g4 > :nth-child(4):not(.fragment), section.v .g5 > :nth-child(4):not(.fragment) { animation-delay: 610ms; }
 section.v .g2 > :nth-child(5):not(.fragment), section.v .g3 > :nth-child(5):not(.fragment), section.v .g4 > :nth-child(5):not(.fragment), section.v .g5 > :nth-child(5):not(.fragment) { animation-delay: 730ms; }
 section.v .g2 > :nth-child(n+6):not(.fragment), section.v .g3 > :nth-child(n+6):not(.fragment), section.v .g4 > :nth-child(n+6):not(.fragment), section.v .g5 > :nth-child(n+6):not(.fragment) { animation-delay: 850ms; }
+
+/* ===== Revue 2 : système de mouvement ===== */
+:root { --t1: 150ms; --t2: 300ms; --t3: 450ms; --t4: 700ms; --eo: cubic-bezier(.2,.8,.2,1); --ep: cubic-bezier(.3,1.4,.5,1); }
+@keyframes kIn { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes tIn { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes softIn { from { opacity: 0; transform: scale(.94); } }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } }
+.van { animation-duration: 3200ms; }
+#w-reveal .van { animation-delay: 2000ms; }
+/* idées : entrée réglée en ~1,2 s */
+.vi-img { animation: fadeIn var(--t2) var(--eo) both; }
+.vi-band { animation: none; }
+.vi-tile { animation: softIn var(--t3) var(--eo) 100ms both; }
+.vi-num { animation: softIn var(--t3) var(--eo) 200ms both; }
+section.vi .vc.rise { animation: up var(--t3) var(--eo) both; animation-delay: calc(150ms + var(--i, 0) * 50ms); }
+.vf { animation-duration: var(--t3); animation-delay: calc(300ms + var(--i) * 40ms); }
+.vv { animation: fadeIn var(--t2) var(--eo) both; animation-delay: calc(750ms + var(--i) * 40ms); }
+.cu { animation-duration: 800ms; animation-delay: 200ms; }
+/* canevas : plus d'explosion à l'échelle */
+.bk2 { animation: up var(--t3) var(--eo) both; animation-delay: calc(100ms + var(--o) * 40ms); }
+@media (prefers-reduced-motion: reduce) { .van { offset-distance: 78%; } }
+
+/* ===== Revue 2 : canevas sans argent ===== */
+section.bmc3 { padding: 40px 56px 40px; }
+.btk { font-size: 20px; }
+.btt { font-size: 44px; }
+.lgp, .lga { font-size: 18px; }
+.br2 .bk2 ul { font-size: 22px; }
+.md-pil .chip, .md-all .chip { background: var(--pc); }
+.md-pil .chip b, .md-all .chip b { color: var(--pc); }
+.pp-v.bk2 .chip, .md-pil .pp-v .chip, .md-all .pp-v .chip { color: #2A1206; }
+.md-q .bk2 ul { list-style: none; padding-left: 0; font-size: 26px; font-weight: 700; color: #1B2133; }
+.md-q .bk2 { justify-content: flex-start; }
+.md-sum .bk2 ul { font-size: 23px; }
+.md-sum .br2 .bk2 ul { columns: 2; column-gap: 28px; }
+
+/* ===== Revue 2 : un bloc par page ===== */
+section.bb { padding: 88px 128px 112px; gap: 0; }
+.bb-head { display: flex; gap: 48px; align-items: flex-start; }
+.bb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.bb-main .k { animation: kIn var(--t2) var(--eo) both; }
+.bb-main .t { animation: tIn var(--t2) var(--eo) 80ms both; }
+.bb-main .sub { font-size: 28px; color: #474E63; animation: fadeIn var(--t2) var(--eo) 150ms both; }
+.bb-step { margin-left: 14px; padding: 2px 10px; border-radius: 6px; background: var(--pt); color: var(--pc); letter-spacing: 1px; }
+.pp-v .bb-step { color: #7A4E00; }
+.bb-side { flex: 0 0 384px; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+.loc { width: 384px; height: 216px; box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #FFFDFA; border-radius: 16px; box-shadow: 0 8px 22px rgba(14,27,61,.08); }
+.loc-r1 { flex: 2; display: flex; gap: 6px; } .loc-r2 { flex: .72; display: flex; gap: 6px; }
+.loc-c { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.loc i { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #EFE6DA; font-style: normal; font-size: 18px; font-weight: 800; color: #9A8F80; }
+.loc i.sib { background: var(--pt); color: var(--pc); }
+.loc i.on { background: var(--pc); color: #FFF7F0; box-shadow: 0 0 0 3px #FFFDFA, 0 0 0 6px var(--pc); animation: softIn var(--t3) var(--eo) 200ms both; }
+.pp-v .loc i.on { color: #2A1206; } .pp-v .loc i.sib { color: #7A4E00; }
+.bb-tags { display: flex; gap: 8px; }
+.bb-tp, .bb-ta { font-size: 20px; font-weight: 800; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.bb-tp { background: var(--pc); color: #FFF7F0; } .pp-v .bb-tp { color: #2A1206; }
+.bb-ta { border: 2px solid #C9BFB1; color: #0A1128; background: #FFFDFA; }
+.bb-list { list-style: none; margin: 44px 0 0; padding: 0; border-top: 2px solid var(--pb); }
+.bb-e { display: flex; gap: 40px; align-items: baseline; padding: 16px 0; border-bottom: 2px solid var(--pb); animation: up var(--t3) var(--eo) both; animation-delay: calc(200ms + var(--i) * 60ms); }
+.bb-l { flex: 0 0 470px; display: flex; gap: 14px; align-items: baseline; font-size: 29px; font-weight: 800; line-height: 1.15; color: #0A1128; }
+.bb-l::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--pc); transform: translateY(-3px); }
+.bb-x { flex: 1; font-size: 26px; line-height: 1.36; color: #474E63; }
+section.bb .note { border-left-color: var(--pc); background: var(--pt); animation: fadeIn var(--t3) var(--eo) 600ms both; }
+#w-reveal .vi-tile { animation: aPop var(--t4) var(--ep) 600ms both; }
