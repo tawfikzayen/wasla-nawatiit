@@ -673,3 +673,22 @@ section.v:not(.vr)>.k::before,.bb-main .k::before{content:"";display:inline-bloc
 .md-sum .bk2 ul{font-size:24px}
 .md-sum .bk2 li{margin:0 0 9px}
 .md-sum .br2 .bk2 ul{font-size:24px}
+
+/* ===== Fusion Louagi + SkillBridge ===== */
+.sb-tag{display:inline-block;margin-right:12px;padding:3px 12px;border-radius:999px;background:#3A7CA5;color:#FFF7F0;font-size:17px;font-weight:800;letter-spacing:.5px;vertical-align:2px}
+.bk2 li.sb{font-weight:700}
+.bk2 li.sb::after{content:"SB";display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:#3A7CA5;color:#FFF7F0;font-size:13px;font-weight:800;vertical-align:3px}
+.lg-sb{background:#3A7CA5!important;color:#FFF7F0!important;border-color:#3A7CA5!important}
+.fx{display:flex;align-items:stretch;gap:22px;flex:1;margin-top:28px}
+.fx-c{flex:1;border-radius:24px;padding:32px 34px;background:#FFFDFA;box-shadow:0 10px 30px rgba(14,27,61,.08);display:flex;flex-direction:column;gap:12px}
+.fx-l{border-top:10px solid #D62828}.fx-s2{border-top:10px solid #3A7CA5}
+.fx-w{background:#D62828;color:#FFF7F0;flex:1.1}
+.fx-h{display:flex;align-items:center;gap:14px;font-size:38px;font-weight:900;margin:0;color:#0A1128}
+.fx-w .fx-h{color:#FFF7F0;font-size:52px}
+.fx-s{font-size:22px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B01E1E;margin:0}
+.fx-s2 .fx-s{color:#1D4E6B}.fx-w .fx-s{color:#FCBF49}
+.fx-c ul{margin:8px 0 0;padding-left:28px;font-size:27px;line-height:1.35;color:#1B2133}
+.fx-c li{margin-bottom:12px}
+.fx-l li::marker{color:#D62828}.fx-s2 li::marker{color:#3A7CA5}
+.fx-x{font-size:28px;line-height:1.4;margin:0}
+.fx-op{align-self:center;font-size:64px;font-weight:900;color:#D62828}
