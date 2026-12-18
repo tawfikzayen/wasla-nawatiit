@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla · Station Moncef Bey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<!-- media swap: without Internet the page must not wait for the font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/shared.css">
 <style>
   /* Layout: a 16:9 station board sized in vw so it fills any projector; QR on the left, the louage filling on the right. */
@@ -71,7 +72,7 @@
     <span class="url" id="url"></span>
   </section>
   <section class="right" id="right">
-    <div class="route"><h1>Tunis → Sousse</h1><span class="info">Louage n° 14 · bande rouge · départ estimé 14 h 20</span><span class="count" id="count">0<small>/8</small></span></div>
+    <div class="route"><h1>Tunis → Sousse</h1><span class="info">Louage n° 14 · bande rouge · départ dès 8 places</span><span class="count" id="count">0<small>/8</small></span></div>
     <div class="road" id="road">
       <div class="vanbox">
         <div class="vanbody"></div>
@@ -81,8 +82,8 @@
         <div class="brand">Wasla · Tunis ⇄ Sousse</div>
         <div class="wheel" style="left:12%"></div><div class="wheel" style="right:14%"></div>
       </div>
-      <div class="big">Parti à <span id="dep">14 h 20</span>.<br>Zéro minute d’attente.</div>
-      <div class="notif" role="status"><div class="av">M</div><div><b>Wsolt ✓</b><p id="msg">Trajet partagé : la famille suit le départ en direct.</p></div></div>
+      <div class="big">Parti à <span id="dep"></span>.<br>8 places réservées à distance.</div>
+      <div class="notif" role="status"><div class="av">M</div><div><b>Wsolt ✓</b><p id="msg">La famille suit le départ en direct.</p></div></div>
     </div>
     <div class="status" id="status"><span class="dot"></span><span id="stxt">En attente des premières réservations…</span></div>
   </section>
@@ -101,7 +102,7 @@
   });
 
   const seatsEl = document.getElementById('seats');
-  let prev = [];
+  let prev = [], arriveTimer = null;
   function render(s) {
     const filled = s.seats.filter(Boolean);
     document.getElementById('count').firstChild.nodeValue = filled.length;
@@ -119,13 +120,14 @@
     const full = filled.length === s.seats.length;
     right.classList.toggle('full', full);
     const stxt = document.getElementById('stxt');
+    clearTimeout(arriveTimer);
     if (s.departed) {
-      stxt.textContent = 'Parti ! Le louage a rempli ses 8 places sans attendre.';
+      stxt.textContent = 'Parti ! Les 8 places étaient réservées.';
       road.classList.add('gone');
-      setTimeout(() => road.classList.add('arrived'), 1600);
+      arriveTimer = setTimeout(() => road.classList.add('arrived'), 1600);
       const d = new Date(); document.getElementById('dep').textContent = `${d.getHours()} h ${pad(d.getMinutes())}`;
       const first = filled[0] ? filled[0].name : 'Rania';
-      document.getElementById('msg').textContent = `La famille de ${first} suit le trajet. Arrivée dans 1 h 45.`;
+      document.getElementById('msg').textContent = `La famille de ${first} suit le trajet en direct.`;
     } else {
       road.classList.remove('gone', 'arrived');
       stxt.textContent = full ? 'Complet ! Départ immédiat…' : filled.length ? `${filled.length} place${filled.length > 1 ? 's' : ''} réservée${filled.length > 1 ? 's' : ''} · le louage part dès qu’il est plein` : 'En attente des premières réservations…';
@@ -137,10 +139,10 @@
   addEventListener('keydown', async e => {
     const k = e.key.toLowerCase();
     if (k === 's') fetch('/api/simulate', { method: 'POST' });
-    if (k === 'r') fetch('/api/reset', { method: 'POST' });
+    if (k === 'r') { filling = false; fetch('/api/reset', { method: 'POST' }); }
     if (k === 'f' && !filling) {
       filling = true;
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 8 && filling; i++) {
         const r = await fetch('/api/simulate', { method: 'POST' }).then(r => r.json());
         if (!r.ok) break;
         await new Promise(res => setTimeout(res, 700));

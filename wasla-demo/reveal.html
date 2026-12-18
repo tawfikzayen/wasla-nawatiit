@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla · la révélation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<!-- media swap: without Internet the page must not wait for the font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
   /* Cinematic reveal, ~75 s, light theme. Works offline (fonts fall back to the system).
      Space = start / pause · R = restart · F = full screen. */
@@ -56,10 +57,10 @@
     </g>
   </svg>
   <div class="cap" id="c1"><span class="k">Tunisie · un vendredi soir</span><br>Des milliers de voyageurs attendent <span class="hl">un louage</span>.</div>
-  <div class="cap" id="c2"><span class="k">L’attente en station</span><span class="big" id="clock">0 h 00</span><span class="sub">Le louage ne part que lorsqu’il est plein. Personne ne sait quand.</span></div>
+  <div class="cap" id="c2"><span class="k">L’attente en station</span><span class="big" id="clock">Départ : ?</span><span class="sub">Le louage ne part que lorsqu’il est plein. Personne ne sait quand.</span></div>
   <div class="cap" id="c3"><span class="k">Et si chaque place était réservée ?</span><br>8 places, réservées depuis le téléphone. <span class="hl">Le louage part à l’heure.</span></div>
   <div class="cap" id="c4"><span class="k">Une seule idée a survécu</span><br>Elle relie <span class="hl">toutes les villes</span>.</div>
-  <div id="final"><div id="word">Wasla</div><div id="tag">Réserve. Voyage. Arrive.</div><div id="team">Khaled · Tawfik · Rayen · Omar</div></div>
+  <div id="final"><div id="word">Wasla</div><div id="tag">Réserve. Voyage. Wasla.</div><div id="team">Khaled · Tawfik · Rayen · Omar</div></div>
 </div>
 <div id="hint">Espace : lancer · R : recommencer · F : plein écran</div>
 <script>
@@ -110,7 +111,7 @@
   const timers = []; let raf = 0, playing = false;
   const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
   const show = (id, on = true) => { const e = $(id); e.classList.toggle('on', on); e.classList.toggle('off', !on); };
-  const anim = (dur, step, done) => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / dur); step(k); if (k < 1) raf = requestAnimationFrame(f); else done && done(); }; raf = requestAnimationFrame(f); };
+  const anim = (dur, step, done) => { const t0 = performance.now(); const f = now => { const k = Math.max(0, Math.min(1, (now - t0) / dur)); step(k); if (k < 1) raf = requestAnimationFrame(f); else done && done(); }; raf = requestAnimationFrame(f); };
   const ease = k => 1 - Math.pow(1 - k, 3);
 
   function reset() {
@@ -123,7 +124,7 @@
     $('vans').replaceChildren(); $('mapg').style.transition = 'none'; $('mapg').style.opacity = 1; $('mapg').style.transform = 'none';
     $('logo').setAttribute('opacity', 0); $('logo').removeAttribute('transform');
     const w = $('wpath'); const wl = w.getTotalLength(); w.style.strokeDasharray = wl; w.style.strokeDashoffset = wl;
-    $('wd1').setAttribute('r', 0); $('wrect').style.transform = 'scale(0)'; $('clock').textContent = '0 h 00';
+    $('wd1').setAttribute('r', 0); $('wrect').style.transform = 'scale(0)'; $('clock').textContent = 'Départ : ?';
     void map.getBoundingClientRect();
   }
 
@@ -133,8 +134,8 @@
     at(0.5, () => { map.style.transition = 'stroke-dashoffset 5s ease-in-out, fill-opacity 2s ease 4s'; map.style.strokeDashoffset = 0; map.style.fillOpacity = 1; });
     at(2.0, () => show('c1'));
     cityEls.forEach((e, i) => at(4.5 + i * 0.18, () => { anim(500, k => e.c.setAttribute('r', e.c.dataset.r * ease(k))); e.t.classList.add('on'); }));
-    // 2 · the wait (9–19 s): a clock runs to 2 h
-    at(9, () => { show('c1', false); show('c2'); anim(6000, k => { const m = Math.round(120 * ease(k)); $('clock').textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; }); });
+    // 2 · the wait (9–19 s): nobody knows when the louage leaves (no unmeasured duration)
+    at(9, () => { show('c1', false); show('c2'); anim(6000, k => { $('clock').textContent = 'Départ : ' + '?'.repeat(1 + Math.min(2, Math.floor(k * 3))); }); });
     // 3 · routes light up (19–30 s)
     at(18.5, () => show('c2', false));
     routePaths.forEach((p, i) => at(19 + i * 0.55, () => { p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0; }));
@@ -169,7 +170,7 @@
     function drive() {
       const t0 = performance.now(), dur = 4200;
       const f = now => {
-        const k = Math.min(1, (now - t0) / dur), pt = path.getPointAtLength(L * ease(k));
+        const k = Math.max(0, Math.min(1, (now - t0) / dur)), pt = path.getPointAtLength(L * ease(k));
         g.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(1.4)`);
         if (k > .25) lbl.textContent = '';
         if (k < 1) requestAnimationFrame(f); else { g.style.transition = 'opacity .8s'; g.style.opacity = 0; }
