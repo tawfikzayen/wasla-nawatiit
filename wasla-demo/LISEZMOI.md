@@ -10,7 +10,7 @@ Le jury scanne un QR code, réserve une place sur son téléphone, et le louage 
    node server.js
    ```
 
-   La première fois, Windows demande d’autoriser Node.js sur le réseau : cocher **Réseaux privés** et accepter.
+   La première fois, Windows demande d’autoriser Node.js sur le réseau : cocher **Réseaux privés et Réseaux publics**, puis accepter. Windows classe souvent le Wi-Fi d’une école en « public ».
 
 2. Sur le projecteur, ouvrir **http://localhost:3000/board** en plein écran (F11).
 3. Les téléphones doivent être sur **le même Wi-Fi que l’ordinateur**. Ils scannent le QR code affiché, ou tapent l’adresse écrite dessous.
@@ -31,8 +31,8 @@ Ouvrir **reveal.html** (double-clic, marche sans Internet) ou **http://localhost
 
 ## Le jour J
 
-- **Wi-Fi de la salle :** beaucoup de réseaux d’école isolent les appareils entre eux. Si les téléphones n’arrivent pas à ouvrir la page, activer le **point d’accès mobile** de Windows sur l’ordinateur, y connecter les téléphones, puis relancer `node server.js` (l’adresse du QR change).
-- **Mauvaise adresse dans le QR :** lancer `set HOST_IP=192.168.x.x && node server.js` avec l’adresse Wi-Fi de l’ordinateur (`ipconfig`).
+- **Wi-Fi de la salle :** beaucoup de réseaux d’école isolent les appareils entre eux. Si les téléphones n’arrivent pas à ouvrir la page, activer le **point d’accès mobile** de Windows sur l’ordinateur, y connecter les téléphones, puis relancer `node server.js` (le QR prend alors l’adresse du point d’accès, 192.168.137.1).
+- **Mauvaise adresse dans le QR :** lancer `node server.js 192.168.x.x` avec l’adresse Wi-Fi de l’ordinateur (`ipconfig`).
 - **Plan de secours :** si rien ne se connecte, appuyer sur **F**. La démo se joue toute seule, en 6 secondes.
 - **Répéter deux fois** avant le jour J, dont une fois dans la salle, avec le projecteur.
 
@@ -40,4 +40,4 @@ Ouvrir **reveal.html** (double-clic, marche sans Internet) ou **http://localhost
 
 « Membres du jury, sortez vos téléphones. Scannez ce code et réservez votre place pour Sousse. »
 (Le louage se remplit, les prénoms apparaissent.)
-« Huit places, zéro minute d’attente. Le louage part dès qu’il est plein, et la famille sait déjà que vous êtes en route. C’est Wasla. »
+« Huit places, réservées sans faire la queue. Le louage part dès qu’il est plein, et la famille sait déjà que vous êtes en route. C’est Wasla. »

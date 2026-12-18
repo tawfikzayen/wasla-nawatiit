@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wasla · Réserver ma place</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<!-- media swap: without Internet the page must not wait for the font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/shared.css">
 <style>
   body { min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
@@ -40,7 +41,7 @@
 <main id="app">
   <section class="card">
     <div class="trip">Tunis → Sousse</div>
-    <div class="meta"><span class="chip g" id="left">8 places libres</span><span class="chip y">Départ estimé 14 h 20</span></div>
+    <div class="meta"><span class="chip g" id="left">8 places libres</span><span class="chip y">Départ dès 8 places</span></div>
     <p class="price" style="text-align:left;margin-top:12px">Station Moncef Bey · louage n° 14 · bande rouge</p>
   </section>
   <div class="form">
@@ -60,12 +61,12 @@
     <p style="margin:0;font-weight:600;color:var(--muted)">C’est réservé !</p>
     <div class="big" id="tseat">Place 3</div>
     <p style="margin:0" id="tname"></p>
-    <p class="price">Regarde le grand écran : ton nom vient d’y apparaître.</p>
+    <p class="price" id="tnote">Regarde le grand écran : ton nom vient d’y apparaître.</p>
   </section>
 </main>
 <script>
   const van = document.getElementById('van');
-  let state = null, picked = null;
+  let state = null, picked = null, sending = false;
   function render() {
     if (!state) return;
     const free = state.seats.filter(s => !s).length;
@@ -80,18 +81,30 @@
       return b;
     }));
     if (picked !== null && state.seats[picked]) picked = null;
-    document.getElementById('go').disabled = free === 0 || state.departed;
+    const go = document.getElementById('go');
+    go.disabled = sending || free === 0 || state.departed;
+    go.textContent = state.departed ? 'Louage parti' : free === 0 ? 'Louage complet' : 'Réserver ma place';
   }
-  new EventSource('/events').onmessage = e => { state = JSON.parse(e.data); render(); };
+  new EventSource('/events').onmessage = e => {
+    const next = JSON.parse(e.data);
+    if (state && next.startedAt !== state.startedAt) document.getElementById('app').classList.remove('done');   // board restarted: book again
+    state = next; render();
+  };
   document.getElementById('go').onclick = async () => {
     const name = document.getElementById('name').value.trim();
     const err = document.getElementById('err');
     if (!name) { err.textContent = 'Écris ton prénom pour réserver.'; return; }
-    err.textContent = '';
-    const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, seat: picked }) }).then(r => r.json()).catch(() => ({ ok: false, error: 'Connexion perdue, réessaie.' }));
+    if (sending) return;                                        // a double tap must not book two seats
+    err.textContent = ''; sending = true; render();
+    const wanted = picked;
+    const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, seat: wanted }) }).then(r => r.json()).catch(() => ({ ok: false, error: 'Connexion perdue, réessaie.' }));
+    sending = false; picked = null; render();
     if (!r.ok) { err.textContent = r.error; return; }
     document.getElementById('tseat').textContent = `Place ${r.seat + 1}`;
-    document.getElementById('tname').textContent = `${name} · Tunis → Sousse · 14 h 20`;
+    document.getElementById('tname').textContent = `${name} · Tunis → Sousse`;
+    document.getElementById('tnote').textContent = wanted !== null && wanted !== r.seat
+      ? `La place ${wanted + 1} vient d’être prise : tu as la place ${r.seat + 1}.`
+      : 'Regarde le grand écran : ton nom vient d’y apparaître.';
     document.getElementById('app').classList.add('done');
   };
 </script>

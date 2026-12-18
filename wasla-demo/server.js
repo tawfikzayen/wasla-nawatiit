@@ -11,6 +11,7 @@ const SEATS = 8;
 const DIR = __dirname;
 
 let state = fresh();
+let departTimer = null;
 const clients = new Set();
 
 function fresh() {
@@ -18,7 +19,8 @@ function fresh() {
 }
 
 function lanIp() {
-  if (process.env.HOST_IP) return process.env.HOST_IP;
+  const forced = (process.argv[2] || process.env.HOST_IP || '').trim();   // `node server.js 192.168.x.x`
+  if (forced) return forced;
   const virtual = /virtual|vbox|vmware|vethernet|hyper-v|wsl|docker|loopback|bluetooth/i;
   const found = [];
   for (const [name, list] of Object.entries(os.networkInterfaces())) {
@@ -28,8 +30,9 @@ function lanIp() {
       found.push({ name, address: a.address });
     }
   }
+  const hotspot = found.find(f => f.address === '192.168.137.1');   // Windows mobile hotspot: phones are on it, not on the Wi-Fi
   const wifi = found.find(f => /wi-?fi|wlan|wireless/i.test(f.name));
-  return (wifi || found[0] || { address: 'localhost' }).address;
+  return (hotspot || wifi || found[0] || { address: 'localhost' }).address;
 }
 
 function broadcast() {
@@ -49,7 +52,7 @@ function book(name, seat) {
   state.seats[i] = { name: cleanName(name), at: Date.now() };
   if (state.seats.every(Boolean)) {
     // full: the board plays the departure, then the server marks it departed
-    setTimeout(() => { state.departed = true; broadcast(); }, 2500);
+    departTimer = setTimeout(() => { state.departed = true; broadcast(); }, 2500);
   }
   broadcast();
   return { ok: true, seat: i };
@@ -80,7 +83,7 @@ function json(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   if (req.method === 'GET' && (p === '/' || p === '/reserver')) return sendFile(res, 'phone.html');
@@ -111,9 +114,15 @@ http.createServer(async (req, res) => {
     const name = SIM_NAMES.find(n => !used.has(n)) || 'Voyageur';
     return json(res, 200, book(name));
   }
-  if (req.method === 'POST' && p === '/api/reset') { state = fresh(); broadcast(); return json(res, 200, { ok: true }); }
+  if (req.method === 'POST' && p === '/api/reset') { clearTimeout(departTimer); state = fresh(); broadcast(); return json(res, 200, { ok: true }); }
   res.writeHead(404); res.end('Introuvable');
-}).listen(PORT, '0.0.0.0', () => {
+});
+server.on('error', e => {
+  if (e.code !== 'EADDRINUSE') throw e;
+  console.error(`\nLa démo tourne déjà (port ${PORT} occupé). Ouvrir http://localhost:${PORT}/board, ou fermer l’autre terminal puis relancer.\n`);
+  process.exit(1);
+});
+server.listen(PORT, '0.0.0.0', () => {
   console.log('\nWasla · démo en direct');
   console.log(`  Grand écran : http://localhost:${PORT}/board`);
   console.log(`  Téléphones  : http://${lanIp()}:${PORT}/   (même Wi-Fi que l’ordinateur)\n`);
