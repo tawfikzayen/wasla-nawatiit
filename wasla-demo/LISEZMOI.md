@@ -17,7 +17,7 @@ Le jury scanne un QR code, réserve une place sur son téléphone, et le louage 
 
 ## La révélation cinématique
 
-Ouvrir **reveal.html** (double-clic, marche sans Internet) ou **http://localhost:3000/reveal**, appuyer sur **F** pour le plein écran, puis **Espace** pour lancer. Environ 60 secondes : la carte de la Tunisie se dessine, l’attente monte à 2 h, les lignes de louage s’allument, les louages se remplissent à 8/8 et partent, puis tout se rejoint dans le W et « Wasla » apparaît. **R** recommence.
+Ouvrir **reveal.html** (double-clic, marche sans Internet) ou **http://localhost:3000/reveal**, appuyer sur **F** pour le plein écran, puis **Espace** pour lancer. Environ 60 secondes : la carte de la Tunisie se dessine, l’attente sans heure de départ s’affiche, les lignes de louage s’allument, les louages se remplissent à 8/8 et partent, puis tout se rejoint dans le W et « Wasla » apparaît. **R** recommence.
 
 À jouer juste après la finale, à la place de la diapositive de révélation.
 

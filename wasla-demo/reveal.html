@@ -56,7 +56,7 @@
     </g>
   </svg>
   <div class="cap" id="c1"><span class="k">Tunisie · un vendredi soir</span><br>Des milliers de voyageurs attendent <span class="hl">un louage</span>.</div>
-  <div class="cap" id="c2"><span class="k">L’attente en station</span><span class="big" id="clock">0 h 00</span><span class="sub">Le louage ne part que lorsqu’il est plein. Personne ne sait quand.</span></div>
+  <div class="cap" id="c2"><span class="k">L’attente en station</span><span class="big" id="clock">Départ : ?</span><span class="sub">Le louage ne part que lorsqu’il est plein. Personne ne sait quand.</span></div>
   <div class="cap" id="c3"><span class="k">Et si chaque place était réservée ?</span><br>8 places, réservées depuis le téléphone. <span class="hl">Le louage part à l’heure.</span></div>
   <div class="cap" id="c4"><span class="k">Une seule idée a survécu</span><br>Elle relie <span class="hl">toutes les villes</span>.</div>
   <div id="final"><div id="word">Wasla</div><div id="tag">Réserve. Voyage. Wasla.</div><div id="team">Khaled · Tawfik · Rayen · Omar</div></div>
@@ -123,7 +123,7 @@
     $('vans').replaceChildren(); $('mapg').style.transition = 'none'; $('mapg').style.opacity = 1; $('mapg').style.transform = 'none';
     $('logo').setAttribute('opacity', 0); $('logo').removeAttribute('transform');
     const w = $('wpath'); const wl = w.getTotalLength(); w.style.strokeDasharray = wl; w.style.strokeDashoffset = wl;
-    $('wd1').setAttribute('r', 0); $('wrect').style.transform = 'scale(0)'; $('clock').textContent = '0 h 00';
+    $('wd1').setAttribute('r', 0); $('wrect').style.transform = 'scale(0)'; $('clock').textContent = 'Départ : ?';
     void map.getBoundingClientRect();
   }
 
@@ -133,8 +133,8 @@
     at(0.5, () => { map.style.transition = 'stroke-dashoffset 5s ease-in-out, fill-opacity 2s ease 4s'; map.style.strokeDashoffset = 0; map.style.fillOpacity = 1; });
     at(2.0, () => show('c1'));
     cityEls.forEach((e, i) => at(4.5 + i * 0.18, () => { anim(500, k => e.c.setAttribute('r', e.c.dataset.r * ease(k))); e.t.classList.add('on'); }));
-    // 2 · the wait (9–19 s): a clock runs to 2 h
-    at(9, () => { show('c1', false); show('c2'); anim(6000, k => { const m = Math.round(120 * ease(k)); $('clock').textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; }); });
+    // 2 · the wait (9–19 s): nobody knows when the louage leaves (no unmeasured duration)
+    at(9, () => { show('c1', false); show('c2'); anim(6000, k => { $('clock').textContent = 'Départ : ' + '?'.repeat(1 + Math.min(2, Math.floor(k * 3))); }); });
     // 3 · routes light up (19–30 s)
     at(18.5, () => show('c2', false));
     routePaths.forEach((p, i) => at(19 + i * 0.55, () => { p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0; }));

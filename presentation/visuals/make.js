@@ -15,7 +15,7 @@ const ideas = {
   tilifoun: {
     name: "Tilifoun", c1: "#EA580C", c2: "#431407", slogan: "Le bon téléphone, garanti.",
     big: "12 mois", sub: "de garantie, même sur le reconditionné.",
-    phoneTitle: "Ta commande", rows: [["#FFD23F", "iPhone 13 · reconditionné A"], ["#2BD9A8", "Garantie : 12 mois"], ["#7FB2FF", "Reprise : −450 DT"], ["#FF8A65", "Livraison demain"]],
+    phoneTitle: "Ta commande", rows: [["#FFD23F", "iPhone 13 · reconditionné A"], ["#2BD9A8", "Garantie : 12 mois"], ["#7FB2FF", "Reprise de l’ancien incluse"], ["#FF8A65", "Livraison demain"]],
   },
   marka: {
     name: "Marka", c1: "#DB2777", c2: "#4A0A2A", slogan: "Ton logo, sur tout, dès 10 pièces.",
